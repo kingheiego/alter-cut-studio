@@ -1,0 +1,31 @@
+Alter Cut Studio — sample footage credits
+
+scenic-rim: Desert View Rim Country, Grand Canyon National Park, National Park Service.
+https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd10.htm
+scenic-snow: Mt. Hayden in Snowstorm, Grand Canyon National Park, National Park Service.
+https://www.nps.gov/grca/learn/photosmultimedia/b-roll_hd04.htm
+Both NPS collection pages designate their downloadable footage public domain. Silent seven-second excerpts for preview only. No endorsement implied.
+
+ugc-coffee: Latte art leaf - 01, Anna Frodesiak. CC0.
+https://commons.wikimedia.org/wiki/File:Latte_art_leaf_-_01.ogv
+https://creativecommons.org/publicdomain/zero/1.0/
+
+ugc-brew: Brewing Coffee with Moka Alessi and Peugeot Bresil Mill - ASMR Coffee Making, Shokuiku Cuisine. CC BY 3.0.
+https://commons.wikimedia.org/wiki/File:Brewing_Coffee_with_Moka_Alessi_and_Peugeot_Bresil_Mill_-_ASMR_Coffee_Making.webm
+https://creativecommons.org/licenses/by/3.0/
+
+ugc-unbox: Unboxing- Alpha Model Ferrari 458 Speciale Aperta, The Scalemodeling Channel. CC BY 3.0.
+https://commons.wikimedia.org/wiki/File:Unboxing-_Alpha_Model_Ferrari_458_Speciale_Aperta.webm
+https://creativecommons.org/licenses/by/3.0/
+
+Modifications: selected seven-second excerpts, resized, transcoded to H.264, muted, and extracted still previews. No endorsement implied.
+These are creator-shot examples for social editing, not footage claimed to originate from Instagram.
+
+Owner-generated & curated demo assets (cleared for Alter Cut Studio distribution; no third-party likeness or stock claim):
+- own-person-01..08.png: owner-generated portrait cutout illustrations for motion-effect demos.
+- own-scene-01..24.jpg (including own-scene-03.jpg and own-scene-14.jpg): owner-generated background scenes for v7 demos.
+- asian-creator-tall*, asian-office*, asian-presenter*, asian-workspace*: owner-generated studio preview clips/stills.
+- west-call*, west-creator-tall*, west-presenter*, west-workspace*: owner-generated studio preview clips/stills.
+- cutout-person-01..15.png: owner-generated cutout figures for preview templates.
+- editorial-bg-01..20.jpg, ind-scene-01..06.jpg, v69-bg-01..16.jpg, v691-scene-01..30.jpg: owner-generated editorial/scene backgrounds.
+- pic-*, set-*, diverse-contact-sheet.jpg: owner-generated prop/scene plates and contact sheet used by motion scenes.

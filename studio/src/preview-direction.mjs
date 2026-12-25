@@ -1,0 +1,4 @@
+const wide=new Set(['mofast-mf-cascading-ticker','mofast-mf-gradient-sweep-text','fx-A022','fx-A035','fx-A046','fx-A047','fx-A048']);
+export const previewAspect=key=>wide.has(key)?'16/9':'9/16';
+for(const key of ['fx-A019','fx-A036','fx-A041','fx-A009','fx-A015','fx-A035','fx-A043','fx-A045','fx-A058','device-mockup-browser','device-mockup-ipad','device-mockup-macbook','mofast-ac-doc-versus','mofast-ac-doc-timeline','mofast-ac-chart-rank-bars','mofast-ac-chart-bar-line','mofast-ac-chart-compare-bars','mofast-ac-doc-radial-branches','mofast-ac-chart-bento-grid','mofast-ac-doc-tier-pyramid','mofast-ac-grade-quad-compare','mofast-ac-ui-viewfinder-hud','mofast-ac-ui-spotlight-callout','mofast-ac-hook-year-pill','mofast-mf-grid-3d-reveal','mofast-mf-tiled-gallery','mofast-mf-card-corridor','mofast-mf-scatter-cards-flow'])wide.add(key);
+export const previewRelease='studio-700';

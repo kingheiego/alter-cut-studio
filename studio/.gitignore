@@ -1,0 +1,12 @@
+node_modules/
+local-data/
+dist/
+public/library/
+docs/qa*/
+docs/aesthetic-library/*.mp4
+.cache/
+*.dmg
+*.alterpack.zip
+tmp/
+.DS_Store
+private-previews/

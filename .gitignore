@@ -1,0 +1,10 @@
+.DS_Store
+._*
+node_modules/
+studio/node_modules/
+studio/local-data/
+studio/studio-port
+first-render.mp4
+*.tmp
+*.log
+*.pem
