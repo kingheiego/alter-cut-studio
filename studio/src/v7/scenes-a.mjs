@@ -16,7 +16,7 @@ export const SCENES_A = [
     fields: [
       { label: ['大標題', 'Title', '제목', '見出し'], d: ['先別笑', 'DON’T SMILE', '웃지 마세요', 'まだ笑わないで'] },
       { label: ['補充一句', 'Support line', '보조 문구', '補足'], d: ['等他忘記鏡頭，才按快門', 'Wait until he forgets the camera', '카메라를 잊는 순간을 기다립니다', 'カメラを忘れる瞬間を待っている'] },
-      { label: ['角落小字', 'Corner note', '모서리 글', '隅の小文字'], d: ['影室筆記 07', 'Studio notes 07', '스튜디오 노트 07', 'スタジオノート 07'] },
+      { label: ['角落小字', 'Corner note', '모서리 글', '隅の小文字'], d: ['影室筆記 07', 'Studio notes 07', 'STUDIO 07 · 스튜디오 노트', 'STUDIO 07 · スタジオノート'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, z = Math.max(W / 1080, H / 1920), X = (v) => (W - 1080 * z) / 2 + v * z, Y = (v) => (H - 1920 * z) / 2 + v * z, M = Math.min(W, H), m = W * 0.02, latin = langOf(t[0], hint) === 'en';
@@ -50,7 +50,7 @@ export const SCENES_A = [
     find: '膠紙字|街頭|潮流|tape letters|streetwear|bold tape|테이프 글자|스트릿|テープ文字|ストリート',
     fields: [
       { label: ['大膠紙', 'Big tape', '큰 테이프', '大きなテープ'], d: ['一件就夠', 'ONE JACKET', '한 벌이면 끝', '一着で十分'] },
-      { label: ['第二條', 'Tape 2', '둘째 줄', '二本目'], d: ['從入秋穿到開春', 'October to March', '가을부터 봄까지', '秋から春先まで'] },
+      { label: ['第二條', 'Tape 2', '둘째 줄', '二本目'], d: ['從入秋穿到開春', 'October to March', 'OCT–MAR · 가을부터 봄까지', 'OCT–MAR · 秋から春先'] },
       { label: ['第三條', 'Tape 3', '셋째 줄', '三本目'], d: ['口袋夠深', 'Deep pockets', '깊은 주머니', '深いポケット'] },
       { label: ['第四條', 'Tape 4', '넷째 줄', '四本目'], d: ['其餘隨你配', 'The rest is yours', '나머지는 마음대로', 'あとはお好きに'] },
     ],
@@ -88,7 +88,7 @@ export const SCENES_A = [
     fields: [
       { label: ['優惠標題', 'Offer', '혜택 제목', 'お得の見出し'], d: ['第二杯半價', 'Second glass half off', '두 번째 잔은 반값', '二杯目は半額'] },
       { label: ['說明', 'Detail', '설명', '説明'], d: ['西柚梳打，下午三時至六時', 'Grapefruit soda, three to six every afternoon', '자몽 소다 한정, 오후 3시부터 6시까지', 'グレフルソーダ、午後三時から六時まで'] },
-      { label: ['西柚內文', 'Text in the fruit', '자몽 안 글자', '果実の中の文字'], d: ['5折', '50% off', '반값', '半額'] },
+      { label: ['西柚內文', 'Text in the fruit', '자몽 안 글자', '果実の中の文字'], d: ['5折', '50% off', '50% OFF · 반값', '50% OFF · 半額'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const rows = (b, x, y, o = {}) => b.lines.map((s, i) => `<g class="ln">${textLine(s, b.key, b.size, x, y + b.ink.top + i * b.step, o)}</g>`).join('');
@@ -114,7 +114,7 @@ export const SCENES_A = [
       { label: ['貨品', 'Item', '상품', '商品'], d: ['羊毛長大衣', 'Long wool coat', '울 롱코트', 'ウールのロングコート'] },
       { label: ['原價', 'Was', '정가', '元の価格'], d: ['$1,280', '$168', '₩189,000', '¥19,800'] },
       { label: ['現價', 'Now', '할인가', '今の価格'], d: ['$680', '$89', '₩99,000', '¥9,900'] },
-      { label: ['牌上附註', 'Note on the tag', '태그 메모', '値札のひとこと'], d: ['只剩一件', 'Last one left', '마지막 한 벌', '残り一着'] },
+      { label: ['牌上附註', 'Note on the tag', '태그 메모', '値札のひとこと'], d: ['只剩一件', 'Last one left', 'LAST ONE · 마지막 한 벌', 'LAST ONE · 残り一着'] },
     ],
     draw({ W, H, t, S, u, col, hint, anchor, R, P, K, O, E, pin }) {
       const won = /₩/.test(t[2]), one = (text, role, h, max, boxW, boxH = Infinity) => { const key = fontFor(role, text, h), size = Math.min(max * optic(text, key), fitSize(text, key, boxW, boxH)), ink = inkOf(text, key, size); return { key, size, ink, w: widthOf(text, key, size), h: ink.top - ink.bottom }; }, put = (text, q, x, top, o = {}) => textLine(text, q.key, q.size, x, top + q.ink.top, o);
@@ -147,12 +147,12 @@ export const SCENES_A = [
     find: '圈住|圈起|指住|重點|呢個|箭嘴|circle this|this one|highlight|callout|동그라미|강조|이거|丸で囲む|これ|注目|強調',
     fields: [
       { label: ['重點', 'Callout', '강조', 'ポイント'], d: ['這顆是我的', 'This one is mine', '이건 내 거야', 'これ、私の。'] },
-      { label: ['細字', 'Note', '메모', 'メモ'], d: ['其他的都給你', 'You can have the rest', '나머지는 네가 먹어', '残りはどうぞ'] },
+      { label: ['細字', 'Note', '메모', 'メモ'], d: ['其他的都給你', 'You can have the rest', 'FOR YOU · 나머지는 네가 먹어', 'FOR YOU · 残りはどうぞ'] },
     ],
     draw({ W, H, t, S, u, col, hint, anchor, R, P, K, O, E, pin }) {
       const one = (text, role, h, max, boxW, boxH = Infinity) => { const key = fontFor(role, text, h), size = Math.min(max * optic(text, key), fitSize(text, key, boxW, boxH)), ink = inkOf(text, key, size); return { key, size, ink, w: widthOf(text, key, size), h: ink.top - ink.bottom }; }, fat = (c, w) => `stroke="${c}" stroke-width="${f(w)}" stroke-linejoin="round" stroke-linecap="round"`;
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, U = Math.min(W, H), ax = (anchor.x / 100) * W, ay = (anchor.y / 100) * H, ea = E('arrow', 'a'), eb = E('arrow', 'b'), rx = W * 0.088 * K('ring'), ry = W * (wide ? 0.082 : 0.073) * K('ring'), above = ay > H * 0.42, r = rnd(5), sw = U * 0.021 * K('line');
-      const hand = { zh: 'iansui', en: 'fingerpaint', ko: 'jua', ja: 'yomogi' }, body = (s) => (langOf(s, hint) === 'ko' ? 0.012 : langOf(s, hint) === 'zh' ? 0.045 : langOf(s, hint) === 'ja' ? 0.085 : 0.062), bw = W * (wide ? 0.56 : 0.86), b = setBlock(t[0], R(0, hand), bw, H * (wide ? 0.2 : sq ? 0.17 : 0.24), { maxLines: wide || sq ? 1 : 2, hint, lead: 1.16, max: U * 0.27 }), q = one(t[1], R(1, hand), hint, U * (sq ? 0.05 : wide ? 0.056 : 0.066), wide ? W * 0.32 : bw), lw = Math.max(...b.lines.map((s) => widthOf(s, b.key, b.size))), x0 = W * (wide ? 0.04 : 0.07), y0 = above ? H * (wide ? 0.075 : 0.06) : H * 0.94 - b.height - q.h - U * 0.09, nx = x0 + U * 0.01, ny = y0 + b.height + U * (wide ? 0.05 : 0.06);
+      const hand = { zh: 'iansui', en: 'fingerpaint', ko: 'jua', ja: 'yomogi' }, body = (s) => (langOf(s, hint) === 'ko' ? 0.012 : langOf(s, hint) === 'zh' ? 0.045 : langOf(s, hint) === 'ja' ? 0.085 : 0.062), bw = W * (wide ? 0.56 : 0.86), b = setBlock(t[0], R(0, hand), bw, H * (wide ? 0.2 : sq ? 0.17 : 0.21), { maxLines: wide || sq ? 1 : 2, hint, lead: 1.16, max: U * 0.27 }), q = one(t[1], R(1, hand), hint, U * (sq ? 0.05 : wide ? 0.056 : 0.066), wide ? W * 0.32 : bw), lw = Math.max(...b.lines.map((s) => widthOf(s, b.key, b.size))), x0 = W * (wide ? 0.04 : 0.07), y0 = above ? H * (wide ? 0.075 : 0.09) : H * 0.91 - b.height - q.h - U * 0.09, nx = x0 + U * 0.01, ny = y0 + b.height + U * (wide ? 0.05 : 0.06);
       const letters = b.lines.map((s, li) => glyphs(s, b.key, b.size, x0 + li * U * 0.05, y0 + b.ink.top + li * b.step).map((g) => (g.ch.trim() ? textLine(g.ch, b.key, b.size, g.x, g.y, { fill: col[1], weight: 500, extra: `${fat(col[1], b.size * body(t[0]))} transform="rotate(${f((r() - 0.5) * 6)} ${f(g.cx)} ${f(g.cy)}) translate(0 ${f((r() - 0.5) * b.size * 0.05)})"` }) : '')).join('')).join('');
       // 一筆來回掃出成句：遮罩闊過兩格，掃完一定滿，唔會切斷筆畫
       const pad = b.size * 0.24, gx = x0 - pad, gw = lw + U * 0.05 + pad * 2, gh = b.height + pad * 2, gy = y0 - pad, gap = b.size * 0.2, lean = gh * 0.5, n = Math.ceil((gw + lean) / gap), zig = path(Array.from({ length: n + 1 }, (_, i) => [gx - lean + i * gap + (i % 2 ? lean : 0), i % 2 ? gy : gy + gh]), false);
@@ -178,7 +178,7 @@ export const SCENES_A = [
     find: '水鑽|閃石|閃亮|派對|y2k|rhinestones|sparkly|bling|glam|큐빅|반짝이|파티|ラインストーン|キラキラ|パーティー',
     fields: [
       { label: ['水鑽大字', 'Rhinestone words', '큐빅 글자', 'ストーンの文字'], d: ['夜未央', 'STAY LATE', '밤은 길다', '夜は、これから'] },
-      { label: ['小字', 'Small line', '작은 글', '小さい文字'], d: ['跳到連鞋子也累了', 'Dance until the shoes give up', '구두가 지칠 때까지 춤추자', '靴がくたびれるまで踊ろう'] },
+      { label: ['小字', 'Small line', '작은 글', '小さい文字'], d: ['跳到連鞋子也累了', 'Dance until the shoes give up', 'STAY LATE · 밤새 춤추자', 'STAY LATE · 夜まで踊ろう'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, z = Math.max(W / 1080, H / 1920), X = (v) => (W - 1080 * z) / 2 + v * z, Y = (v) => (H - 1920 * z) / 2 + v * z, M = Math.min(W, H), latin = langOf(t[0], hint) === 'en', kana = langOf(t[0], hint) === 'ja', flat = (s) => s.replace(/[’‘]/g, "'"), bw = W * (wide ? (kana ? 0.62 : 0.72) : 0.93);
@@ -211,7 +211,7 @@ export const SCENES_A = [
     find: '箭嘴牌|指路|下一站|關注|留言|route sign|road sign|next stop|road trip|follow|표지판|다음 목적지|팔로우|화살표|矢印看板|道路標識|次の行き先|フォロー',
     fields: [
       { label: ['行動', 'Action', '행동', '行動'], d: ['下一站你來選', 'PICK OUR NEXT STOP', '다음 목적지를 골라 주세요', '次はどの町へ行こう'] },
-      { label: ['怎樣做', 'How to do it', '방법 안내', 'やり方'], d: ['在留言寫下地名', 'Name a town in the comments', '댓글에 지명을 남겨 주세요', 'コメントに地名をどうぞ'] },
+      { label: ['怎樣做', 'How to do it', '방법 안내', 'やり方'], d: ['在留言寫下地名', 'Name a town in the comments', 'COMMENT · 지명을 남겨 주세요', 'COMMENT · 地名をどうぞ'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, z = Math.max(W / 1080, H / 1920), X = (v) => (W - 1080 * z) / 2 + v * z, Y = (v) => (H - 1920 * z) / 2 + v * z, M = Math.min(W, H), r = rnd(37);

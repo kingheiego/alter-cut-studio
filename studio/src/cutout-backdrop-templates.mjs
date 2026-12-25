@@ -1,3 +1,4 @@
+import { classicItemsFor } from './classic-4lang-samples.mjs';
 // Alter Cut Studio v6.10.0 — 88 款真實創作場景「去背人像＋背後動態排版」模板
 // 10 大真實創作者使用場景 × 各 8–10 款（總計 88 款），全部使用真實多字口播／探店／旅拍／商務／教學文案（絕非敷衍兩字）。
 // 融合多元背景：16 款實景光影建築背景 ＋ 影棚漸層光暈 ＋ 質感雜誌紙紋／網格／純色背景 ＋ 16 款風格迥異開源字體。
@@ -304,8 +305,9 @@ export function renderCutoutBackdropScene({
     return t;
   };
   const raw0 = lines[0] ? String(lines[0]).trim() : '';
-  let l1 = isEn ? tpl.line1En : tpl.line1Zh;
-  let l2 = isEn ? tpl.line2En : tpl.line2Zh;
+  const clsCut = Number(lang) >= 2 ? classicItemsFor(id, Number(lang)) : null;
+  let l1 = clsCut ? clsCut[0].split(' / ')[0] : (isEn ? tpl.line1En : tpl.line1Zh);
+  let l2 = clsCut ? (clsCut[1] || clsCut[0].split(' / ')[1] || tpl.line2En) : (isEn ? tpl.line2En : tpl.line2Zh);
   if (raw0) {
     const split = raw0.split(/[／/|\n]+/).map((s) => s.trim()).filter(Boolean);
     l1 = split[0] || l1;
@@ -313,10 +315,11 @@ export function renderCutoutBackdropScene({
   }
   l1 = noOrphan(l1);
   l2 = noOrphan(l2);
-  const kicker = noOrphan((lines[2] && String(lines[2]).trim()) || (isEn ? tpl.subEn : tpl.subZh));
+  const kicker = noOrphan((lines[2] && String(lines[2]).trim()) || (clsCut ? clsCut[2] : (isEn ? tpl.subEn : tpl.subZh)));
   const fg = tint || tpl.fg;
   const acc = accent || tpl.accent;
-  const fam = `"ACFace_${tpl.fontKey}","Noto Sans CJK TC","Noto Serif CJK TC","PingFang TC",sans-serif`;
+  const cjkFb = Number(lang) === 2 ? '"Noto Sans CJK KR","Apple SD Gothic Neo",' : Number(lang) === 3 ? '"Noto Sans CJK JP","Hiragino Sans",' : '';
+  const fam = Number(lang) >= 2 ? `${cjkFb}"Noto Sans CJK TC","Noto Serif CJK TC","PingFang TC",sans-serif` : `"ACFace_${tpl.fontKey}","Noto Sans CJK TC","Noto Serif CJK TC","PingFang TC",sans-serif`;
   const root = `#${sc}-cut`;
   const q = (sel) => JSON.stringify(`${root}${sel}`);
   const isLightFg = /^#(?:f|e|d|c|b|a|fff|fef|f8|f5|ec|be)/i.test(fg);

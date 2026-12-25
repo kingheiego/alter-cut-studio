@@ -2733,6 +2733,11 @@ const server = http.createServer(async (req, res) => {
         }
         fileResponse(req,res,own);return;
       }
+      // 0) Classic Core OSS 4-lang previews (public/classic-previews/{zh,en,ko,ja}/)
+      const clsLg=['en','ko','ja'].includes(u.searchParams.get('lang'))?u.searchParams.get('lang'):'zh';
+      const clsStem=fn.replace(/^(?:mofast|device|atmo)-/,'');
+      const clsOwn=path.join(pub,'classic-previews',clsLg,clsStem);
+      if(fs.existsSync(clsOwn)){fileResponse(req,res,clsOwn);return;}
       // 1) Filters prefer diverse v6.9.0 showcase-thumbs/flt-<id>.jpg (zero repeated trenchcoat!)
       const fltMatch=/^filter-([\w-]+)\.jpg$/.exec(fn);
       if(fltMatch){const tf=path.join(thumbsDir,`flt-${fltMatch[1]}.jpg`);if(fs.existsSync(tf)){fileResponse(req,res,tf);return;}}

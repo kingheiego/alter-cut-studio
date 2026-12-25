@@ -1,3 +1,4 @@
+import { classicAcFor } from './classic-4lang-samples.mjs';
 import { PRIM_PRESETS, isPrimPreset, renderPrimitive } from './ac-primitives.mjs';
 // Alter Cut Studio 內建原生組件（2026-12-11）。
 // 只參考公開預覽的版面比例、入場先後及緩動節奏，程式、命名與數據結構全部原創。
@@ -383,7 +384,9 @@ function acStyleLayer(q, R, ac, tk, id) {
 
 export function renderAcComponent(sc, layer, esc, dur, opacity, resolveMediaSrc) {
   const id0 = layer.presetId, m = acMeta(id0), id = m?.base || id0, props = layer.props || {};
-  const ac = normalizeAc(id0, props.borderRadius !== undefined ? { ...(props.ac || {}), radius: Number(props.borderRadius) } : props.ac), tk = acTokens(ac), f = ac.fields;
+  const clsAc = (!props.ac?.fields && !props.ac?.rows && Number(props.lang) > 0) ? classicAcFor(id, Number(props.lang)) : null;
+  const acIn = clsAc ? { ...(props.ac || {}), fields: { ...clsAc.fields }, rows: clsAc.rows } : props.ac;
+  const ac = normalizeAc(id0, props.borderRadius !== undefined ? { ...(acIn || {}), radius: Number(props.borderRadius) } : acIn), tk = acTokens(ac), f = ac.fields;
   const ease = EASE[props.ease] || 'power3.out', inDur = Math.max(0.05, Number(props.inDur ?? 0.45));
   if (isPrimPreset(id)) return renderPrimitive(sc, layer, ac, tk, esc, dur, opacity, resolveMediaSrc);
   const R = `#${sc}-ac`, q = (s) => s.split(',').map((x) => `${R} ${x.trim()}`).join(',');
@@ -392,7 +395,8 @@ export function renderAcComponent(sc, layer, esc, dur, opacity, resolveMediaSrc)
   // ir=false：閃光、脈衝等「之前不可見」的補間不預先套用起始值。
   const fx = (sel, from, to, at, d = inDur, e = ease, ir = true) => `tl.fromTo(${JSON.stringify(sel)},${JSON.stringify(from)},${JSON.stringify({ ...to, duration: +d.toFixed(3), ease: e, ...(ir ? {} : { immediateRender: false }) })},${(+at).toFixed(3)});`;
   const glass = AC_PALETTES[ac.palette].glass;
-  let css = `${R}{--acc:${tk.acc};--bg:${tk.bgA};--fg:${tk.fg};--rad:${(ac.radius / 5.4).toFixed(2)}cqmin;position:absolute;inset:0;container-type:size;pointer-events:none;display:flex;justify-content:${J};align-items:${A};padding:${ac.margin}cqh ${ac.margin}cqw;box-sizing:border-box;font-family:${tk.font};color:var(--fg);opacity:${opacity};overflow:hidden}
+  const acLangFam = Number(props.lang) === 2 ? "font-family:'Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;" : Number(props.lang) === 3 ? "font-family:'Noto Sans CJK JP','Hiragino Sans',sans-serif;" : '';
+  let css = `${R}{${acLangFam}--acc:${tk.acc};--bg:${tk.bgA};--fg:${tk.fg};--rad:${(ac.radius / 5.4).toFixed(2)}cqmin;position:absolute;inset:0;container-type:size;pointer-events:none;display:flex;justify-content:${J};align-items:${A};padding:${ac.margin}cqh ${ac.margin}cqw;box-sizing:border-box;font-family:${tk.font};color:var(--fg);opacity:${opacity};overflow:hidden}
 ${q('*')}{box-sizing:border-box}
 ${R}{font-feature-settings:'palt' 1,'kern' 1;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-break:strict;word-break:normal;overflow-wrap:break-word;hanging-punctuation:allow-end}
 ${q('.tt,.st,.lb,.txt,.ds,.ch,.pt,.cp,.sub,.lb2,.hd,figcaption,.sum span,p')}{text-wrap:balance}

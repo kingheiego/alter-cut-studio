@@ -1,6 +1,6 @@
 {
   "name": "alter-cut-studio",
-  "version": "7.1.4",
+  "version": "7.1.5",
   "description": "Alter Cut Studio desktop video editor, motion effects and audio workspace.",
   "type": "module",
   "bin": {

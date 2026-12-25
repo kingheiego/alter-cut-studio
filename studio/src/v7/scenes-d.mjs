@@ -11,7 +11,7 @@ export const SCENES_D = [
     fields: [
       { label: ['章名', 'Title', '이름', '名前'], d: ['慢行社', 'Slow Walkers', '느린 산책회', '道草会'] },
       { label: ['上弧小字', 'Top arc', '위쪽 글', '上の弧の文字'], d: ['落葉時節出門去', 'When the leaves fall', '낙엽 질 무렵', '落ち葉の頃に'] },
-      { label: ['山坡小字', 'Line on the hill', '언덕 글', '丘の文字'], d: ['不趕路', 'NO HURRY', '서두르지 않기', '急がない'] },
+      { label: ['山坡小字', 'Line on the hill', '언덕 글', '丘の文字'], d: ['不趕路', 'NO HURRY', 'NO HURRY · 천천히', 'NO HURRY · 急がない'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, Q = wide ? H * 0.44 : W * (sq ? 0.38 : 0.338), cx = W * (wide ? 0.525 : 0.528), cy = H * (wide ? 0.5 : sq ? 0.55 : 0.475), r = rnd(71), q = Q * 0.021, wob = (a) => 1 + 0.01 * Math.sin(a * 3 + 0.8) + 0.006 * Math.sin(a * 7 + 2) - 0.022 * (Math.exp(-(((a + 1.98) / 0.16) ** 2)) + Math.exp(-(((a - 2.05) / 0.15) ** 2)) + 0.8 * Math.exp(-(((a + 1.12) / 0.13) ** 2)) + 0.8 * Math.exp(-(((a - 1.02) / 0.14) ** 2))), at = (a0, k) => { const a = Math.atan2(Math.sin(a0), Math.cos(a0)), n = Q * k * (k > 0.8 ? wob(a) : 1); return [cx + Math.cos(a) * n, cy + Math.sin(a) * n]; }, loop = (k, n = 120) => path(Array.from({ length: n }, (_, i) => at((i / n) * Math.PI * 2, k))), bw = 0.085 * K('border');

@@ -1,4 +1,4 @@
-# Alter Cut Studio 7.1.4, free edition
+# Alter Cut Studio 7.1.5, free edition
 
 A video editor for short social videos. It runs on your own computer, and there is no account to create.
 

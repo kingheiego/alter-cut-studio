@@ -1,3 +1,4 @@
+import { classicItemsFor } from './classic-4lang-samples.mjs';
 // Alter Cut Studio v6.9.0 — IG Reference DhIS93uk4wl 完整重製包
 // 包含 40 款無硬卡紙透明動態文字特效 + 12 款電影運鏡（全版本免費內建，繁體書面語 + English 雙語）
 
@@ -326,9 +327,12 @@ export function renderIgMotionScene({ id, sc, lines = [], esc, accent = '#f97316
 
   const effAccent = variant?.accent || accent || meta.accent || '#f97316';
   const effTint = variant?.tint || '#ffffff';
-  const fam = fontFamily || variant?.font || "'PingFang TC','Noto Sans TC','Hiragino Sans',system-ui,sans-serif";
+  const lgIdx = Number(lang) || 0;
+  const lgStack = lgIdx === 2 ? "'Noto Sans CJK KR','Apple SD Gothic Neo'," : lgIdx === 3 ? "'Noto Sans CJK JP','Hiragino Sans'," : '';
+  const fam = fontFamily || (lgStack + (variant?.font || "'PingFang TC','Noto Sans CJK TC','Noto Sans TC','Hiragino Sans',system-ui,sans-serif"));
   const isEn = Number(lang) === 1;
-  const rawPrimaryRaw = (lines[0] && String(lines[0]).trim()) || (isEn ? (variant?.sampleEn || meta.sampleEn) : (variant?.sampleZh || meta.sampleZh));
+  const clsSample = classicItemsFor(id, lgIdx)?.[0] || classicItemsFor(baseId, lgIdx)?.[0] || '';
+  const rawPrimaryRaw = (lines[0] && String(lines[0]).trim()) || (lgIdx >= 2 && clsSample ? clsSample : (isEn ? (variant?.sampleEn || meta.sampleEn) : (variant?.sampleZh || meta.sampleZh)));
   // Protect BOTH Chinese & English against single-char / single-word orphan wraps
   const rawPrimary = /^[A-Za-z0-9\s.,!?$%+\-/·:&@#']+$/.test(rawPrimaryRaw)
     ? (() => { const w = rawPrimaryRaw.split(/\s+/); return w.length >= 3 && w[w.length - 1].length <= 6 ? `${w.slice(0, -2).join(' ')} ${w[w.length - 2]}\u00A0${w[w.length - 1]}` : rawPrimaryRaw; })()
@@ -637,7 +641,8 @@ ${root} .ig-sub{margin-top:2.4cqmin;font-size:clamp(12px,4cqmin,32px);font-weigh
       if (!camCfg) return null;
       // 運鏡本身由 camera-moves.mjs 推動片段；取景框字樣預設唔出，要用家自己開
       if (!showHud) return { css: '', html: '', gsapScript: '' };
-      const hud = `<div class="ig-vf"><i></i><i></i><i></i><i></i><span class="ig-vf-top">● ${esc(camCfg.label)}</span><span class="ig-vf-bot" id="${sc}-vfbot">${esc(camCfg.sub)}</span><b class="ig-vf-ret"></b></div>`;
+      const camHudText = (lines[0] && String(lines[0]).trim()) || (lgIdx >= 2 && clsSample ? clsSample : camCfg.label);
+      const hud = `<div class="ig-vf"><i></i><i></i><i></i><i></i><span class="ig-vf-top">● ${esc(camHudText)}</span><span class="ig-vf-bot" id="${sc}-vfbot">${esc(camCfg.sub)}</span><b class="ig-vf-ret"></b></div>`;
       html = `<div id="${sc}-ig">${hud}</div>`;
       css += `${root} .ig-vf{position:absolute;inset:5%;pointer-events:none;}` +
         `${root} .ig-vf i{position:absolute;width:6cqmin;height:6cqmin;border:2.5px solid ${effAccent};opacity:.92;}` +
@@ -645,7 +650,7 @@ ${root} .ig-sub{margin-top:2.4cqmin;font-size:clamp(12px,4cqmin,32px);font-weigh
         `${root} .ig-vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;}` +
         `${root} .ig-vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;}` +
         `${root} .ig-vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;}` +
-        `${root} .ig-vf-top{position:absolute;left:2.4cqmin;top:2cqmin;padding:.45em .85em;border-radius:99px;background:rgba(12,14,20,.68);color:#fff;font:700 2.9cqmin/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);}` +
+        `${root} .ig-vf-top{position:absolute;left:2.4cqmin;top:2cqmin;padding:.45em .85em;border-radius:99px;background:rgba(12,14,20,.68);color:#fff;font:700 2.7cqmin/1 ${lgStack}ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);}` +
         `${root} .ig-vf-bot{position:absolute;right:2.4cqmin;bottom:2cqmin;padding:.35em .75em;border-radius:99px;background:rgba(12,14,20,.66);color:${effAccent};font:700 2.6cqmin/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.1em;font-variant-numeric:tabular-nums;}` +
         `${root} .ig-vf-ret{position:absolute;left:50%;top:50%;width:11cqmin;height:11cqmin;transform:translate(-50%,-50%);border:1.8px solid rgba(255,255,255,.72);border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.32);}`;
       const easeName = baseId === 'cam-handheld' ? 'sine.inOut' : baseId === 'cam-whip-pan' ? 'expo.out' : 'power2.inOut';

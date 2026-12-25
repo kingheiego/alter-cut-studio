@@ -11,7 +11,7 @@ export const SCENES_I = [
     find: '沙灘|夏天|海邊|旅行|beach|sand|summer|vacation|해변|모래|여름|휴가|砂浜|ビーチ|夏',
     fields: [
       { label: ['大字', 'Big line', '큰 글자', '大きな文字'], d: ['下水去吧', 'Cool off', '지금 풍덩', 'ひと泳ぎ'] },
-      { label: ['細字', 'Small line', '작은 글', '小さい文字'], d: ['下午三時，水還是暖的', 'Three o’clock, and the water is still warm', '오후 세 시, 물은 아직 따뜻해요', '午後三時、水はまだあたたかい'] },
+      { label: ['細字', 'Small line', '작은 글', '小さい文字'], d: ['下午三時，水還是暖的', 'Three o’clock, and the water is still warm', '3PM · 물은 아직 따뜻해요', '3PM · 水はまだあたたかい'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K, img, fit }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, U = Math.min(W, H * 0.9), m = W * (wide ? 0.06 : 0.075), bw = W - m * 2, tk = 0.05, b = setBlock(t[0], R(0, { zh: 'chirongoroundtc', en: 'chirongoroundtc', ko: 'jua', ja: 'mplusrounded' }), bw, H * (wide ? 0.56 : sq ? 0.66 : 0.56), { maxLines: wide ? 2 : 3, hint, lead: 1.1, track: tk }), e = b.size, wd = Math.max(...b.lines.map((s) => widthOf(s, b.key, e, tk)));

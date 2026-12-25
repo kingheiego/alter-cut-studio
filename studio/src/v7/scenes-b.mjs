@@ -14,7 +14,7 @@ export const SCENES_B = [
     fields: [
       { label: ['重點詞', 'Key word', '핵심 단어', 'キーワード'], d: ['慢慢來', 'Breathe', '천천히', 'ひと息'] },
       { label: ['整句', 'Full line', '전체 문장', '全文'], d: ['水還未開，先坐一會。', 'The kettle will call when it is ready.', '물이 끓을 때까지, 잠시 그대로.', '湯が沸くまで、何もしない。'] },
-      { label: ['印章', 'Seal', '도장', '印'], d: ['午後茶室', 'TEA ROOM', '오후찻집', '午後の茶'] },
+      { label: ['印章', 'Seal', '도장', '印'], d: ['午後茶室', 'TEA ROOM', 'TEA ROOM · 오후찻집', 'TEA ROOM · 午後の茶'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, U = Math.min(W, H), z = Math.max(W / 1080, H / 1920), X = (v) => (W - 1080 * z) / 2 + v * z, Y = (v) => (H - 1920 * z) / 2 + v * z, pane = 135.4 * z, up = langOf(t[0], hint) !== 'en', key = fontFor(R(0, { zh: ['yujiboku', 'bakudai'], en: 'kaushan', ko: 'eastseadokdo', ja: 'yujimai' }), t[0], hint), dry = K('dry');
@@ -55,8 +55,8 @@ export const SCENES_B = [
     find: '場記板|開拍|粉筆|拍攝花絮|clapperboard|slate|behind the scenes|take one|슬레이트|촬영 현장|분필|カチンコ|撮影|舞台裏|チョーク',
     fields: [
       { label: ['主題', 'Topic', '주제', 'テーマ'], d: ['收工之後', 'After wrap', '촬영이 끝난 뒤', '撮影を終えて'] },
-      { label: ['場次', 'Scene', '장면', 'シーン'], d: ['第三場', 'SCENE 3', '씬 3', 'シーン 3'] },
-      { label: ['次數', 'Take', '테이크', 'テイク'], d: ['第二次', 'TAKE 2', '테이크 2', 'テイク 2'] },
+      { label: ['場次', 'Scene', '장면', 'シーン'], d: ['第三場', 'SCENE 3', 'SCENE 3', 'SCENE 3'] },
+      { label: ['次數', 'Take', '테이크', 'テイク'], d: ['第二次', 'TAKE 2', 'TAKE 2', 'TAKE 2'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, bw = W * (wide ? 0.72 : sq ? 0.93 : 0.8), sh = bw * 0.078, two = sq && wrap(t[0], fontFor(R(0, { zh: ['yuseimagic', 'nanifont'], en: 'gloriahallelujah', ko: 'nanumpenscript', ja: 'yuseimagic' }), t[0], hint), 2, hint).length > 1, body = bw * (wide ? 0.42 : two ? 0.79 : sq ? 0.5 : 0.44), th = bw * 0.032, x = 0, y0 = 0, y1 = sh, y = sh * 2, bot = y + body, r = rnd(44), tx = bw * 0.055, tw = bw * 0.89, rest = -4.2 * K('open'), edge = bw * 0.006, hx = bw * 0.05, hy = y1;
@@ -90,7 +90,7 @@ export const SCENES_B = [
     find: '積木|小朋友|手作|親子|toy blocks|kids|craft|children|블록|아이|키즈|만들기|積み木|子ども|工作|キッズ',
     fields: [
       { label: ['大字', 'Title', '제목', '文字'], d: ['週末手作', 'ART DAY', '주말 공방', '週末工作'] },
-      { label: ['牆上鉛筆字', 'Pencil line on the wall', '벽의 연필 글씨', '壁の鉛筆の文字'], d: ['一張紙、一盒顏色筆，玩一個下午', 'One sheet of paper, one slow afternoon', '종이 한 장과 색연필로 보내는 오후', '紙一枚と色えんぴつで、午後いっぱい'] },
+      { label: ['牆上鉛筆字', 'Pencil line on the wall', '벽의 연필 글씨', '壁の鉛筆の文字'], d: ['一張紙、一盒顏色筆，玩一個下午', 'One sheet of paper, one slow afternoon', 'ART DAY · 색연필과 보내는 오후', 'ART DAY · 紙一枚の午後'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, z = Math.max(W / 1080, H / 1920), X = (v) => (W - 1080 * z) / 2 + v * z, Y = (v) => (H - 1920 * z) / 2 + v * z, U = Math.min(W, H), key = fontFor(R(0, { zh: 'sweixdpearl', en: 'chango', ko: 'sweixdpearl', ja: 'mochiypop' }), t[0], hint), r = rnd(12), n = (a) => a.map(f).join(' ');
@@ -134,7 +134,7 @@ export const SCENES_B = [
     find: '拖影|快速|動感|motion blur|fast|action|sport|잔상|빠른|역동적|残像|疾走感|スポーツ',
     fields: [
       { label: ['大標題', 'Title', '제목', '見出し'], d: ['趕在日出前', 'BEAT THE SUN', '해 뜨기 전에', '日の出前に'] },
-      { label: ['補充', 'Support line', '보조 문구', '補足'], d: ['六點出門，七點已經跑完', 'Out at six, home by seven', '여섯 시에 나가 일곱 시면 끝', '六時に出て、七時にはもう家'] },
+      { label: ['補充', 'Support line', '보조 문구', '補足'], d: ['六點出門，七點已經跑完', 'Out at six, home by seven', '6AM RUN · 일곱 시면 끝', '6AM RUN · 七時には家'] },
     ],
     draw({ W, H, t, S, u, col, hint, R, P, K }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, z = Math.max(W / 1080, H / 1920), X = (v) => (W - 1080 * z) / 2 + v * z, Y = (v) => (H - 1920 * z) / 2 + v * z, M = Math.min(W, H), lean = 11 * K('lean'), tan = Math.tan((lean * Math.PI) / 180);
@@ -158,7 +158,7 @@ export const SCENES_B = [
     names: ['手寫食譜註腳', 'Recipe Notes on the Shot', '손글씨 레시피 메모', '手書きレシピの書き込み'],
     find: '步驟|食譜|教學|做法|分步|教程|recipe|steps|how to|instructions|tutorial|레시피|단계|방법|만드는 법|순서|レシピ|手順|作り方|やり方|ステップ',
     fields: [
-      { label: ['標題', 'Title', '제목', '見出し'], d: ['三步煮好一碗', 'One bowl, three steps', '세 단계면 한 그릇', '三ステップで一杯'] },
+      { label: ['標題', 'Title', '제목', '見出し'], d: ['三步煮好一碗', 'One bowl, three steps', '3 STEPS · 한 그릇 레시피', '3 STEPS · 一杯レシピ'] },
       { label: ['第一步', 'Step 1', '1단계', '手順1'], d: ['先煎香叉燒', 'Sear the pork', '차슈 먼저 굽기', '焼豚をあぶる'] },
       { label: ['第二步', 'Step 2', '2단계', '手順2'], d: ['煮麵三分鐘', 'Boil three minutes', '면은 3분만 삶기', '麺を三分ゆでる'] },
       { label: ['第三步', 'Step 3', '3단계', '手順3'], d: ['放上溏心蛋', 'Egg goes on top', '반숙란 올리기', '味玉をのせる'] },
@@ -166,9 +166,9 @@ export const SCENES_B = [
     draw({ W, H, t, S, u, col, hint, R, P, K, O, E, pin }) {
       const wide = W / H > 1.2, sq = !wide && W / H > 0.8, tall = !wide && !sq, U = Math.min(W, H), lw = U * 0.0042 * K('line'), kz = U * (tall ? 0.15 : 0.068) * K('badge');
       const main = { zh: ['yujiboku', 'lxgwwenkaitc'], en: 'satisfy', ko: 'yeonsung', ja: 'yujisyuku' }, quiet = { zh: 'chirongoroundtc', en: 'josefinsans', ko: 'gowundodum', ja: 'kiwimaru' };
-      const b = setBlock(t[0], R(0, main), W * (wide ? 0.36 : 0.87), H * (wide ? 0.17 : sq ? 0.095 : 0.1), { maxLines: 1, hint, max: U * 0.2 }), bx = W * (wide ? 0.035 : 0.06), by = H * (wide ? 0.055 : sq ? 0.035 : 0.05);
+      const b = setBlock(t[0], R(0, main), W * (wide ? 0.36 : 0.87), H * (wide ? 0.17 : sq ? 0.095 : 0.1), { maxLines: 1, hint, max: U * 0.2 }), bx = W * (wide ? 0.035 : 0.06), by = H * (wide ? 0.055 : sq ? 0.045 : 0.085);
       // 每步：[號碼左上角 x, y, 文字最闊]，三種比例都係由左上行落右下；goal＝條線掂住邊樣料
-      const plan = wide ? [[0.425, 0.045, 0.3], [0.505, 0.115, 0.3], [0.585, 0.185, 0.3]] : sq ? [[0.055, 0.168, 0.5], [0.225, 0.228, 0.5], [0.395, 0.288, 0.46]] : [[0.06, 0.185, 0.6], [0.335, 0.262, 0.5], [0.27, 0.892, 0.6]];
+      const plan = wide ? [[0.425, 0.045, 0.3], [0.505, 0.115, 0.3], [0.585, 0.185, 0.3]] : sq ? [[0.055, 0.168, 0.5], [0.225, 0.228, 0.5], [0.395, 0.288, 0.46]] : [[0.06, 0.205, 0.6], [0.335, 0.282, 0.5], [0.27, 0.845, 0.6]];
       const goal = wide ? [[0.3, 0.86], [0.648, 0.4], [0.725, 0.95]] : sq ? [[0.2, 0.7], [0.655, 0.452], [0.775, 0.8]] : [[0.22, 0.655], [0.695, 0.467], [0.775, 0.722]];
       const cap = U * (tall ? 0.056 : 0.052), key = [1, 2, 3].map((i) => fontFor(R(i, quiet), t[i], hint)), size = Math.min(...plan.map(([, , w], i) => Math.min(cap, (w * W) / (widthOf(t[i + 1], key[i], 1) * optic(t[i + 1], key[i])))));
       const steps = plan.map(([a, c], i) => {
