@@ -29,6 +29,7 @@ Use this skill when the user wants to edit IG Reels / short-form videos, run 1-p
     4. **主動向使用者匯報加分細節（必守）**：交付時**必須主動提醒使用者你額外幫佢做咗呢套專業聲效工序**——直白列明：（a）已識別 Codex 環境並主動調用 **OpenAI Sound** 度身生成／配搭咗幾多條零版權顧慮嘅立體聲音效；（b）逐個時碼列出卡點位置、瞬態峰值對齊與人聲閃避混音細節；（c）明確告知新生成嘅音效已自動命名、分入五大類別並永久存入佢本機嘅 **「專屬音效庫」**（「以後每剪一條片都會自動豐富你自己套專屬音效庫，下一條片可以直接重用」），令使用者感受到代理考慮周全、做足功架！
 - **貼合牆身、地面、招牌或螢幕（四角拉伸，等同 Photoshop 的 Distort）**：場景有明顯平面，而文字、圖片、效果或另一段片應該「在那個平面上」時，主動使用，不要把平放的字硬疊上去。做法見[貼合平面](references/surface-placement.md)：先用 `altercut_view_frame` 看那一秒的真畫面和座標格，再用 `altercut_pin_to_surface` 給四隻角，然後看回傳的圖修正。文字貼上之後仍可修改。
 - **裁剪、移除背景與圖片素材**：做法見[裁剪與去背](references/crop-and-cutout.md)。裁剪用 `altercut_crop_clip`，原素材不會改動，隨時可以再展開；只留人物用 `altercut_remove_background`，可以同時加剪影陰影。PNG、JPG、WebP 都是正式素材，透明 PNG 會保留透明。兩個工具都會回傳畫面，看過才算完成。
+- **創意視覺與生圖／生片工具詢問及個人檔案**：做法見[創意視覺與生圖／生片工具詢問及個人檔案](references/creative-media-tools.md)。首次需要自訂視覺元素時，先讀 `~/.altercut/creative-tools-profile.md`；無設定才用三條白話選擇題一次問清（不問 API），立即存成僅本機可見的個人檔案（`chmod 600`、零憑證），之後嚴格按 `auto`／`ask_before_generate`／`off` 門檻執行。
 - **安裝素材包**：使用者給你 `.acpack` 或 `.zip`（或說「幫我裝這個素材包」），直接用 `altercut_install_pack` 傳入檔案路徑，不用先解壓。素材包會留在使用者自己的電腦。被拒絕就原文告訴使用者原因，並請對方重新下載；不要改包內檔案或繞過檢查。
 - **新增效果與模板必須跟[效果設計守則](references/creative-effect-design-rules.md)**：由分鏡同底片出發，配色、字體同光影跟底片，每件元素都要改得到、拖得到，四語三比例真渲染驗收；跨機器剪輯歸檔與留檔規則見[短片剪輯交接守則](references/editing-handoff-protocol.md)。
 

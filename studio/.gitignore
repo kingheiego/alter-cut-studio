@@ -10,3 +10,5 @@ docs/aesthetic-library/*.mp4
 tmp/
 .DS_Store
 private-previews/
+
+*.local.md
