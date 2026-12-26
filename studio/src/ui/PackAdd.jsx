@@ -92,11 +92,11 @@ export function PackAdd({ lang, isMobile = false, onFolder }) {
       <a
         className="ac-pack-store-link"
         data-pack-store-link
-        href={`https://alter-cut-scenes.egow.workers.dev/packs?from=studio&lang=${['zh-hant', 'en', 'ko', 'ja'][lang] || 'en'}#checkout`}
+        href={`https://alter-cut-scenes.egow.workers.dev/${['zh-hant/', '', 'ko/', 'ja/'][lang] || ''}packs`}
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span>{say(lang, '訂閱會員更新包 · 選購主題素材包 ↗', 'Member Updates & Theme Packs ↗', '멤버 업데이트 · 테마 팩 ↗', 'メンバー更新 · テーマパック ↗')}</span>
+        <span>{say(lang, '預覽主題素材包', 'Preview theme packs', '테마 팩 미리보기', 'テーマパックを見る')}</span>
       </a>
     </div>
   );

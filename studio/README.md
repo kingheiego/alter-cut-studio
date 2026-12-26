@@ -3,7 +3,7 @@
 A video editor for short social videos. It runs on your own computer, and there is no account to create.
 
 - Edit on a full timeline: trim, split, speed, keyframes, captions and several audio tracks.
-- 51 motion effects, 24 transitions, 22 clearly different filter looks, 273 fonts and 320 sound effects.
+- Browse 69 motion and visual presets, 24 transitions and 28 filters in the free catalogue.
 - Change the words, colours, fonts and position of every effect. Drag and resize the parts on the canvas.
 - Export MP4 in 9:16, 16:9 or 1:1, with no watermark.
 - Work in English, 繁體中文, 한국어 or 日本語.
@@ -36,9 +36,9 @@ Nothing, until you turn on an online feature:
 - **Your own ElevenLabs or Fish Audio key** sends the script, or the recording you choose, to that service.
 - **An AI tool you connect** can read the project you open with it.
 
-## Install Ongoing Effect Drops & Asset Packs (`.acpack`)
+## Install an asset pack (`.acpack`)
 
-New effects ship as signed `.acpack` files (ongoing effect drops or themed asset packs). You do **not** need to reinstall the editor:
+Optional theme packs ship as signed `.acpack` files. You do **not** need to reinstall the editor:
 
 1. Open Alter Cut Studio → click **Effects → Packs (效果 → 素材包)**.
 2. Drag and drop the `.acpack` file into the panel (or click **Add Pack** and pick the file).
@@ -46,7 +46,7 @@ New effects ship as signed `.acpack` files (ongoing effect drops or themed asset
 
 If you use an AI assistant connected via MCP, just say:
 
-> Install this Alter Cut effect pack: `/path/to/alter-cut-member-update-01.acpack`
+> Verify and install the attached .acpack in Alter Cut Studio. List its effects without editing my project.
 
 ## 繁體中文｜安裝與使用指南
 
@@ -58,9 +58,9 @@ If you use an AI assistant connected via MCP, just say:
 2. 在此資料夾執行 `node setup.mjs`：自動安裝依賴、檢查 MCP 並輸出一條 3 秒測試片 `first-render.mp4`。
 3. 直接執行 `npm start`（或 `node start.mjs`；Windows 用家亦可直接雙擊 `start-windows.bat`），系統會自動啟動並打開瀏覽器 http://127.0.0.1:48173 開始剪片。
 
-### 加入持續更新效果包或獨立素材包（`.acpack`）
+### 加入主題素材包（`.acpack`）
 
-後續持續更新的新效果或獨立主題素材包均為簽名 `.acpack` 檔，不用重裝編輯器：
+下載已簽署的 `.acpack` 檔案，不用解壓縮，也不用重裝編輯器：
 
 1. 打開 Alter Cut Studio → 左側選 **效果 → 素材包**。
 2. 直接把 `.acpack` 檔案拖入面板（或按「加入素材包」選取檔案）。
@@ -83,4 +83,4 @@ The free edition is open source under the GNU AGPL, version 3 or later, with a p
 
 The videos you make are yours, including paid work. Fonts, sounds and libraries keep their own licences, listed in `THIRD_PARTY_LICENSES.md`.
 
-More effects are sold separately as asset packs. The editor works fully without them. Browse Member Ongoing Updates & Paid Standalone Theme Packs at https://alter-cut-scenes.egow.workers.dev/packs.
+More effects are sold separately as theme packs. The editor works without them. Browse https://alter-cut-scenes.egow.workers.dev/packs.
