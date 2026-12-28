@@ -1,0 +1,11 @@
+{
+  "name": "alter-cut-studio-bundle",
+  "version": "7.1.6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "start": "node start.mjs",
+    "update": "node update.mjs"
+  }
+}

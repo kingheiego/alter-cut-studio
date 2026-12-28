@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解構與還原分鏡報告範本</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow"><span>ALTER CREATOR</span><span class="chip">解構到還原</span></div>
+    <h1>影片解構與還原分鏡報告</h1>
+    <p class="lede">每列均附「原片截圖」與可點擊放大的「重建後效果」預覽。勾選你要照做、想調整或跳過的鏡頭，最後一鍵複製提示詞交回 AI。</p>
+  </header>
+  <table class="timeline">
+    <thead>
+      <tr>
+        <th>時間段</th>
+        <th>原片截圖 / 重建後效果（點擊放大）</th>
+        <th>畫面與剪輯作用</th>
+        <th>勾選決定</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-shot="S01" data-title="開場標題與人物">
+        <td><strong>S01</strong><br>00:00–00:03</td>
+        <td>
+          <div class="compare-grid">
+            <div class="compare-col">
+              <span class="cap">原片截圖</span>
+              <button type="button" class="zoom rebuild-preview-card" data-zoom-title="S01 · 原片截圖">
+                <strong>請插入原片截圖</strong>
+                <small>點擊放大查看細節與構圖</small>
+              </button>
+            </div>
+            <div class="compare-col">
+              <span class="cap">重建後效果（點擊放大）</span>
+              <button type="button" class="zoom rebuild-preview-card" data-zoom-title="S01 · 重建後效果預覽">
+                <strong>原生字卡＋乾淨素材預覽</strong>
+                <small>頂部標題卡：淡入上浮 0.35s；主字幕 Y=84%</small>
+              </button>
+            </div>
+          </div>
+        </td>
+        <td>
+          <b class="event-title">開場鉤子與角色進場</b>
+          <p><span class="key">動效</span>標題由小放大入場，附輕微推進音效。</p>
+          <p><span class="key">原生圖層</span>ac-person-lower-third / T 主字幕軌 / A1 whoosh</p>
+        </td>
+        <td class="decision-cell">
+          <div class="decision-pills">
+            <label class="decision-pill"><input type="radio" name="d-S01" value="要照做" checked><span>要照做</span></label>
+            <label class="decision-pill"><input type="radio" name="d-S01" value="改一下"><span>改一下</span></label>
+            <label class="decision-pill"><input type="radio" name="d-S01" value="不要"><span>不要</span></label>
+          </div>
+          <textarea class="decision-note" placeholder="選填：補充你想調整的顏色、字句或節奏"></textarea>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <section class="copy-bar" id="copy-bar">
+    <h2>一鍵複製提示詞</h2>
+    <div class="copy-bar-actions">
+      <button type="button" class="copy-prompt-btn" id="copy-btn">一鍵複製勾選結果提示詞</button>
+      <span class="copy-status" id="copy-status" role="status"></span>
+    </div>
+    <textarea class="copy-output" id="copy-output" readonly aria-label="產生的 AI 提示詞"></textarea>
+  </section>
+</main>
+<dialog id="lightbox" style="max-width:92vw;max-height:92vh;border:1.5px solid #6d28d9;border-radius:12px;padding:16px;background:#fff">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+    <strong id="lb-title" style="color:#4c1d95">預覽</strong>
+    <button type="button" id="lb-close" style="padding:6px 12px;border:1px solid #d1d5db;border-radius:7px;background:#fff;cursor:pointer">關閉</button>
+  </div>
+  <div id="lb-body"></div>
+</dialog>
+<script>
+(() => {
+  const buildPrompt = () => {
+    const lines = ['請按以下解構報告勾選結果，在 Alter Cut Studio 以原生可編輯圖層重建：'];
+    document.querySelectorAll('tr[data-shot]').forEach((tr) => {
+      const id = tr.dataset.shot;
+      const title = tr.dataset.title || '';
+      const pick = tr.querySelector('input[type="radio"]:checked')?.value || '要照做';
+      const note = tr.querySelector('.decision-note')?.value.trim() || '';
+      lines.push(`- ${id} ${title}：【${pick}】${note ? ' 備註：' + note : ''}`);
+    });
+    return lines.join('\n');
+  };
+  const out = document.getElementById('copy-output');
+  const status = document.getElementById('copy-status');
+  const sync = () => { out.value = buildPrompt(); };
+  document.addEventListener('change', sync);
+  document.addEventListener('input', sync);
+  sync();
+  document.getElementById('copy-btn').addEventListener('click', async () => {
+    sync();
+    try { await navigator.clipboard.writeText(out.value); status.textContent = '已複製提示詞，可貼回 AI 聊天室。'; }
+    catch { out.select(); status.textContent = '請按 Ctrl/Cmd+C 複製下方提示詞。'; }
+  });
+  const dlg = document.getElementById('lightbox');
+  const lbTitle = document.getElementById('lb-title');
+  const lbBody = document.getElementById('lb-body');
+  document.querySelectorAll('.zoom').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lbTitle.textContent = btn.dataset.zoomTitle || '放大預覽';
+      lbBody.innerHTML = btn.innerHTML;
+      dlg.showModal();
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', () => dlg.close());
+})();
+</script>
+</body>
+</html>

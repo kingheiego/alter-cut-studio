@@ -1,0 +1,4 @@
+interface:
+  display_name: "Alter Creator"
+  short_description: "拆片與製作、選曲配聲、定稿驗收、分類收納素材及品牌草稿交付"
+  default_prompt: "用 $alter-creator 按我的素材和目標創作影片；要提示詞時交完整稿，要實作時使用已接通的工具完成並驗收。"

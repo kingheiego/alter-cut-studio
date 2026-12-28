@@ -1,0 +1,7 @@
+node_modules/
+studio/local-data/
+studio/studio-port
+first-render.mp4
+.update-tmp/
+*.local.md
+.DS_Store
