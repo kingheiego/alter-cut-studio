@@ -1,6 +1,6 @@
-# Third-party notices for Alter Cut Studio 7.1.7
+# Third-party notices for Alter Cut Studio 7.1.8
 
-Generated: 2026-12-29T13:52:42.977Z
+Generated: 2026-12-29T16:21:03.801Z
 
 ## 1. Fonts (273 title fonts, 10 caption fonts, 3 interface fonts)
 

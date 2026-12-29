@@ -49,6 +49,7 @@ export const storyboardTools = [
         chosenVariant: { enum: ['A', 'B', 'C'] },
         mode: { enum: ['preview_first', 'auto_director'] },
         instruction: { type: 'string' },
+        captionText: { type: 'string', description: 'Visible subtitle for the three previews. The editing instruction is kept separate.' },
         mediaId: { type: 'string' },
         clipStart: { type: 'number' },
         clipEnd: { type: 'number' },

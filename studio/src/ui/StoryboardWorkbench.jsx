@@ -107,7 +107,7 @@ export function StoryboardWorkbench({
         setCurrentRevision(d.currentRevision || 1);
         setHasConflict(Boolean(d.hasConflict));
         const nextInst = {};
-        for (const s of d.draft?.shots || []) nextInst[s.shotId] = s.instruction || '';
+        for (const s of d.draft?.shots || []) nextInst[s.shotId] = s.variants?.find(v=>v.key===s.chosenVariant)?.captions?.[0]?.text || '';
         setInstEdits(nextInst);
       }
     } catch {}
@@ -190,7 +190,7 @@ export function StoryboardWorkbench({
     const out = await callSb('/api/storyboard/draft', { mode }, 'generate');
     if (out?.draft) {
       const nextInst = {};
-      for (const s of out.draft.shots || []) nextInst[s.shotId] = s.instruction || '';
+      for (const s of out.draft.shots || []) nextInst[s.shotId] = s.variants?.find(v=>v.key===s.chosenVariant)?.captions?.[0]?.text || '';
       setInstEdits(nextInst);
       onNotice?.(T('已產生 A／B／C 真實畫面分鏡草稿（未批准前不會修改時間軸）'));
     }
@@ -454,9 +454,10 @@ export function StoryboardWorkbench({
                     type="text"
                     className="ac-text-input"
                     aria-label={T(`分鏡 ${shot.index + 1} 修改指示`)}
-                    placeholder={T('輸入這個分鏡的文字指示或字幕重點（儲存後自動更新 A／B／C 畫面預覽）')}
+                    placeholder={T('字幕')}
+                    aria-label={T('字幕')}
                     disabled={isLocked}
-                    value={instEdits[shot.shotId] ?? shot.instruction ?? ''}
+                    value={instEdits[shot.shotId] ?? shot.variants?.[0]?.captions?.[0]?.text ?? ''}
                     onChange={(e) => setInstEdits((prev) => ({ ...prev, [shot.shotId]: e.target.value }))}
                   />
                   <button
@@ -464,8 +465,8 @@ export function StoryboardWorkbench({
                     className="ac-secondary-btn sm"
                     disabled={isLocked || Boolean(busy)}
                     onClick={async () => {
-                      const out = await callSb('/api/storyboard/select', { shotId: shot.shotId, instruction: instEdits[shot.shotId] ?? '' }, 'inst');
-                      if (out) onNotice?.(T('已更新分鏡指示並重新產生預覽'));
+                      const out = await callSb('/api/storyboard/select', { shotId: shot.shotId, captionText: instEdits[shot.shotId] ?? shot.variants?.[0]?.captions?.[0]?.text ?? '' }, 'inst');
+                      if (out) onNotice?.(T('更新預覽'));
                     }}
                   >
                     <span>{T('更新預覽')}</span>

@@ -33,6 +33,8 @@ const FILTER_FFMPEG = {
   noir: 'hue=s=0,curves=m=0/0 0.25/0.16 0.75/0.86 1/1',
   'warm-cinematic': 'hue=s=1.10,colorbalance=rm=0.07:gm=0.02:bm=-0.06',
   'cool-crisp': 'hue=s=0.95,colorbalance=rm=-0.04:bm=0.07',
+  amber: 'hue=s=1.10,colorbalance=rm=0.07:gm=0.02:bm=-0.06',
+  'arctic-blue': 'hue=s=0.95,colorbalance=rm=-0.04:bm=0.07',
   'deep-glow': 'hue=s=1.14,curves=m=0/0.02 0.5/0.54 1/1',
   halation: 'hue=s=1.08,colorbalance=rh=0.06:bh=-0.03',
   'vintage-film': 'hue=s=0.84,colorbalance=rs=0.04:bm=-0.04,curves=m=0/0.04 1/0.96',
@@ -88,11 +90,11 @@ function normalizeVariant(v, key, shotDur, fallbackClip, projectId, shotId, stam
   };
 }
 
-function buildDefaultVariants(shot, fallbackClip, projectId, stamp, instruction = '') {
+function buildDefaultVariants(shot, fallbackClip, projectId, stamp) {
   const baseDur = Math.max(0.5, Number(shot.duration) || 3);
   const title = safeStr(shot.title || '重點畫面', 42);
-  const note = safeStr(instruction || shot.instruction || '', 120);
-  const cueText = safeStr(note || shot.captionText || title, 48);
+  const note = safeStr(shot.subtitle || '', 120);
+  const cueText = safeStr(shot.captionText || title, 48);
   const c0 = {
     id: fallbackClip?.id || '',
     start: safeNum(fallbackClip?.start, 0, 36000, 0),
@@ -117,7 +119,7 @@ function buildDefaultVariants(shot, fallbackClip, projectId, stamp, instruction 
       layers: [{
         id: `${shot.shotId}-fx-a`, kind: 'ac', track: 'FX', presetId: 'ac-person-lower-third',
         label: `${title} · 名牌`, start: 0, duration: Math.min(baseDur, 3.2),
-        props: { ac: { dock: 'bottom-left', fields: { title, subtitle: note || '核心重點說明', variant: 'lower-third', accentColor: '#4f46e5' } } },
+        props: { ac: { dock: 'top-left', fields: { title, subtitle: note, variant: 'lower-third', accentColor: '#4f46e5' } } },
       }],
       captions: [{ id: `${shot.shotId}-cap-a`, track: 'T', start: 0, end: baseDur, text: cueText, style: 'pill' }],
     }, 'A', baseDur, c0, projectId, shot.shotId, stamp),
@@ -129,11 +131,11 @@ function buildDefaultVariants(shot, fallbackClip, projectId, stamp, instruction 
       headline: title,
       badgeText: '重點推進',
       accentColor: '#b45309',
-      clip: { ...c0, zoom: 1.12, panY: -2, filter: 'warm-cinematic', transition: 'whip-push' },
+      clip: { ...c0, zoom: 1.12, panY: -2, filter: 'amber', transition: 'whip-push' },
       layers: [{
         id: `${shot.shotId}-fx-b`, kind: 'ac', track: 'FX', presetId: 'ac-custom-mg',
         label: `${title} · 重點卡`, start: 0, duration: Math.min(baseDur, 3.0),
-        props: { ac: { dock: 'top', fields: { title, subtitle: note || '推近聚焦關鍵句', badge: 'KEY POINT', accentColor: '#b45309' } } },
+        props: { ac: { dock: 'top', fields: { title, subtitle: note, badge: 'KEY POINT', accentColor: '#b45309' } } },
       }],
       captions: [{ id: `${shot.shotId}-cap-b`, track: 'T', start: 0, end: baseDur, text: cueText, style: 'karaoke' }],
     }, 'B', baseDur, c0, projectId, shot.shotId, stamp),
@@ -145,11 +147,11 @@ function buildDefaultVariants(shot, fallbackClip, projectId, stamp, instruction 
       headline: title,
       badgeText: '觀點強調',
       accentColor: '#0f766e',
-      clip: { ...c0, zoom: 1.06, panY: 0, filter: 'cool-crisp', transition: 'flash-cut' },
+      clip: { ...c0, zoom: 1.06, panY: 0, filter: 'arctic-blue', transition: 'flash-cut' },
       layers: [{
         id: `${shot.shotId}-fx-c`, kind: 'ac', track: 'FX', presetId: 'ac-custom-mg',
         label: `${title} · 觀點標題`, start: 0, duration: Math.min(baseDur, 3.0),
-        props: { ac: { dock: 'center', fields: { title, subtitle: note || '高對比重點強調', badge: 'FOCUS', accentColor: '#0f766e' } } },
+        props: { ac: { dock: 'center', fields: { title, subtitle: note, badge: 'FOCUS', accentColor: '#0f766e' } } },
       }],
       captions: [{ id: `${shot.shotId}-cap-c`, track: 'T', start: 0, end: baseDur, text: cueText, style: 'editorial' }],
     }, 'C', baseDur, c0, projectId, shot.shotId, stamp),
@@ -200,7 +202,7 @@ export async function saveStoryboardDraft(stateDir, projectDoc, input = {}) {
     const fb = s.fallbackClip || s.variants?.[0]?.clip || { id: '', start: 0, end: dur };
     const variants = Array.isArray(s.variants) && s.variants.length >= 3
       ? ['A', 'B', 'C'].map((k, vi) => normalizeVariant(s.variants.find((x) => safeKey(x?.key) === k) || s.variants[vi], k, dur, fb, projectId, shotId, stamp))
-      : buildDefaultVariants({ ...s, shotId, duration: dur }, fb, projectId, stamp, s.instruction);
+      : buildDefaultVariants({ ...s, shotId, duration: dur }, fb, projectId, stamp);
     const status = s.status === 'locked' ? 'locked' : (s.status === 'approved' ? 'approved' : 'pending');
     return {
       shotId,
@@ -273,15 +275,20 @@ export async function selectShotOption(stateDir, projectId, input = {}) {
     if (typeof input.locked === 'boolean') {
       shot.status = input.locked ? 'locked' : 'approved';
     }
-    if (shot.status === 'locked' && (input.chosenVariant || input.mediaId || input.instruction !== undefined) && input.locked !== true) {
+    if (shot.status === 'locked' && (input.chosenVariant || input.mediaId || input.instruction !== undefined || input.captionText !== undefined)) {
       throw Object.assign(new Error('該分鏡已鎖定，請先解鎖再修改。'), { code: 'SHOT_LOCKED' });
     }
     if (input.chosenVariant) shot.chosenVariant = safeKey(input.chosenVariant);
     if (input.instruction !== undefined) {
       shot.instruction = safeStr(input.instruction, 400);
-      for (const v of shot.variants) {
-        if (v.captions?.length) v.captions[0] = { ...v.captions[0], text: shot.instruction || shot.title };
+    }
+    if (input.captionText !== undefined) {
+      const text=safeStr(input.captionText,400)
+      for(const v of shot.variants){
+        if(v.captions.length)v.captions[0]={...v.captions[0],text}
+        else if(text)v.captions.push({id:`${shot.shotId}-${v.key}-cue`,track:'T',start:0,end:shot.duration,text})
       }
+      shot.status='pending'
     }
     if (input.mediaId) {
       const targetKey = input.applyToAllVariants ? null : safeKey(input.variantKey || shot.chosenVariant);
@@ -436,13 +443,18 @@ export async function renderVariantPreviewJpeg(stateDir, projectDoc, shotId, var
   const filterExpr = FILTER_FFMPEG[v.clip?.filter] || '';
   const scaleW = Math.round(tw * zoom);
   const scaleH = Math.round(th * zoom);
-  const caption = safeStr(v.captions?.[0]?.text || shot.instruction || shot.title, 26);
+  const caption = safeStr(v.captions?.[0]?.text ?? '', 26);
   const headline = safeStr(v.headline || shot.title, 20);
   const badge = safeStr(v.badgeText || `方案 ${k}`, 12);
 
-  const fontArg = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc';
-  const fallbackMacFont = '/System/Library/Fonts/PingFang.ttc';
-  const fontFile = existsSync(fontArg) ? fontArg : (existsSync(fallbackMacFont) ? fallbackMacFont : '');
+  const fontFile = [
+    '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
+    '/System/Library/Fonts/PingFang.ttc',
+    '/System/Library/Fonts/STHeiti Medium.ttc',
+    '/System/Library/Fonts/Supplemental/Arial Unicode.ttf',
+    'C:/Windows/Fonts/msjhbd.ttc','C:/Windows/Fonts/msyhbd.ttc',
+    'C:/Windows/Fonts/YuGothB.ttc','C:/Windows/Fonts/malgunbd.ttf',
+  ].find(file=>existsSync(file))?.replace(':','\\:') || '';
 
   const baseVf = [
     `scale=${scaleW}:${scaleH}:force_original_aspect_ratio=increase`,
