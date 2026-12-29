@@ -122,23 +122,15 @@ const headerSize = new ResizeObserver(([entry]) => {
 });
 function draw() {
   build();
-  const past = released(), now = past.at(-1), next = RELEASES.find((r) => r.week > weekOf()), byId = new Map(entries.filter((e) => e.group === 'effect').map((e) => [e.add.presetId, e]));
   let hero;
-  if (now) {
-    hero = now.ids.map((id) => byId.get(id)).filter(Boolean).map((e) => cardOf([e]));
-  } else {
+    {
     hero = entries.filter(e=>e.group==='effect' && isV7(e.add.presetId)).slice(0,3).map(e=>cardOf([e]));
   }
   document.title = `Alter Cut · ${L('展示館', 'Showcase', '쇼케이스', 'ショーケース')}`;
   const heroHtml = hero.length ? weekSection({
-    title: now
-      ? L('本週三款<br>新效果', 'Three new <br>effects', '이번 주 <br>새 효과 세 가지', '今週の<br>新しい効果')
-      : L('精選畫布<br>直改效果', 'Featured <br>canvas effects', '추천 캔버스<br>직접 편집 효과', '注目のキャンバス<br>直接編集効果'),
-    range: now
-      ? dates(weekDates(now.week))
-      : L('Alter Cut Studio · 畫布直接改字改色', 'Alter Cut Studio · Edit directly on canvas', 'Alter Cut Studio · 캔버스 직접 편집', 'Alter Cut Studio · キャンバス直接編集'),
+    title: L('精選畫布<br>直改效果', 'Featured <br>canvas effects', '추천 캔버스<br>직접 편집 효과', '注目のキャンバス<br>直接編集効果'),
+    range: L('Alter Cut Studio · 畫布直接改字改色', 'Alter Cut Studio · Edit directly on canvas', 'Alter Cut Studio · 캔버스 직접 편집', 'Alter Cut Studio · キャンバス直接編集'),
     items: hero,
-    note: now && next ? L(`下星期：${next.ids.map((id) => byId.get(id)?.title).filter(Boolean).join('、')}`, `Next week: ${next.ids.map((id) => byId.get(id)?.title).filter(Boolean).join(', ')}`, `다음 주: ${next.ids.map((id) => byId.get(id)?.title).filter(Boolean).join(', ')}`, `来週：${next.ids.map((id) => byId.get(id)?.title).filter(Boolean).join('、')}`) : '',
       }) : '';
   const actions = `${''}<a class="btn" href="/" aria-label="${L('打開工作台', 'Open Studio', '스튜디오 열기', 'スタジオを開く')}"><span class="long">${L('打開工作台', 'Open Studio', '스튜디오 열기', 'スタジオを開く')}</span><span class="short">${L('工作台', 'Studio', '편집', '編集')}</span></a>`;
   let privateShelf = '';
