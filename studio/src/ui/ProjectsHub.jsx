@@ -38,26 +38,8 @@ export function ProjectsHub({
   onQuickStart,
 }) {
   const [previewId,setPreviewId]=useState(null);
-  const [cacheStatus,setCacheStatus]=useState(null);
-  const [cacheOpen,setCacheOpen]=useState(false);
-  const [cacheBusy,setCacheBusy]=useState(false);
-  const [prepState,setPrepState]=useState(null);
-  const refreshCache=React.useCallback(()=>fetch('/api/cache/status').then(r=>r.ok?r.json():null).then(v=>{if(v)setCacheStatus(v)}).catch(()=>{}),[]);
-  React.useEffect(()=>{refreshCache();let es;try{es=new EventSource('/api/events');es.addEventListener('cache-progress',ev=>{try{const d=JSON.parse(ev.data);setPrepState(d.phase==='ready'?null:d);if(d.phase==='ready')refreshCache();}catch{}});es.addEventListener('cache-slimmed',()=>refreshCache());}catch{}return()=>{try{es?.close();}catch{}}},[refreshCache]);
-  const openWithCache=async(proj)=>{
-    if(proj._isCachedLocally===false){
-      setPrepState({projectId:proj.id,name:proj.p?.name||proj.id,phase:'checking',doneFiles:0,totalFiles:0,doneBytes:0,totalBytes:0,fileName:''});
-      try{
-        const r=await fetch(`/api/cache/prepare/${encodeURIComponent(proj.id)}`,{method:'POST'});
-        if(!r.ok)throw Error('素材下載失敗');
-        setPrepState(null);refreshCache();
-      }catch(e){setPrepState(null);note(e.message||'素材下載失敗');return;}
-    }
-    onOpenProject(proj);
-  };
-  const runSlim=async(mode='idle')=>{setCacheBusy(true);try{const r=await fetch('/api/cache/slim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode})});const j=await r.json();note(j.freedMb>0?`已釋放本機快取 ${j.freedMb} MB（NAS 正本完整保留）`:'目前沒有需要釋放的閒置快取');await refreshCache();}catch{note('釋放快取失敗');}finally{setCacheBusy(false);}};
-  const setTtl=async(hours)=>{try{const r=await fetch('/api/cache/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ttlHours:Number(hours)})});setCacheStatus(await r.json());}catch{}};
-  const assets=React.useMemo(()=>new Map((media||[]).map(a=>[a.id,a])),[media]);
+  const openWithCache=onOpenProject;
+    const assets=React.useMemo(()=>new Map((media||[]).map(a=>[a.id,a])),[media]);
   const l=labels[lang]||labels[0], pl=pathLabels[lang]||pathLabels[0], [lib,setLib]=useState(null),[filter,choose]=useState('*'),[modal,show]=useState(null),[infoModal,setInfoModal]=useState(null),[copiedKey,setCopiedKey]=useState(''),[copyError,setCopyError]=useState(''),[value,edit]=useState(''),[message,note]=useState(''),[busy,work]=useState(false);
   React.useEffect(()=>{let active=true;const read=()=>fetch('/api/project-library').then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(active)setLib(v)}).catch(()=>{if(active)note(T('未能讀取專案分類，請重新整理。'))});read();window.addEventListener('alter-library-changed',read);return()=>{active=false;window.removeEventListener('alter-library-changed',read)}},[]);
   const folders=lib?.folders||[],membership=lib?.membership||{},trash=lib?.trash||[],storage=lib?.storage||null,folder=folders.find(f=>f.id===filter),section=folder?.name||(filter==='#'?l[3]:filter===''?l[2]:l[1]);
@@ -140,11 +122,7 @@ export function ProjectsHub({
             <Icons.Grid size={14} />
             <span>{say(lang, '效果展示館', 'Effects Showcase', '효과 쇼케이스', '効果ショーケース')}</span>
           </a>
-          {cacheStatus && cacheStatus.storageMode !== 'disabled' && (
-            <button type="button" className="ac-secondary-btn sm ac-cache-pill" onClick={()=>{setCacheOpen(v=>!v);refreshCache();}}>
-              <span>{say(lang, `本機快取 ${cacheStatus.cachedMb >= 1024 ? cacheStatus.cachedGb + ' GB' : cacheStatus.cachedMb + ' MB'}`, `Cache ${cacheStatus.cachedMb >= 1024 ? cacheStatus.cachedGb + ' GB' : cacheStatus.cachedMb + ' MB'}`, `캐시 ${cacheStatus.cachedMb >= 1024 ? cacheStatus.cachedGb + ' GB' : cacheStatus.cachedMb + ' MB'}`, `キャッシュ ${cacheStatus.cachedMb >= 1024 ? cacheStatus.cachedGb + ' GB' : cacheStatus.cachedMb + ' MB'}`)}</span>
-            </button>
-          )}
+          {}
           <button type="button" className="ac-secondary-btn sm" onClick={onOpenPacks}>
             <Icons.Folder size={14} />
             <span>{t('assetPacks')}</span>
@@ -270,7 +248,7 @@ export function ProjectsHub({
                 const fxCount = (proj.p.layers || []).length ? (proj.p.layers || []).filter((l) => l.kind !== 'sfx').length : totalLayers;
                 const sfxCount = (proj.p.layers || []).filter((l) => l.kind === 'sfx').length;
                 const isCached = proj._isCachedLocally !== false;
-                const isColdStub = Boolean((proj._nasRemoteStub || !isCached) && !hasRealClips && Number(proj._durationSec || 0) <= 0);
+                const isColdStub = Boolean((!isCached) && !hasRealClips && Number(proj._durationSec || 0) <= 0);
                 return (
                   <article key={proj.id} className="ac-proj-card is-clickable" data-project-id={proj.id}
                     onClick={e => { if (e.target.closest('button, input, select, a, label')) return; openWithCache(proj); }}
@@ -281,7 +259,7 @@ export function ProjectsHub({
                     onKeyDown={e=>{if(e.key==='Escape')setPreviewId(null); else if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();onOpenProject(proj);}}}>
                     <ProjectPreview projectId={proj.id} hasServerPreview={Boolean(proj._hasPreview)} isColdStub={isColdStub} isCloud={!isCached} lang={lang} p={proj.p} assets={assets} active={previewId===proj.id} onTapPreview={()=>setPreviewId(cur=>cur===proj.id?null:proj.id)}/>
                     <div className="ac-proj-card-top">
-                      <span className="ac-starter-ratio">{aspect}</span>{cacheStatus?.storageMode!=='disabled'&&<span className={`ac-cache-tag ${isCached?'is-local':'is-cloud'}`}>{isCached?say(lang,'本機快取','Cached','로컬 캐시','キャッシュ'):say(lang,'雲端工程','Cloud','클라우드','クラウド')}</span>}
+                      <span className="ac-starter-ratio">{aspect}</span>{}
                       <span className="ac-meta-chip">{isColdStub ? say(lang, '點開同步', 'Open to sync', '열어 동기화', '開いて同期') : say(lang, `${dur}s · ${clipCount} 鏡 · ${fxCount} 層${sfxCount?` · ${sfxCount} 音`:''}`, `${dur}s · ${clipCount} clips · ${fxCount} layers${sfxCount?` · ${sfxCount} sfx`:''}`, `${dur}s · ${clipCount}컷 · ${fxCount}층${sfxCount?` · ${sfxCount}음`:''}`, `${dur}s · ${clipCount}カット · ${fxCount}層${sfxCount?` · ${sfxCount}音`:''}`)}</span>
                     </div>
                     <h3 className="ac-proj-card-title" title={proj.p.name}>{proj.p.name || t('untitled')}</h3>
@@ -351,55 +329,8 @@ export function ProjectsHub({
           </div>
         </ModalDialog>}
       </main>
-      {cacheOpen && cacheStatus && (
-        <div className="ac-cache-popover" role="dialog" aria-label="本機快取與自動瘦身設定">
-          <div className="ac-cache-pop-head">
-            <strong>本機 SSD 快取與自動瘦身</strong>
-            <button type="button" className="ac-icon-btn sm" aria-label="關閉" onClick={()=>setCacheOpen(false)}>×</button>
-          </div>
-          <p className="ac-cache-pop-desc">
-            目前本機快取 <strong>{cacheStatus.cachedMb >= 1024 ? `${cacheStatus.cachedGb} GB` : `${cacheStatus.cachedMb} MB`}</strong>（上限 {cacheStatus.maxGb} GB）。所有工程正本永遠保存在 NAS，閒置素材自動騰空。
-          </p>
-          <label className="ac-cache-pop-row">
-            <span>自動瘦身週期</span>
-            <select value={cacheStatus.ttlHours} onChange={e=>setTtl(e.target.value)}>
-              <option value={24}>24 小時未開自動清理</option>
-              <option value={72}>3 日未開自動清理</option>
-              <option value={168}>7 日未開自動清理</option>
-            </select>
-          </label>
-          <div className="ac-cache-pop-actions">
-            <button type="button" className="ac-secondary-btn sm" disabled={cacheBusy} onClick={()=>runSlim('idle')}>{cacheBusy?'清理中…':'立即清理閒置快取'}</button>
-            <button type="button" className="ac-ghost-btn sm" disabled={cacheBusy} onClick={()=>runSlim('all-except-active')}>只留使用中工程</button>
-          </div>
-          {Array.isArray(cacheStatus.recentEvictions) && cacheStatus.recentEvictions.length > 0 && (
-            <div className="ac-cache-log">
-              <div className="ac-cache-log-title">最近自動騰空紀錄</div>
-              {cacheStatus.recentEvictions.slice(0, 3).map((ev, i) => (
-                <div key={i} className="ac-cache-log-item">
-                  <span>{new Date(ev.at).toLocaleString('zh-Hant', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' })}</span>
-                  <strong>釋放 {ev.freedMb} MB</strong>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-      {prepState && (
-        <div className="ac-cache-prep-backdrop" role="dialog" aria-live="polite" aria-label="正在下載工程素材">
-          <div className="ac-cache-prep-card">
-            <strong>{prepState.phase === 'checking' ? '正在核對 NAS 素材…' : '正在從 NAS 下載工程素材'}</strong>
-            <div className="ac-cache-prep-sub">{prepState.fileName || prepState.name || prepState.projectId}</div>
-            <div className="ac-cache-prep-bar">
-              <div style={{ width: `${prepState.totalBytes > 0 ? Math.min(100, Math.round((prepState.doneBytes / prepState.totalBytes) * 100)) : 20}%` }} />
-            </div>
-            <div className="ac-cache-prep-meta">
-              <span>{prepState.totalFiles > 0 ? `${prepState.doneFiles} / ${prepState.totalFiles} 個檔案` : '準備中…'}</span>
-              <span>{prepState.totalBytes > 0 ? `${(prepState.doneBytes/1048576).toFixed(1)} / ${(prepState.totalBytes/1048576).toFixed(1)} MB` : ''}</span>
-            </div>
-          </div>
-        </div>
-      )}
+      {}
+      {}
     </div>
   );
 }

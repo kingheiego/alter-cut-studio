@@ -218,12 +218,12 @@ export const SCENES_M = [
   {
     id: 'v7-underline', follow: true, use: 'spoken', dur: 6, colors: ['#fffaf2', '#ff6a55', '#15100e'], bg: 'set-linen', anchor: { x: 50, y: 78 },
     names: ['重點畫線', 'Underline It', '밑줄 긋기', '下線でひとこと'], find: '跟聲|口播|字幕|底線|畫線|重點|spoken|captions|underline|자막|밑줄|字幕|下線', fields: field(7),
-    draw: lines({ mark: true, need: 10, cap: 0.125, lead: 0.5, come: 'slide', fat: 'notosanstc', accent: 'kanit', role: { zh: 'notosanstc', en: 'kanit', ko: 'notosanskr', ja: 'notosansjp' } }),
+    draw: lines({ mark: true, need: 10, cap: 0.125, lead: 0.5, come: 'slide', fat: 'notosanstc', accent: 'bowlbyone', role: { zh: 'notosanstc', en: 'kanit', ko: 'notosanskr', ja: 'notosansjp' } }),
   },
   {
     id: 'v7-focus-in', follow: true, use: 'spoken', dur: 6, colors: ['#fffaf4', '#d6c2ff', '#120f18'], bg: 'set-linen', anchor: { x: 50, y: 78 },
     names: ['對焦出字', 'Pull Focus', '초점 맞추기', 'ピント合わせ'], find: '跟聲|口播|字幕|對焦|模糊|故事|電影|spoken|captions|blur|cinematic|story|자막|초점|字幕|ぼかし', fields: field(8),
-    draw: lines({ cap: 0.125, come: 'blur', fat: 'sweimeatball', accent: 'abril', role: { zh: 'notoseriftc', en: 'abril', ko: 'notoserifkr', ja: 'shipporiminchob1' } }),
+    draw: lines({ cap: 0.125, come: 'blur', fat: 'sweimeatball', accent: 'yesevaone', role: { zh: 'notoseriftc', en: 'abril', ko: 'notoserifkr', ja: 'shipporiminchob1' } }),
   },
   {
     id: 'v7-letter-hop', follow: true, use: 'spoken', dur: 6, colors: ['#fffdf9', '#a9b8ff', '#0f1120'], bg: 'set-linen', anchor: { x: 50, y: 78 },

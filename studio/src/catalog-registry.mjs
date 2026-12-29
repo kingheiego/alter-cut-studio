@@ -1,5 +1,9 @@
-// 統一編號、最新優先排序（Newest-First）與每週更新清單。
-// 新增任何效果、模板、濾鏡、轉場、字體或素材包，一律由本模組賦予穩定編號並置頂顯示。
+// Codes are display labels. The persistent key is always the asset ID.
+import { displayOrder } from './display-order.mjs';
+
+export function displayCatalog(items, prefix, weeklyMeta) {
+  return assignCatalogCodes(displayOrder(mergeWeeklyDropMeta(items, weeklyMeta)), prefix);
+}
 export function assignCatalogCodes(items = [], prefix = 'FX') {
   return items.map((it, idx) => ({
     ...it,

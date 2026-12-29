@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { displayOrder } from '../display-order.mjs';
 import { ModalDialog } from './Modals.jsx';
 import { buildLiveStageHtml } from '../stage.mjs';
 import { initial, canvasSize } from '../model.mjs';
@@ -121,7 +122,7 @@ export function TemplatesPanel({
   const replaceablePool = userPool.length ? userPool : fallbackPool;
   const posterPool = [...userPool, ...fallbackPool].filter((m) => Number(m.duration) > 0);
 
-  const list = VIDEO_TEMPLATES.filter((tpl) => ratioFilter === 'all' || tpl.category === ratioFilter);
+  const list = displayOrder(VIDEO_TEMPLATES).filter((tpl) => ratioFilter === 'all' || tpl.category === ratioFilter);
 
   const handleFileChange = async (e) => {
     const files = pickedFiles(e.target.files || []);

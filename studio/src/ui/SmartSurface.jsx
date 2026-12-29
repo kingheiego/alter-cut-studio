@@ -1,4 +1,6 @@
 import React,{useState} from 'react';
+import {displayOrder} from '../display-order.mjs';
+import {styleBrief} from '../reference-style.mjs';
 import {findSurface,surfaces} from '../surface-map.mjs';
 import {quadOk} from '../corner-pin.mjs';
 import {atlasIndex,shellGroups,fieldGroups,fieldName,shellTitle,fieldPath} from '../atlas-labels.mjs';
@@ -30,18 +32,18 @@ export function SmartSurface({clip,patch,lang,media,children}){
    {!!atlasIndex.stock.length&&<button type="button" className="ac-set-clear" onClick={()=>{setClassic(!classic);select(0)}}>{classic?l('切換分層套版|Layered frames|레이어형|レイヤー型'):l('查看一體構圖|Photo scenes|사진 장면|写真シーン')}</button>}
    {classic?<><div className="ac-set-categories">{visibleGroups.map(i=><button key={i} type="button" aria-pressed={group===i} onClick={()=>select(i)}>{l(groups[i])}</button>)}</div>
    <div key={group} className="ac-set-list">
-    {surfaces.filter(s=>s.g===group).map(s=><button type="button" key={s.id} data-surface={s.id} aria-pressed={plate===s} onClick={()=>{
+    {displayOrder(surfaces.filter(s=>s.g===group)).map(s=><button type="button" key={s.id} data-surface={s.id} aria-pressed={plate===s} onClick={()=>{
      error(false);setCopied(false);
      change({surface:s.id,device:'macbook',presetId:'mockup-macbook',camera:'zoom-push',bgMode:'transparent',scale:94,screenFit:'cover',surfaceQuad:undefined,surfaceMode:'insert',screenBgMode:s.g===5?'color':'black',screenBgColor:s.id==='navy'?'#000000':'#ffffff'})
     }}><img src={'/showcase-media/surface-'+s.id+'.jpg'} alt="" loading="lazy"/><span>{lang===0?names[s.num]:OWN[s.id]?OWN[s.id][lang-1]:l(groups[group])+' '+(s.num%4+1)}</span></button>)}
    </div></>:<>
    <select aria-label={l('分類|Category|분류|分類')} value={group} onChange={e=>select(+e.target.value)}>{shellGroups.map((g,i)=><option key={i} value={i}>{g[lang]}</option>)}</select>
-   <div className="ac-set-list ac-atlas-grid">{atlasIndex.stock.filter(s=>s.g===group).map(s=><button key={s.id} type="button" data-surface={s.id} aria-pressed={plate===s} onClick={()=>{error(false);change({surface:s.id,device:'macbook',presetId:'mockup-macbook',camera:'zoom-push',scale:94,bgMode:'transparent',surfaceQuad:undefined,surfaceMode:'insert',place:plate?.scene?mk.place:s.scene,screenFit:'contain',screenBgMode:'color',screenBgColor:s.print&&!s.light?'#ffffff':'#141415'})}}>
-     <img alt="" loading="lazy" src={'/showcase-media/atlas/demo-'+s.id+'.jpg'}/><span>{shellTitle(s,lang)}</span></button>)}</div></>}
+   <div className="ac-set-list ac-atlas-grid">{displayOrder(atlasIndex.stock.filter(s=>s.g===group)).map(s=><button key={s.id} type="button" data-surface={s.id} aria-pressed={plate===s} onClick={()=>{error(false);change({surface:s.id,device:'macbook',presetId:'mockup-macbook',camera:'zoom-push',scale:94,bgMode:'transparent',surfaceQuad:undefined,surfaceMode:'insert',place:plate?.scene?mk.place:s.scene,screenFit:'contain',screenBgMode:'color',screenBgColor:s.print&&!s.light?'#ffffff':'#141415'})}}>
+     <img alt="" loading="lazy" src={s.free?'/card-preview/builtin-'+s.id+'.jpg':'/showcase-media/atlas/demo-'+s.id+'.jpg'}/><span>{shellTitle(s,lang)}</span></button>)}</div></>}
    </>}
    {plate?.scene&&section==='place'&&<>
     <select aria-label={l('佈景分類|Backdrop type|배경 유형|背景の種類')} value={placeGroup} onChange={e=>setPlaceGroup(+e.target.value)}>{fieldGroups.map((g,i)=><option key={i} value={i}>{g[lang]}</option>)}</select>
-    <div className="ac-set-list ac-atlas-grid">{atlasIndex.fields.filter(f=>f.g===placeGroup).map(f=><button type="button" key={f.id} aria-pressed={(mk.place||plate.scene)===f.id} onClick={()=>change({place:f.id})}><img alt="" loading="lazy" src={fieldPath(f.id)}/><span>{fieldName(f)[lang]}</span></button>)}</div>
+    <div className="ac-set-list ac-atlas-grid">{displayOrder(atlasIndex.fields.filter(f=>f.g===placeGroup)).map(f=><button type="button" key={f.id} aria-pressed={(mk.place||plate.scene)===f.id} onClick={()=>change({place:f.id})}><img alt="" loading="lazy" src={fieldPath(f.id)}/><span>{fieldName(f)[lang]}</span></button>)}</div>
     <label className="ac-field">{l('匯入背景相片|Import backdrop|배경 사진|背景を読み込む')}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={async e=>{
      const file=e.target.files?.[0];if(!file)return
      uploading(true);notify(l('載入中|Loading|로딩 중|読み込み中'))
@@ -71,9 +73,10 @@ export function SmartSurface({clip,patch,lang,media,children}){
       <button type="button" className="ac-set-clear" onClick={()=>{error(false);change({surfaceQuad:undefined})}}>{l('重設四角|Reset corners|모서리 초기화|四隅をリセット')}</button>
     </details>
     <button type="button" className="ac-set-clear" onClick={async()=>{
-      const msg=`Alter Cut Studio · ${plate.id}. Use my selected clip as the insert. Do not change the original. Copy the edit into a new project. Set clip.mockup = ${JSON.stringify({...mk,surfaceMode:'insert',surfaceQuad:q})}. The four pairs are TL, TR, BR, BL in percent of this plate. Keep the media inside the mapped plane; remeasure if the plate is replaced. Use ${(plate.scene?plate.print:plate.g===5)?'flat fabric print, retain weave and shadows':'the visible inside edges of the bezel'}. ${plate.scene?'Keep shell, background and incoming clip as separate layers. Change shell tint only; transform shell and mapped insert as one.':''} Preserve the media aspect; keep labels editable in the quiet area outside the screen. If the template or its image is missing, report it and stop. Preview first, never publish.`;
+      const msg=styleBrief({id:plate.id,kind:'frame'},lang,
+        (plate.scene?plate.print:plate.g===5) ? l('跟隨紋理和陰影。|Follow texture and shadows.|질감과 그림자를 유지하세요.|質感と影に合わせます。') : '');
       try{await navigator.clipboard.writeText(msg);setCopied(true);setTimeout(()=>setCopied(false),1800)}catch{window.prompt('AI',msg)}
-    }}>{copied?l('已複製|Copied|복사됨|コピー済み'):l('複製 AI 套版指令|Copy AI settings|AI 지시 복사|AI 指示をコピー')}</button>
+    }}>{copied?l('已複製|Copied|복사됨|コピー済み'):l('複製風格參考|Copy style reference|스타일 참고 복사|スタイル参考をコピー')}</button>
     <button type="button" className="ac-set-clear" onClick={()=>{tab('frame');patch({mockup:undefined})}}>{l('移除套版|Remove scene|장면 삭제|シーンを外す')}</button>
    </>}
  </div>

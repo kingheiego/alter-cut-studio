@@ -76,7 +76,8 @@ export function Prompt({ item, lang = 0, preview, iconOnly = false }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const name = say(lang, '重現提示詞', 'Recreation prompt', '재현 프롬프트', '再現プロンプト');
+  const name = ['sfx','media'].includes(item.kind) ? say(lang,'提示詞','Prompt','프롬프트','プロンプト') :
+    say(lang, '風格參考指令', 'Style reference', '스타일 참고', 'スタイル参考');
   const sendToAiQueue = async () => {
     setSending(true);
     try {
@@ -88,7 +89,7 @@ export function Prompt({ item, lang = 0, preview, iconOnly = false }) {
           source: 'prompt-card',
           projectId: pid,
           summary: `${item.label || item.presetId || '效果'} · ${name}`,
-          promptText: promptFor(item),
+          promptText: promptFor(item,lang),
           annotationsCount: 0,
         }),
       });
@@ -116,7 +117,7 @@ export function Prompt({ item, lang = 0, preview, iconOnly = false }) {
       {open && (
         <ModalDialog title={`${name} · ${item.label}`} close={() => setOpen(false)} wide>
           <div onClick={(e) => e.stopPropagation()} style={{ padding: '14px 16px' }}>
-            <textarea className="ac-prompt-text" readOnly aria-label={name} value={promptFor(item)} />
+            <textarea className="ac-prompt-text" readOnly aria-label={name} value={promptFor(item,lang)} />
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               {preview && (
                 <a className="ac-secondary-btn sm" href={preview} download={`${item.presetId}.mp4`}>
@@ -138,7 +139,7 @@ export function Prompt({ item, lang = 0, preview, iconOnly = false }) {
                 className="ac-secondary-btn sm"
                 onClick={async () => {
                   try {
-                    await navigator.clipboard.writeText(promptFor(item));
+                    await navigator.clipboard.writeText(promptFor(item,lang));
                     setMessage(say(lang, '已複製', 'Copied', '복사됨', 'コピー済み'));
                   } catch {
                     const el = document.querySelector('dialog[open] .ac-prompt-text');

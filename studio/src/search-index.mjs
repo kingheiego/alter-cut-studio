@@ -1,5 +1,6 @@
 // 將所有搵得到嘅嘢排成一張清單，再按類分組。純邏輯，唔掂介面，所以可以直接用 Node 做迴歸測試。
 import { FEATURES, SHELVES } from './features.mjs';
+import { displayOrder } from './display-order.mjs';
 import { prepare, scoreItem, conceptsOf, guessConcepts, CONCEPTS } from './search.mjs';
 import { mofastPresets, cleanFxLabels, igFilters, igTransitions } from './presets-taxonomy.mjs';
 import { DEVICE_PRESETS, ATMO_PRESETS } from './mockup-atmosphere.mjs';
@@ -36,7 +37,7 @@ export function buildEntries({ lang = 0, catalog = [], audio = [], stickers = []
   for (const t of igTransitions) out.push({ id: `tr-${t.id}`, group: 'transition', title: pick(t.labels, lang), text: `${t.labels.join(' ')} ${t.id}`, concepts: /fade|dissolve|疊化/i.test(t.id + t.labels[0]) ? ['fade'] : null, thumb: `transition-${t.id}`, look: { transition: t.id } });
   for (const [a] of soundGroups(audio, '', '', '', lang)) out.push({ id: `aud-${a.id}`, group: a.category === 'music' ? 'music' : 'sfx', title: a.name, sub: `${Number(a.duration || 0).toFixed(1)}s`, text: [...(a.names || []), ...(SOUND[a.category] || []), ...(a.tags || []), a.id].join(' '), play: a.url, add: { kind: 'sfx', presetId: a.id, audioUrl: a.url, filename: a.filename, duration: a.duration || 0.6 } });
   for (const pk of visualPacks(packs)) for (const [it] of cluster(pk.items, (x) => x.family || x.id)) out.push({ id: `pk-${it.id}`, group: 'pack', title: (lang ? itemName(it, lang) : it.family) || itemName(it, lang), text: `${it.name} ${it.family || ''} ${it.group || ''} ${it.category || ''} ${pk.name}`, sub: pk.name, extra: it });
-  return out;
+  return displayOrder(out);
 }
 
 // 冇結果時俾人直接揀：每個用途配一款現有效果

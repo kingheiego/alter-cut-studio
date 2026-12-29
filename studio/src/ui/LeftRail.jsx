@@ -7,8 +7,6 @@ import { VoiceStudio } from './VoiceStudio.jsx';
 import { DecisionStudio } from './DecisionStudio.jsx';
 import { EffectLibrary } from './EffectLibrary.jsx';
 import {BrandPanel} from './BrandLibrary.jsx';
-import { MockupAtmoPanel } from './MockupAtmoPanel.jsx';
-import { Looks } from './Looks.jsx';
 import { PackShelf } from './PackShelf.jsx';
 import { CaptionsPanel } from './CaptionsPanel.jsx';
 import { Prompt, Tool, say, canHoverFine, isTouchPrimary, FilterPillBar } from './CardTools.jsx';
@@ -40,6 +38,7 @@ export function LeftRail({
   audioCatalog = [],
   earshotRecipes = [],
   activePage,
+  shelf,
   onSelectPage,
   mediaIntake,
   assetSelection,
@@ -128,8 +127,16 @@ export function LeftRail({
   liveSnapshotRef.current = { p, curTime, media, urls, ratios };
 
   // 效果庫唔跟播放頭重畫，所以回呼要經 ref 攞最新嘅時間同工程，唔可以記住舊嗰個
-  const latest = useRef({}); latest.current = { onPersonal, onDropPreset, curTime };
-  const stable = useMemo(() => ({ onPersonal: (...a) => latest.current.onPersonal?.(...a), onAdd: (pl) => latest.current.onDropPreset(pl, latest.current.curTime) }), []);
+  const latest = useRef({}); latest.current = { onPersonal, onDropPreset, onApplyTransition, onPatchClip, curTime };
+  const stable = useMemo(() => ({
+    onPersonal: (...a) => latest.current.onPersonal?.(...a),
+    onAdd: pl => {
+      const {onApplyTransition,onPatchClip,onDropPreset,curTime}=latest.current;
+      if(pl.kind==='transition')return onApplyTransition(pl.presetId);
+      if(pl.kind==='filter')return onPatchClip({filter:pl.presetId});
+      return onDropPreset(pl,curTime);
+    },
+  }), []);
 
   const liveFactory = useMemo(
     () => ({
@@ -312,9 +319,9 @@ export function LeftRail({
   const tabsRef = useRef(null);
   useEffect(() => { const el = tabsRef.current?.querySelector('.active'), box = tabsRef.current; if (el && box) box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2; }, [activePage, lang, collapsed]);
   const showLabels = isMobile || railLabels;
-  const personalOverlays = useMemo(() => personalItems.filter((a) => a.kind === 'overlay'&&!/^(Noise |Dust and Scratches |Film |Analog Glitch )/.test(a.name)), [personalItems]);
-  const personalLuts = useMemo(() => personalItems.filter((a) => a.kind === 'lut'), [personalItems]);
-  const personalSeams = useMemo(() => personalItems.filter((a) => a.kind === 'seam'), [personalItems]);
+  const personalOverlays = useMemo(() => personalItems.filter(a=>a.kind==='overlay'
+    ? !/^(Noise |Dust and Scratches |Film |Analog Glitch )/.test(a.name)
+    : ['lut','seam'].includes(a.kind)&&!/^Vintage 18$|^Film Transition |^Torn Film Transition /.test(a.name)),[personalItems]);
   const railCollapse = !isMobile && onCollapse ? onCollapse : null;
   const drawerCollapse = hasTabs ? null : railCollapse;
 
@@ -338,7 +345,7 @@ export function LeftRail({
       </nav>
 
       {!deconstructOnly && !collapsed && (
-      <div className={`ac-rail-drawer ${hasTabs ? 'has-tabs' : ''}`}>
+      <div className={`ac-rail-drawer ${hasTabs ? 'has-tabs' : ''}`} data-drawer={group.id}>
         {hasTabs && (
           <div className="ac-page-tabs">
             <div ref={tabsRef} className="ac-page-tabs-list" role="tablist" aria-label={say(lang, ...group.label)}>
@@ -388,6 +395,8 @@ export function LeftRail({
         )}
         {activePage === 'reels' && (
           <EffectLibrary
+            key={shelf?.key}
+            initialGroup={shelf?.group}
             catalog={catalog}
             lang={lang}
             personalOverlays={personalOverlays}
@@ -396,9 +405,6 @@ export function LeftRail({
             onCollapse={drawerCollapse}
             onAdd={stable.onAdd}
           />
-        )}
-        {activePage === 'mockups' && (
-          <MockupAtmoPanel lang={lang} liveFactory={liveFactory} onCollapse={drawerCollapse} onAdd={(pl) => onDropPreset(pl, curTime)} />
         )}
         {activePage === 'media' && (
           <div
@@ -758,24 +764,6 @@ export function LeftRail({
               </ModalDialog>
             )}
           </div>
-        )}
-
-        {['filters', 'transitions'].includes(activePage) && (
-          <Looks
-            key={activePage}
-            kind={activePage === 'filters' ? 'filter' : 'transition'}
-            lang={lang}
-            personalLooks={(activePage === 'filters' ? personalLuts : personalSeams).filter(a=>!/^Vintage 18$|^Film Transition |^Torn Film Transition /.test(a.name))}
-            onPersonal={onPersonal}
-            liveFactory={liveFactory}
-            onCollapse={drawerCollapse}
-            apply={(pl) => {
-              if (activePage === 'transitions' && onApplyTransition && 'transition' in (pl || {})) {
-                return onApplyTransition(pl.transition);
-              }
-              return onPatchClip?.(pl);
-            }}
-          />
         )}
 
         {(activePage === 'audio' || activePage === 'music') && (() => {

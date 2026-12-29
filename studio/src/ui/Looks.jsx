@@ -9,6 +9,7 @@ import { WaterfallGrid } from './WaterfallGrid.jsx';
 import { searchList } from '../search.mjs';
 import { startAlterDrag, clearAlterDrag } from '../drag-bus.mjs';
 import { pickBalancedFeatured } from './featured-pool.mjs';
+import { displayOrder } from '../display-order.mjs';
 
 const FEATURED_FILTER_IDS = new Set([
   'kodak-gold', 'tokyo-night', 'cine-teal', 'matcha-latte', 'peach-soda', 'seoul-clean',
@@ -31,7 +32,8 @@ export function Looks({ kind, lang, apply, personalLooks = [], onPersonal = null
   const title = kind === 'filter'
     ? say(lang, '濾鏡', 'Filters', '필터', 'フィルター')
     : say(lang, '轉場', 'Transitions', '전환', 'トランジション');
-  const presets = kind === 'filter' ? igFilters : igTransitions;
+  const resetId=kind==='filter'?'none':'cut';
+  const presets = useMemo(() => displayOrder((kind === 'filter' ? igFilters : igTransitions).filter(v=>v.id!==resetId)), [kind,resetId]);
 
   const personalGroupId = kind === 'filter' ? 'personal-lut' : 'personal-seam';
   const transitionGroupOf = (id) => atlasMask(id)?.category || (
@@ -45,13 +47,13 @@ export function Looks({ kind, lang, apply, personalLooks = [], onPersonal = null
   const featuredPresets = useMemo(() => {
     const curatedSet = kind === 'filter' ? FEATURED_FILTER_IDS : FEATURED_TRANSITION_IDS;
     const pool = presets.filter((v) => v.id !== 'none' && v.id !== 'cut');
-    return pickBalancedFeatured(pool, {
+    return displayOrder(pickBalancedFeatured(pool, {
       limit: kind === 'filter' ? 16 : 14,
       keyOf: (v) => v.id,
       groupOf: (v) => (kind === 'filter' ? filterGroupOf(v) : transitionGroupOf(v.id)),
       tierOf: (v) => (curatedSet.has(v.id) ? 0 : 1),
       salt: `looks-${kind}-featured`,
-    });
+    }));
   }, [kind, presets]);
 
   const tags = kind === 'filter'
@@ -86,14 +88,14 @@ export function Looks({ kind, lang, apply, personalLooks = [], onPersonal = null
             return kind === 'filter' ? filterGroupOf(v) === group : transitionGroupOf(v.id) === group;
           });
 
-  const visiblePersonal = (term || group === 'all' || group === personalGroupId)
+  const visiblePersonal = (term || group === personalGroupId)
     ? personalLooks.filter((a) => !term || String(a.name || '').toLowerCase().includes(term))
     : [];
 
   return (
     <section className="ac-drawer-pane">
       <div className="ac-drawer-head">
-        <h2 title={kind === 'transition' ? T('拖曳轉場至時間軸兩段影片交界處，或雙擊套用至相鄰接縫') : undefined}>{title} ({presets.length + personalLooks.length})</h2>
+        <h2 title={kind === 'transition' ? T('拖曳轉場至時間軸兩段影片交界處，或雙擊套用至相鄰接縫') : undefined}>{title} ({presets.length})</h2>
         {onCollapse && (
           <Tool label={T('收起側欄')} onClick={onCollapse}>
             <Icons.ChevronLeft size={14} />
@@ -113,13 +115,14 @@ export function Looks({ kind, lang, apply, personalLooks = [], onPersonal = null
           onChange={(e) => setQ(e.target.value)}
         />
       </div>
+      <button type="button" className="ac-filter-pill ac-look-reset" onClick={()=>apply({[kind]:resetId})}>{say(lang,'還原','Reset','초기화','リセット')}</button>
       <FxDensityButton lang={lang} />
       </div>
 
       <FilterPillBar lang={lang} ariaLabel={title}>
         {tags.map(([id, lbl]) => {
           const cnt = id === 'all'
-            ? presets.length + personalLooks.length
+            ? presets.length
             : id === 'featured'
               ? featuredPresets.length
               : id === personalGroupId

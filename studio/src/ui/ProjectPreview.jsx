@@ -45,7 +45,7 @@ export function ProjectPreview({ projectId = '', hasServerPreview = false, isCol
     return () => clearTimeout(t);
   }, [active, visible]);
 
-  // Prefer lightweight server-generated highlight MP4 (faststart ~100-420KB) so cards work even when raw GB media are cold on NAS.
+  // Prefer lightweight server-generated highlight MP4 (faststart ~100-420KB) so cards work even when raw GB media are not on this computer yet.
   const useLiveIframe = Boolean(!serverVideo && active && visible && running && asset);
   const preview = useMemo(() => {
     if (!useLiveIframe) return null;

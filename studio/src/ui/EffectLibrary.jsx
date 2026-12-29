@@ -4,19 +4,20 @@ import { mofastPresets, cleanFxLabels, recipeGroupMap, fieldsFor, igFilters, igT
 import { startAlterDrag, clearAlterDrag } from '../drag-bus.mjs';
 import { PreviewCard } from './PreviewCard.jsx';
 import { WaterfallGrid } from './WaterfallGrid.jsx';
-import { Tool, FxDensityButton, FilterPillBar, usePanelQuery } from './CardTools.jsx';
+import { Tool, FxDensityButton, usePanelQuery } from './CardTools.jsx';
 import { searchList, narrow } from '../search.mjs';
 import { Icons } from './icons.jsx';
 import { effectBehind,depthMode } from '../depth-scenes.mjs';
 import {studies} from '../showcase-studies.mjs';
-import { AC_CATEGORIES, acMeta, creatorGroupOf, CREATOR_GROUP_ORDER } from '../ac-components.mjs';
-import {effectFamily,cluster,zhLabel,aliases,visualGroup,familyName,familyFirst,HIDDEN} from '../collections.mjs';
-import { assignCatalogCodes, sortNewestFirst } from '../catalog-registry.mjs';
+import { AC_CATEGORIES, creatorGroupOf, CREATOR_GROUP_ORDER } from '../ac-components.mjs';
+import {effectFamily,cluster,zhLabel,aliases,visualGroup,familyName,HIDDEN} from '../collections.mjs';
+import { assignCatalogCodes } from '../catalog-registry.mjs';
+import { displayOrder } from '../display-order.mjs';
+import { freeGroups, freeLibrary, freeById, freePayload } from '../free-library.mjs';
 import { showRank, isV7, isFromPack, V7_USES } from '../v7/index.mjs';
 import { effectHints } from '../search-index.mjs';
 import { isFresh } from '../releases.mjs';
-import { FREE } from '../releases.mjs';
-import { pickBalancedFeatured, seededShuffle } from './featured-pool.mjs';
+import { pickBalancedFeatured } from './featured-pool.mjs';
 
 const ALL = ['全部', 'All', '전체', 'すべて'];
 const FEATURED_KEY = '__featured__';
@@ -46,7 +47,6 @@ const writeLsIds = (key, arr) => {
   try { localStorage.setItem(key, JSON.stringify(arr)); } catch {}
 };
 
-const USE_KEYS = Object.values(V7_USES).map((n) => n[0]);
 const GROUP_LABEL = {
   ...Object.fromEntries(Object.values(V7_USES).map((n) => [n[0], n])),
   [FEATURED_KEY]: ['精選', 'Featured', '추천', 'おすすめ'],
@@ -69,8 +69,17 @@ const GROUP_LABEL = {
   '剪接轉場': ['剪接轉場', 'Transitions', '전환', 'トランジション'],
 };
 
-export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, onAdd, personalOverlays = [], onPersonal, liveFactory = null, onCollapse = null }) {
-  const [group, setGroup] = useState('');
+const personalGroups = {overlay:'光影疊加',lut:'myLooks',seam:'mySeams'};
+export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, onAdd, initialGroup='all', personalOverlays = [], onPersonal, liveFactory = null, onCollapse = null }) {
+  const [group, setGroup] = useState(initialGroup);
+  const filterRow=React.useRef(null);
+  React.useLayoutEffect(()=>{
+    const row=filterRow.current, selected=row?.querySelector('[aria-pressed=true]');
+    if(selected&&row.scrollWidth>row.clientWidth) {
+      const bounds=row.getBoundingClientRect(), box=selected.getBoundingClientRect();
+      if(box.left<bounds.left||box.right>bounds.right)row.scrollLeft+=box.left-bounds.left;
+    }
+  },[group]);
   const [q, setQ] = usePanelQuery('reels');
   const [recentIds, setRecentIds] = useState(() => readLsIds(LS_RECENT));
   const [favIds, setFavIds] = useState(() => readLsIds(LS_FAV));
@@ -98,9 +107,9 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
   const say = (arr) => arr[lang] || arr[0];
   const studyGroup='實拍情境';
 
-  const fx = useMemo(
+  const engine = useMemo(
     () =>
-      [
+      displayOrder([
         ...mofastPresets.filter((m) => !HIDDEN.has(m.id)).map((m) => ({
           kind: 'mofast',
           presetId: m.id,
@@ -128,14 +137,25 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
       ].map((e) => {
         const displayLabel = lang === 0 ? (aliases[e.presetId] || zhLabel(e.label)) : e.label;
         return { ...e, label: displayLabel, group: visualGroup(e.presetId, e.kind, AC_CATEGORIES[CREATOR_GROUP_ORDER[e.group - 1]]?.[0]), props: { items: fieldsFor(e.presetId, displayLabel, [], lang), theme: 'dark', ...(isV7(e.presetId) ? { lang } : {}) } };
-      })
-        .sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || (acMeta(b.presetId) ? 1 : 0) - (acMeta(a.presetId) ? 1 : 0)),
+      })),
     [catalog, lang]
   );
 
+  const [builtin,other] = useMemo(()=>{
+    const byId=new Map(engine.map(e=>[e.presetId,e]));
+    const extraLooks=[['filter',igFilters],['transition',igTransitions]].flatMap(([kind,list])=>
+      list.filter(v=>!freeById.has(v.id)&&!['none','cut'].includes(v.id)).map(v=>({
+        kind,presetId:v.id,label:v.labels[lang]||v.labels[0],searchText:v.labels.join(' '),group:'more',
+      })));
+    return [freeLibrary.map(r=>freePayload(r,lang,byId.get(r.id))),displayOrder([...engine.filter(e=>!freeById.has(e.presetId)),...extraLooks])];
+  },[engine,lang]);
+  const fx=useMemo(()=>[...builtin,...other],[builtin,other]);
   const term = q.trim().toLowerCase();
-  const variants=searchList(studies,term,s=>({title:s.name,text:[s.presetId,...s.tags].join(' ')})).map(s=>({...s.layer,studyPrompt:s.prompt,studyId:s.id,duration:s.seconds}));
-  const groups=[USE_KEYS[0], FEATURED_KEY, RECENT_KEY, FAV_KEY, '', ...USE_KEYS.slice(1).filter((g) => fx.some((x) => x.group === g)), studyGroup, ...new Set(fx.map(x=>x.group).filter((g) => !USE_KEYS.includes(g))), ...(personalOverlays.length?['光影疊加']:[])];
+  const variants=searchList(displayOrder(studies,s=>s.id),term,s=>({title:s.name,text:[s.presetId,...s.tags].join(' ')})).map(s=>({...s.layer,studyPrompt:s.prompt,studyId:s.id,duration:s.seconds}));
+  const groups=Object.keys(freeGroups);
+  const extras=[...(other.length?['more']:[]),FEATURED_KEY,RECENT_KEY,FAV_KEY,...(variants.length?[studyGroup]:[]),...new Set(personalOverlays.map(a=>personalGroups[a.kind]))];
+  const labels={...GROUP_LABEL,...freeGroups,more:['其他效果','More effects','기타 효과','その他の効果'],
+    myLooks:['我的調色','My looks','내 색보정','マイカラー'],mySeams:['我的過場','My transitions','내 전환','マイ切り替え']};
   const recentSet = new Set(recentIds);
   const favSet = new Set(favIds);
   // 精選：由底層高美感效果池（最新效果＋所有 v7 場景＋精選經典款）按分類均衡洗牌，
@@ -149,7 +169,7 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
       tierOf: (e) => (showRank(e.presetId) === 0 ? -1 : e.isNew ? 0 : showRank(e.presetId) === 1 ? 1 : (CURATED_FEATURED_IDS.has(e.presetId) || CURATED_FEATURED_IDS.has(e.studyId)) ? 2 : 3),
       salt: 'fx-featured',
     });
-    return picked;
+    return displayOrder(picked);
   }, [fx, variants]);
 
   const filteredFx = term
@@ -157,6 +177,8 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
         ...searchList(fx, term, (e) => ({ title: e.label, text: [e.searchText || '', e.presetId, (GROUP_LABEL[e.group] || []).join(' '), ({ orbit: '街拍 腰間環繞 人物 orbit', title: '街拍 背後大字 人物 behind' })[depthMode(e.presetId)] || ''].join(' '), ...effectHints(e.presetId) })),
         ...variants,
       ], term, (e) => [e.label, e.searchText || '', e.presetId, ...(e.studyId ? studies.find((q) => q.id === e.studyId)?.tags || [] : [])].join(' '))
+    : group === 'all' ? builtin
+    : group === 'more' ? other
     : group === FEATURED_KEY
       ? featuredList
       : group === RECENT_KEY
@@ -169,28 +191,17 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
               ? []
               : fx.filter((e) => (!group || group === e.group));
 
-  const filteredOverlays = (term || !group || group === '光影疊加')
-    ? personalOverlays.filter((a) => !term || String(a.name || '').toLowerCase().includes(term))
-    : [];
-  // 精選已依本頁種子按分類均衡排好；「全部」入面最新與 v7 場景亦於每次開啟時輕度輪替，令首頁常有新鮮感
-  const rank = (e) => { const r = showRank(e.presetId); return r === 1 && e.isNew ? 0.5 : r; };
-  const orderedFilteredFx = useMemo(() => {
-    if (term || group === FEATURED_KEY || group === RECENT_KEY) return filteredFx;
-    const base = sortNewestFirst(filteredFx);
-    if (!group) {
-      const at = (r) => base.filter((e) => rank(e) === r), talk = FREE.map((id) => base.find((e) => e.presetId === id && rank(e) === 0)).filter(Boolean);
-      return [...talk, ...at(0).filter((e) => !talk.includes(e)), ...at(0.5), ...seededShuffle(at(1), 'fx-all-v7'), ...at(2), ...at(3)];
-    }
-    return base.sort((a, b) => rank(a) - rank(b));
-  }, [filteredFx, term, group]);
-  const codedFx = assignCatalogCodes(orderedFilteredFx, 'FX');
-  // 一張卡＝一種版面；封面用最清楚嗰款。搜尋時封面就係最貼近嘅款式
-  const families=cluster(codedFx,e=>e.studyId||effectFamily(e.presetId)).map((list)=>{const k=effectFamily(list[0].presetId),i=term?-1:list.findIndex((x)=>x.presetId===familyFirst(k));return i>0?[list[i],...list.slice(0,i),...list.slice(i+1)]:list;});
+  const filteredOverlays = personalOverlays.filter(a=>term?String(a.name||'').toLowerCase().includes(term):personalGroups[a.kind]===group);
+  // Keep explicit recency and relevance. Number visible cards after grouping variants.
+  const rows = !term && group === FAV_KEY ? displayOrder(filteredFx) : filteredFx;
+  const grouped = cluster(rows,e=>e.studyId||(freeById.has(e.presetId)?e.presetId:effectFamily(e.presetId)));
+  const covers = assignCatalogCodes(grouped.map(list=>list[0]), 'FX');
+  const families = grouped.map((list,i)=>[covers[i],...list.slice(1)]);
 
   return (
     <section className="ac-drawer-pane">
       <div className="ac-drawer-head">
-        <h2>{say(['動態效果', 'Motion Effects', '모션 효과', 'モーション効果'])} <span className="ac-cnt-num">{new Set(fx.map((e) => effectFamily(e.presetId))).size}</span></h2>
+        <h2>{say(['內建效果', 'Built-in effects', '기본 효과', '内蔵エフェクト'])} <span className="ac-cnt-num">{builtin.length}</span></h2>
         {onCollapse && (
           <Tool label={T('收起側欄')} onClick={onCollapse}>
             <Icons.ChevronLeft size={14} />
@@ -211,29 +222,36 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
       </div>
       <FxDensityButton lang={lang} />
       </div>
-      <FilterPillBar lang={lang} ariaLabel={say(['效果分類', 'Effect categories', '효과 분류', '効果カテゴリ'])}>
-        {[...groups].sort((a, b) => (b === '') - (a === '')).map((g) => {
-          const lbl = GROUP_LABEL[g]?.[lang] || g || ALL[lang];
-          const cnt = g === '' ? new Set(fx.map((e) => effectFamily(e.presetId))).size + personalOverlays.length
-            : g === FEATURED_KEY ? featuredList.length
-            : g === RECENT_KEY ? recentIds.length
-            : g === FAV_KEY ? favIds.length
-            : g === studyGroup ? variants.length
-            : g === '光影疊加' ? personalOverlays.length
-            : new Set(fx.filter((e) => !g || e.group === g).map((e) => effectFamily(e.presetId))).size;
+      <div ref={filterRow} className="ac-free-filters" role="group" aria-label={say(['效果分類', 'Effect categories', '효과 분류', '効果カテゴリ'])}>
+        {groups.map(g => {
+          const lbl = labels[g][lang];
+          const cnt = g==='all'?builtin.length:builtin.filter(x=>x.group===g).length;
           return (
             <button
               type="button"
               aria-pressed={!term && group === g}
               className={'ac-filter-pill ' + (!term && group === g ? 'active' : '')}
               key={g || 'all'}
+              data-free-group={g}
               onClick={() => { setQ(''); setGroup(g); }}
             >
               {lbl} <span className="ac-cnt-num">{cnt}</span>
             </button>
           );
         })}
-      </FilterPillBar>
+      </div>
+      <div className="ac-free-tools">
+        <select aria-label={say(['其他效果與收藏','Other effects and saved items','기타 효과와 즐겨찾기','その他の効果とお気に入り'])}
+          value={!term&&extras.includes(group)?group:''} onChange={e=>{setQ('');setGroup(e.target.value||'all')}}>
+          <option value="">{say(['更多與收藏','More & saved','기타·즐겨찾기','その他・保存済み'])}</option>
+          {extras.map(g=><option key={g} value={g}>{labels[g]?.[lang]||g}</option>)}
+        </select>
+        {!term&&['transition','look'].includes(group)&&<button type="button" className="ac-secondary-btn ac-look-reset"
+          onClick={()=>onAdd(group==='look'?{kind:'filter',presetId:'none'}:{kind:'transition',presetId:'cut'})}>
+          {say(['還原','Reset','초기화','リセット'])}
+        </button>}
+        {(term||extras.includes(group))&&<span role="status">{families.length+filteredOverlays.length}</span>}
+      </div>
       {!filteredFx.length && !filteredOverlays.length && (
         <p role="status">
           {group === RECENT_KEY
@@ -254,26 +272,27 @@ export const EffectLibrary = React.memo(function EffectLibrary({ catalog, lang, 
             familyTitle={rest.length?familyName(effectFamily(e.presetId),lang):''}
             eager={idx < 8}
             auto={showRank(e.presetId) === 0}
-            attrs={{ 'data-effect': e.presetId }}
+            attrs={{ 'data-effect': e.presetId, 'data-library-group': e.group }}
             button={{
               'data-preset-id': e.presetId,
               draggable: true,
               onDragStart: (ev) => startAlterDrag(ev, e),
               onDragEnd: clearAlterDrag,
             }}
-            source={e.studyId?'study-'+e.studyId:`${e.kind}-${e.presetId}`}
+            source={e.source||(e.studyId?'study-'+e.studyId:`${e.kind}-${e.presetId}`)}
             item={e}
             lang={lang}
-            liveFactory={liveFactory}
+            liveFactory={['speaker','frame','back'].includes(e.kind)?null:liveFactory}
             isFav={favSet.has(itemKey)}
             onToggleFav={() => toggleFav(e)}
-            apply={v => { const chosen = v || e; recordRecent(chosen); onAdd(chosen); }}
+            apply={async v => { const chosen = v || e; if(await onAdd(chosen)===false)return false;recordRecent(chosen); }}
           />
         );})}
         {filteredOverlays.map((a) => (
           <PreviewCard
             key={a.id}
             attrs={{ 'data-personal': a.id }}
+            button={a.kind==='seam'?{draggable:true,onDragStart:ev=>startAlterDrag(ev,{kind:'transition-personal',presetId:a.id,label:a.name,duration:a.duration,asset:a}),onDragEnd:clearAlterDrag}:undefined}
             source={'personal-' + a.id}
             lang={lang}
             item={{ kind: 'personal', treatment: a.kind, presetId: a.id, label: a.name, duration: a.duration }}

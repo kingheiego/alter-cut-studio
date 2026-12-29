@@ -29,4 +29,6 @@ Owner-generated & curated demo assets (cleared for Alter Cut Studio distribution
 - cutout-person-01..15.png: owner-generated cutout figures for preview templates.
 - editorial-bg-01..20.jpg, ind-scene-01..06.jpg, v69-bg-01..16.jpg, v691-scene-01..30.jpg: owner-generated editorial/scene backgrounds.
 - pic-*, set-*, diverse-contact-sheet.jpg: owner-generated prop/scene plates and contact sheet used by motion scenes.
+- atlas/body-*.webp, atlas/field-*.jpg, atlas/veil-*.png: original free frame, backdrop and luminance assets from the published starter kits, verified by ID and file digest.
+- free-previews: original public gallery demonstrations for frames, backdrops, mattes, editable speech layouts, device frames and particles.
 - surface-deskphone.jpg, surface-oaklaptop.jpg, surface-cubetv.jpg, surface-tilebox.jpg: original 3D scenes modelled and rendered in Blender for Alter Cut Studio on 2026-12-28. No external models, photographs or textures.

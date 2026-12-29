@@ -1,4 +1,5 @@
 import React from 'react';
+import {displayOrder} from '../display-order.mjs';
 import {activeSet,sets,portraitFrame,groupOf} from '../presenter-sets.mjs';
 import {fieldGroups,fieldPath,atlasIndex} from '../atlas-labels.mjs';
 import {families as baseFamilies} from '../material-sets.mjs';
@@ -33,9 +34,9 @@ export function PresenterSets({clip,p,media,lang,cutoutMode,patch}){
       {families.map((labels,k)=><option key={k} value={k}>{L(...labels)}</option>)}
     </select>{hasAtlas&&<button type="button" aria-pressed={plain} onClick={()=>setPlain(!plain)}>{plain?L('看示範','Example','예시','使用例'):L('看原圖','Original','원본','原画')}</button>}</div>
     <div className="ac-set-list ac-atlas-grid" ref={list}>
-      {sets.filter(row=>groupOf(row[0])===family).map(([id,...names])=><button type="button" disabled={!on||clip.hidden} key={id} aria-pressed={sel===id}
+      {displayOrder(sets.filter(row=>groupOf(row[0])===family),row=>row[0]).map(([id,...names])=><button type="button" disabled={!on||clip.hidden} key={id} aria-pressed={sel===id}
         onClick={()=>patch({presenterSet:id,...(!sel&&!framed&&canFrame?position(0):{})})}>
-        <img loading="lazy" decoding="async" src={plain||!hasAtlas?fieldPath(id):`/showcase-media/atlas/demo-${id}.jpg`} alt=""/><span>{L(...names)}</span>
+        <img loading="lazy" decoding="async" src={plain||!hasAtlas?fieldPath(id):atlasIndex.fields.some(f=>f.free&&f.id===id)?`/card-preview/builtin-${id}.jpg`:atlasIndex.fields.some(f=>f.id===id)?`/showcase-media/atlas/demo-${id}.jpg`:fieldPath(id)} alt=""/><span>{L(...names)}</span>
       </button>)}
     </div>
     {sel&&<><div className="ac-set-positions">{['','paper','ink'].map((tone,i)=><button type="button" key={tone} aria-pressed={(clip.setWash||'').split('-')[0]===tone} onClick={()=>patch({setWash:tone?tone+(w>h?'-left':'-top'):undefined})}>{L(['原光','提亮','壓暗'],['Natural','Lighten','Darken'],['원본','밝게','어둡게'],['元の光','明るく','暗く'])[i]}</button>)}</div>

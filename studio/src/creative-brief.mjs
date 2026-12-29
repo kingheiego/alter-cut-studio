@@ -1,4 +1,5 @@
-import {followsSpeech} from './v7/index.mjs';
+import {followsSpeech,v7Scene,V7_EDIT} from './v7/index.mjs';
+import {styleBrief} from './reference-style.mjs';
 import {addPrompt} from './lines-prompt.mjs';
 import {uiLang} from './ui/tr.mjs';
 import {buildLayerDomAndGsap,filterCssFor} from './stage.mjs';
@@ -17,7 +18,20 @@ export const transitionBrief={
  'glitch-cut':'將 B 切成短促的橫向條帶，交替錯位，再合回完整的 B 畫面。'
 };
 const esc=s=>String(s??'').replace(/<[^>]*>/g,' ').trim();
-export function promptFor(item){
+export function promptFor(item,lang=typeof document==='undefined'?0:uiLang()){
+ if(['media','sfx'].includes(item.kind))return literalBrief(item);
+ const id=item.presetId||item.id, scene=v7Scene(id);
+ const follow=followsSpeech({presetId:id});
+ const names=(scene?.fields||[]).map(f=>f.label?.[lang]||f.label?.[0]).filter(Boolean);
+ const parts=(V7_EDIT[id]?.parts||[]).map(p=>p[2]?.[lang]||p[2]?.[0]).filter(Boolean);
+ const cue=follow ? 'altercut_set_text_lines · altercut_auto_captions' :
+   names.length ? `${['可參考的層次（按內容取捨）','Optional visual roles','참고할 레이어','参照できる要素'][lang]}: ${[...new Set([...names,...parts])].join(' / ')}` : '';
+ const source=item.studyId?`ID: ${id}`:'';
+ return styleBrief({...item,follow,label:scene?.names[lang]||item.label},lang,[cue,source].filter(Boolean).join('\n'));
+}
+
+// Exact technical briefs are not used by reference buttons or queued style requests.
+export function literalBrief(item){
  const special={
   
   

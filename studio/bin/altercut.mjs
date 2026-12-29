@@ -241,18 +241,6 @@ if (cmd === 'render-fallback') {
   process.exit(0);
 }
 
-// Remote sync commands excluded in public edition.
-
-if (cmd === 'cache-status' || cmd === 'cache-slim') {
-  if (cmd === 'cache-status') { out(await api('/api/cache/status')); process.exit(0); }
-  const ttlRaw = getFlag('--ttl-hours', '');
-  const all = args.includes('--all');
-  const res = await api('/api/cache/slim', 'POST', {
-    mode: all ? 'all-except-active' : 'idle',
-    ...(ttlRaw !== '' ? { ttlHours: Number(ttlRaw) } : {}),
-  });
-  out(res); process.exit(0);
-}
 
 if (cmd === 'pack') {
   const sub = pos[1] || 'list';

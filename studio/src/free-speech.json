@@ -1,0 +1,3731 @@
+{
+  "voice-04": [
+    {
+      "id": "voice-04-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "STUDIO FEES",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.47,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "STUDIO FEES",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#142f36",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-04-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Revision",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.22,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Revision",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:archivo",
+            "fontWeight": "400",
+            "fontSizePct": "7.56",
+            "textColor": "#142f36",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-04-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "07",
+      "track": "FX2",
+      "start": 1.22,
+      "duration": 1.34,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "07",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:archivo",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#142f36",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-04-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Same",
+      "track": "FX2",
+      "start": 2.56,
+      "duration": 0.67,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Same",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:archivo",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#142f36",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-04-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "budget?",
+      "track": "FX2",
+      "start": 3.23,
+      "duration": 1.24,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "budget?",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bodonimoda",
+            "fontWeight": "400",
+            "fontSizePct": "8.64",
+            "textColor": "#734428",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-19": [
+    {
+      "id": "voice-19-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "FIELD NOTES",
+      "track": "FX1",
+      "start": 0,
+      "duration": 3.42,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "FIELD NOTES",
+            "boxX": "5",
+            "boxY": "19",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "3.3",
+            "textColor": "#162f32",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-19-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Stop.",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.68,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Stop.",
+            "boxX": "5",
+            "boxY": "30",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:bowlbyone",
+            "fontWeight": "400",
+            "fontSizePct": "11.5",
+            "textColor": "#162f32",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-19-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Look.",
+      "track": "FX2",
+      "start": 0.68,
+      "duration": 1.52,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Look.",
+            "boxX": "5",
+            "boxY": "42",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:bowlbyone",
+            "fontWeight": "400",
+            "fontSizePct": "11.5",
+            "textColor": "#162f32",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-19-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Think.",
+      "track": "FX2",
+      "start": 2.2,
+      "duration": 1.22,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Think.",
+            "boxX": "5",
+            "boxY": "30",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:ink",
+            "fontWeight": "400",
+            "fontSizePct": "9.58",
+            "textColor": "#9b311e",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-13": [
+    {
+      "id": "voice-13-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "修改紀錄",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.47,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "修改紀錄",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#2e3941",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-13-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "修改",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.12,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "修改",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cubic11",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#2e3941",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-13-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "第七次",
+      "track": "FX2",
+      "start": 1.12,
+      "duration": 1.44,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "第七次",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cubic11",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#2e3941",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-13-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "預算",
+      "track": "FX2",
+      "start": 2.56,
+      "duration": 0.79,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "預算",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cubic11",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#2e3941",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-13-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "一樣嗎",
+      "track": "FX2",
+      "start": 3.35,
+      "duration": 1.12,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "一樣嗎",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:pen",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#814326",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-06": [
+    {
+      "id": "voice-06-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "AFTER LAUNCH",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.01,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "AFTER LAUNCH",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#fff5d9",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-06-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Can",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.69,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Can",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bungee",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff5d9",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-06-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "my",
+      "track": "FX2",
+      "start": 0.69,
+      "duration": 0.6,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "my",
+            "boxX": "7",
+            "boxY": "22",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bungee",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff5d9",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-06-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "team",
+      "track": "FX2",
+      "start": 1.29,
+      "duration": 0.87,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "team",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bungee",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff5d9",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-06-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "run",
+      "track": "FX2",
+      "start": 2.16,
+      "duration": 0.83,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "run",
+            "boxX": "7",
+            "boxY": "22",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bungee",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff5d9",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-06-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "this?",
+      "track": "FX2",
+      "start": 2.99,
+      "duration": 1.02,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "this?",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:ink",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#ffce88",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-05": [
+    {
+      "id": "voice-05-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "ON SET",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.12,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "ON SET",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#eafbf6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-05-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "One",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.85,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "One",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cinzel",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#eafbf6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-05-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "room.",
+      "track": "FX2",
+      "start": 0.85,
+      "duration": 0.93,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "room.",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cinzel",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#eafbf6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-05-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Start",
+      "track": "FX2",
+      "start": 1.78,
+      "duration": 0.68,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Start",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cinzel",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#eafbf6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-05-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "with",
+      "track": "FX2",
+      "start": 2.46,
+      "duration": 0.56,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "with",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cinzel",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#eafbf6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-05-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "film.",
+      "track": "FX2",
+      "start": 3.02,
+      "duration": 1.1,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "film.",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "serif-italic",
+            "fontWeight": "700",
+            "fontSizePct": "11.8",
+            "textColor": "#ffda84",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-08": [
+    {
+      "id": "voice-08-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "製作清單",
+      "track": "FX1",
+      "start": 0,
+      "duration": 8,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "製作清單",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "三週",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.32,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "三週",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "拍攝",
+      "track": "FX2",
+      "start": 1.32,
+      "duration": 0.51,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "拍攝",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "形象片",
+      "track": "FX2",
+      "start": 1.83,
+      "duration": 0.72,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "形象片",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "一百件",
+      "track": "FX2",
+      "start": 2.55,
+      "duration": 0.57,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "一百件",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "型錄",
+      "track": "FX2",
+      "start": 3.12,
+      "duration": 0.78,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "型錄",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-6",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "現場",
+      "track": "FX2",
+      "start": 3.9,
+      "duration": 0.46,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "現場",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-7",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "舞台",
+      "track": "FX2",
+      "start": 4.36,
+      "duration": 0.48,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "舞台",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-8",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "網站",
+      "track": "FX2",
+      "start": 4.84,
+      "duration": 0.94,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "網站",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-9",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "六間",
+      "track": "FX2",
+      "start": 5.78,
+      "duration": 0.82,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "六間",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweigothicleg",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#1d2430",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-08-word-10",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "公司",
+      "track": "FX2",
+      "start": 6.6,
+      "duration": 1.4,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "公司",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:cubic11",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#94352e",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-07": [
+    {
+      "id": "voice-07-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "自由工作手帳",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.7,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "自由工作手帳",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#312445",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-07-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "又要",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.62,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "又要",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:pen",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#312445",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-07-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "修改",
+      "track": "FX2",
+      "start": 0.62,
+      "duration": 0.69,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "修改",
+            "boxX": "7",
+            "boxY": "21",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:pen",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#312445",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-07-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "第七版",
+      "track": "FX2",
+      "start": 1.31,
+      "duration": 1.19,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "第七版",
+            "boxX": "7",
+            "boxY": "25",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:pen",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#312445",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-07-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "預算",
+      "track": "FX2",
+      "start": 2.5,
+      "duration": 0.87,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "預算",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:pen",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#312445",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-07-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "不變？",
+      "track": "FX2",
+      "start": 3.37,
+      "duration": 1.33,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "不變？",
+            "boxX": "7",
+            "boxY": "21",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweibonesans",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#7c204d",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-18": [
+    {
+      "id": "voice-18-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "HANDOVER",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.01,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "HANDOVER",
+            "boxX": "5",
+            "boxY": "19",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "3.3",
+            "textColor": "#2f2921",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-18-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Can my",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.29,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Can my",
+            "boxX": "5",
+            "boxY": "34",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:bricolage",
+            "fontWeight": "400",
+            "fontSizePct": "9.58",
+            "textColor": "#2f2921",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-18-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "team",
+      "track": "FX2",
+      "start": 1.29,
+      "duration": 0.87,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "team",
+            "boxX": "5",
+            "boxY": "34",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:bricolage",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#2f2921",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-18-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "run",
+      "track": "FX2",
+      "start": 2.16,
+      "duration": 0.83,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "run",
+            "boxX": "5",
+            "boxY": "34",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:bricolage",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#2f2921",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-18-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "this?",
+      "track": "FX2",
+      "start": 2.99,
+      "duration": 1.02,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "this?",
+            "boxX": "5",
+            "boxY": "34",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:cinzel",
+            "fontWeight": "400",
+            "fontSizePct": "11.5",
+            "textColor": "#753716",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-16": [
+    {
+      "id": "voice-16-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "課堂回顧",
+      "track": "FX1",
+      "start": 0,
+      "duration": 3.42,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "課堂回顧",
+            "boxX": "5",
+            "boxY": "19",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "3.3",
+            "textColor": "#27251c",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-16-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "甚麼",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.05,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "甚麼",
+            "boxX": "5",
+            "boxY": "30",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:notoseriftc",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#27251c",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-16-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "改變",
+      "track": "FX2",
+      "start": 1.05,
+      "duration": 1.08,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "改變",
+            "boxX": "5",
+            "boxY": "42",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:notoseriftc",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#27251c",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-16-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "了？",
+      "track": "FX2",
+      "start": 2.13,
+      "duration": 1.29,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "了？",
+            "boxX": "5",
+            "boxY": "30",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:pen",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#8c3e29",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-17": [
+    {
+      "id": "voice-17-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "IN CONVERSATION",
+      "track": "FX1",
+      "start": 0,
+      "duration": 3.14,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "IN CONVERSATION",
+            "boxX": "5",
+            "boxY": "19",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "3.3",
+            "textColor": "#fff2d7",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-17-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Six",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.72,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Six",
+            "boxX": "5",
+            "boxY": "32",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:abril",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#fff2d7",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-17-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "agencies",
+      "track": "FX2",
+      "start": 0.72,
+      "duration": 1.38,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "agencies",
+            "boxX": "5",
+            "boxY": "32",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:abril",
+            "fontWeight": "400",
+            "fontSizePct": "7.19",
+            "textColor": "#fff2d7",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-17-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "really?",
+      "track": "FX2",
+      "start": 2.1,
+      "duration": 1.04,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "really?",
+            "boxX": "5",
+            "boxY": "32",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:ink",
+            "fontWeight": "400",
+            "fontSizePct": "8.21",
+            "textColor": "#ffd08a",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-11": [
+    {
+      "id": "voice-11-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "網站上線後",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.01,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "網站上線後",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#f8f3e1",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-11-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "團隊",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.03,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "團隊",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweixdpearl",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#f8f3e1",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-11-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "自己",
+      "track": "FX2",
+      "start": 1.03,
+      "duration": 0.96,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "自己",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweixdpearl",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#f8f3e1",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-11-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "可以",
+      "track": "FX2",
+      "start": 1.99,
+      "duration": 0.94,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "可以",
+            "boxX": "7",
+            "boxY": "23",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweixdpearl",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#f8f3e1",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-11-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "操作嗎",
+      "track": "FX2",
+      "start": 2.93,
+      "duration": 1.08,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "操作嗎",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweispring",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#dccbff",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-14": [
+    {
+      "id": "voice-14-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "PRODUCTION LOG",
+      "track": "FX1",
+      "start": 0,
+      "duration": 8,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "PRODUCTION LOG",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#152b34",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Three",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.58,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Three",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#152b34",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "weeks",
+      "track": "FX2",
+      "start": 0.58,
+      "duration": 0.78,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "weeks",
+            "boxX": "7",
+            "boxY": "23",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#152b34",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "launch film",
+      "track": "FX2",
+      "start": 1.36,
+      "duration": 1.19,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "launch film",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "5.5",
+            "textColor": "#152b34",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "100",
+      "track": "FX2",
+      "start": 2.55,
+      "duration": 0.52,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "100",
+            "boxX": "7",
+            "boxY": "23",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#152b34",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "pieces",
+      "track": "FX2",
+      "start": 3.07,
+      "duration": 0.83,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "pieces",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "10.08",
+            "textColor": "#152b34",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-6",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "live stage",
+      "track": "FX2",
+      "start": 3.9,
+      "duration": 0.92,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "live stage",
+            "boxX": "7",
+            "boxY": "23",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "6.05",
+            "textColor": "#152b34",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-7",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "website",
+      "track": "FX2",
+      "start": 4.82,
+      "duration": 0.96,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "website",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "8.64",
+            "textColor": "#152b34",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-8",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "six",
+      "track": "FX2",
+      "start": 5.78,
+      "duration": 0.74,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "six",
+            "boxX": "7",
+            "boxY": "23",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:barlowcondensed",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#152b34",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-14-word-9",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "agencies",
+      "track": "FX2",
+      "start": 6.52,
+      "duration": 1.48,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "agencies",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:abril",
+            "fontWeight": "400",
+            "fontSizePct": "7.56",
+            "textColor": "#8b3827",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-15": [
+    {
+      "id": "voice-15-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "PROJECT / 01",
+      "track": "FX1",
+      "start": 0,
+      "duration": 3.82,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "PROJECT / 01",
+            "boxX": "5",
+            "boxY": "19",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "3.3",
+            "textColor": "#ffefc8",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-15-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Three",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.58,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Three",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:archivoblack",
+            "fontWeight": "400",
+            "fontSizePct": "11.5",
+            "textColor": "#ffefc8",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-15-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "weeks.",
+      "track": "FX2",
+      "start": 0.58,
+      "duration": 0.78,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "weeks.",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:archivoblack",
+            "fontWeight": "400",
+            "fontSizePct": "9.58",
+            "textColor": "#ffefc8",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-15-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Launch",
+      "track": "FX2",
+      "start": 1.36,
+      "duration": 0.56,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Launch",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:archivoblack",
+            "fontWeight": "400",
+            "fontSizePct": "9.58",
+            "textColor": "#ffefc8",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-15-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "film.",
+      "track": "FX2",
+      "start": 1.92,
+      "duration": 0.63,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "film.",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:archivoblack",
+            "fontWeight": "400",
+            "fontSizePct": "11.5",
+            "textColor": "#ffefc8",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-15-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "100",
+      "track": "FX2",
+      "start": 2.55,
+      "duration": 0.52,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "100",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:archivoblack",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#ffefc8",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-15-word-6",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "pieces.",
+      "track": "FX2",
+      "start": 3.07,
+      "duration": 0.75,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "pieces.",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "serif-italic",
+            "fontWeight": "700",
+            "fontSizePct": "8.21",
+            "textColor": "#c5e7ff",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-20": [
+    {
+      "id": "voice-20-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "提案現場",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.7,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "提案現場",
+            "boxX": "5",
+            "boxY": "19",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "3.3",
+            "textColor": "#201b31",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-20-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "又一輪",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.66,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "又一輪",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:sweibonesans",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#201b31",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-20-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "修改",
+      "track": "FX2",
+      "start": 0.66,
+      "duration": 0.68,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "修改",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:sweibonesans",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#201b31",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-20-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "第七版",
+      "track": "FX2",
+      "start": 1.34,
+      "duration": 1.16,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "第七版",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:sweibonesans",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#201b31",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-20-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "預算",
+      "track": "FX2",
+      "start": 2.5,
+      "duration": 0.87,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "預算",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:sweibonesans",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#201b31",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-20-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "呢？",
+      "track": "FX2",
+      "start": 3.37,
+      "duration": 1.33,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "呢？",
+            "boxX": "5",
+            "boxY": "33",
+            "boxW": "46",
+            "boxH": "1",
+            "fontFamily": "face:bakudai",
+            "fontWeight": "400",
+            "fontSizePct": "13.2",
+            "textColor": "#743644",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-02": [
+    {
+      "id": "voice-02-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "展覽筆記",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.31,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "展覽筆記",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#24252a",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-02-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "展覽廳",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.42,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "展覽廳",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweispring",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#24252a",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-02-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "舞台",
+      "track": "FX2",
+      "start": 1.42,
+      "duration": 0.93,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "舞台",
+            "boxX": "7",
+            "boxY": "24",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweispring",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#24252a",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-02-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "還沒",
+      "track": "FX2",
+      "start": 2.35,
+      "duration": 0.8,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "還沒",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:sweispring",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#24252a",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-02-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "搭好",
+      "track": "FX2",
+      "start": 3.15,
+      "duration": 1.16,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "搭好",
+            "boxX": "7",
+            "boxY": "24",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bakudai",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#94442d",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-09": [
+    {
+      "id": "voice-09-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "觀察練習",
+      "track": "FX1",
+      "start": 0,
+      "duration": 3.42,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "觀察練習",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#252331",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-09-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "停。",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.68,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "停。",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bakudai",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#252331",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-09-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "看。",
+      "track": "FX2",
+      "start": 0.68,
+      "duration": 1.52,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "看。",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bakudai",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#252331",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-09-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "想。",
+      "track": "FX2",
+      "start": 2.2,
+      "duration": 1.22,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "想。",
+            "boxX": "7",
+            "boxY": "16",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:notoseriftc",
+            "fontWeight": "400",
+            "fontSizePct": "15.2",
+            "textColor": "#773742",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-12": [
+    {
+      "id": "voice-12-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "CREATIVE NOTES",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.12,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "CREATIVE NOTES",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#251a22",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-12-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "One room.",
+      "track": "FX2",
+      "start": 0,
+      "duration": 1.78,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "One room.",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:ink",
+            "fontWeight": "400",
+            "fontSizePct": "6.72",
+            "textColor": "#251a22",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-12-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Start",
+      "track": "FX2",
+      "start": 1.78,
+      "duration": 0.68,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Start",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:ink",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#251a22",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-12-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "with film.",
+      "track": "FX2",
+      "start": 2.46,
+      "duration": 1.66,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "with film.",
+            "boxX": "7",
+            "boxY": "17",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:archivo",
+            "fontWeight": "400",
+            "fontSizePct": "6.05",
+            "textColor": "#79411c",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "none",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-01": [
+    {
+      "id": "voice-01-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "21 DAYS",
+      "track": "FX1",
+      "start": 0,
+      "duration": 8,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "21 DAYS",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "THREE",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.58,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "THREE",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "weeks.",
+      "track": "FX2",
+      "start": 0.58,
+      "duration": 0.78,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "weeks.",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "10.08",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Launch",
+      "track": "FX2",
+      "start": 1.36,
+      "duration": 0.56,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Launch",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "10.08",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "film.",
+      "track": "FX2",
+      "start": 1.92,
+      "duration": 0.63,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "film.",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "100",
+      "track": "FX2",
+      "start": 2.55,
+      "duration": 0.52,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "100",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-6",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "pieces.",
+      "track": "FX2",
+      "start": 3.07,
+      "duration": 0.83,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "pieces.",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "8.64",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-7",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Live",
+      "track": "FX2",
+      "start": 3.9,
+      "duration": 0.42,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Live",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-8",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "stage.",
+      "track": "FX2",
+      "start": 4.32,
+      "duration": 0.5,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "stage.",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "10.08",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-9",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "A website.",
+      "track": "FX2",
+      "start": 4.82,
+      "duration": 0.96,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "A website.",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "6.05",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-10",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Six",
+      "track": "FX2",
+      "start": 5.78,
+      "duration": 0.74,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Six",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff2d6",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-01-word-11",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "agencies.",
+      "track": "FX2",
+      "start": 6.52,
+      "duration": 1.48,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "agencies.",
+            "boxX": "7",
+            "boxY": "15",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "serif-italic",
+            "fontWeight": "700",
+            "fontSizePct": "6.72",
+            "textColor": "#ffcc80",
+            "align": "center",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-03": [
+    {
+      "id": "voice-03-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "01 / OBSERVE",
+      "track": "FX1",
+      "start": 0,
+      "duration": 3.42,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "01 / OBSERVE",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#172d31",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-03-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Stop.",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.68,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Stop.",
+            "boxX": "7",
+            "boxY": "19",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bangers",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#172d31",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-03-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Look.",
+      "track": "FX2",
+      "start": 0.68,
+      "duration": 1.52,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Look.",
+            "boxX": "7",
+            "boxY": "23",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bangers",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#172d31",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-03-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Think.",
+      "track": "FX2",
+      "start": 2.2,
+      "duration": 1.22,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Think.",
+            "boxX": "7",
+            "boxY": "27",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:ink",
+            "fontWeight": "400",
+            "fontSizePct": "10.08",
+            "textColor": "#923124",
+            "align": "right",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "slide-up",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ],
+  "voice-10": [
+    {
+      "id": "voice-10-word-0",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "SPACE STUDY",
+      "track": "FX1",
+      "start": 0,
+      "duration": 4.31,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "SPACE STUDY",
+            "boxX": "7",
+            "boxY": "7",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "mono",
+            "fontWeight": "700",
+            "fontSizePct": "2.2",
+            "textColor": "#fff8e6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-10-word-1",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "Exhibition",
+      "track": "FX2",
+      "start": 0,
+      "duration": 0.84,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "Exhibition",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bodonimoda",
+            "fontWeight": "400",
+            "fontSizePct": "6.05",
+            "textColor": "#fff8e6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-10-word-2",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "hall?",
+      "track": "FX2",
+      "start": 0.84,
+      "duration": 0.74,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "hall?",
+            "boxX": "7",
+            "boxY": "25",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bodonimoda",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff8e6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-10-word-3",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "The stage",
+      "track": "FX2",
+      "start": 1.58,
+      "duration": 0.86,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "The stage",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bodonimoda",
+            "fontWeight": "400",
+            "fontSizePct": "6.72",
+            "textColor": "#fff8e6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-10-word-4",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "isn’t",
+      "track": "FX2",
+      "start": 2.44,
+      "duration": 0.76,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "isn’t",
+            "boxX": "7",
+            "boxY": "25",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:bodonimoda",
+            "fontWeight": "400",
+            "fontSizePct": "11.8",
+            "textColor": "#fff8e6",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    },
+    {
+      "id": "voice-10-word-5",
+      "kind": "ac",
+      "presetId": "ac-prim-text",
+      "label": "ready.",
+      "track": "FX2",
+      "start": 3.2,
+      "duration": 1.11,
+      "props": {
+        "ac": {
+          "fields": {
+            "title": "ready.",
+            "boxX": "7",
+            "boxY": "18",
+            "boxW": "86",
+            "boxH": "1",
+            "fontFamily": "face:anton",
+            "fontWeight": "400",
+            "fontSizePct": "10.08",
+            "textColor": "#ffd195",
+            "align": "left",
+            "letterSpacing": "-.015",
+            "lineHeight": "1.1",
+            "anim": "fade",
+            "animDelay": "0",
+            "animDur": ".16",
+            "charsPerSec": "22"
+          }
+        }
+      }
+    }
+  ]
+}

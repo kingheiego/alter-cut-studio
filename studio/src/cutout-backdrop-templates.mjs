@@ -234,6 +234,11 @@ const SPEC = [
 
 const scenMap = new Map(CUTOUT_SCENARIOS.map(([id, zh, en]) => [id, { zh, en }]));
 
+// 免費版帶出街嗰七款要四語齊名，使用者先叫得出
+const NAMES_KO_JA = {
+  'cutout-05': ['코발트 그라데이션 · 오프닝 공식 4가지', 'コバルトグラデ・つかみの4公式'], 'cutout-55': ['손글씨 · 나를 위해 입는 옷', '手書き・自分のために着る服'], 'cutout-87': ['밤거리 세로 붓글씨 · 다음 이야기', '夜の街の縦書き・つづく'],
+  'cutout-89': ['패션 매거진 · 가을 스트리트 특집', 'ファッション誌・秋のストリート特集'], 'cutout-97': ['숫자 강조 · 매출 300% 성장', '数字で見せる・売上300%成長'], 'cutout-119': ['스크랩북 · 파리의 오후 일기', 'スクラップ帳・パリの午後の日記'], 'cutout-135': ['전후 비교 · 원본과 완성본', 'ビフォーアフター・素材と完成版'],
+};
 export const CUTOUT_BACKDROP_TEMPLATES = SPEC.map(([id, scenario, layout, bgRef, personIdx, fontKey, fg, accent, zhTitle, enTitle, zhLine1, zhLine2, enLine1, enLine2, zhKicker, enKicker]) => {
   const scMeta = scenMap.get(scenario) || { zh: '去背人像', en: 'Cutout Studio' };
   const isPhoto = bgRef.endsWith('.jpg');
@@ -241,7 +246,7 @@ export const CUTOUT_BACKDROP_TEMPLATES = SPEC.map(([id, scenario, layout, bgRef,
     id,
     name: zhTitle,
     nameEn: enTitle,
-    labels: [zhTitle, enTitle],
+    labels: [zhTitle, enTitle, ...(NAMES_KO_JA[id] || [])],
     category: 'cutout-backdrop',
     scenario,
     scenarioZh: scMeta.zh,

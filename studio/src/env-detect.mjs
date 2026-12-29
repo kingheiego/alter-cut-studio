@@ -29,9 +29,9 @@ export function findChromiumPath() {
   return candidates.find((p) => existsSync(p)) || '';
 }
 
-export async function detectEnvironment({ force = false, nasRoot = '', hubUrl = '', hasPersonalMedia = false, hasNativeMedia = false } = {}) {
+export async function detectEnvironment({ force = false, hasPersonalMedia = false, hasNativeMedia = false } = {}) {
   if (!force && cached && Date.now() - cachedAt < 30000) {
-    return { ...cached, nasRootConfigured: Boolean(nasRoot), hubConfigured: Boolean(hubUrl) };
+    return { ...cached };
   }
   const encoders = { libx264: false, libopenh264: false, libvpxVp9: false, aac: false };
   const filters = { ass: false, subtitles: false, drawtext: false, amix: false, atempo: false };
@@ -73,9 +73,7 @@ export async function detectEnvironment({ force = false, nasRoot = '', hubUrl = 
   }
 
   const chromiumPath = findChromiumPath();
-  const storageBackend = isOwnerEdition() && nasRoot
-    ? 'nas-canonical'
-    : (isOwnerEdition() && hubUrl ? 'nas-hub-http' : 'local-workspace');
+  const storageBackend = 'local-workspace';
 
   cached = {
     edition: EDITION,
@@ -84,9 +82,7 @@ export async function detectEnvironment({ force = false, nasRoot = '', hubUrl = 
     arch: process.arch,
     node: process.version,
     storageBackend,
-    nasRootConfigured: Boolean(nasRoot),
-    hubConfigured: Boolean(hubUrl),
-    preferredVideoEncoder: encoders.libx264 ? 'libx264' : (encoders.libopenh264 ? 'libopenh264' : ''),
+        preferredVideoEncoder: encoders.libx264 ? 'libx264' : (encoders.libopenh264 ? 'libopenh264' : ''),
     renderEngines: {
       hyperframes: Boolean(hyperframesBin && (chromiumPath || process.platform === 'darwin')),
       hyperframesCli: hyperframesBin,

@@ -14,6 +14,7 @@ import { isAcComponent, normalizeAc } from './ac-components.mjs';
 import { cleanFxLabels, mediaSlotSpec, igFilters, igTransitions, fieldsFor, showcaseMediaMeta } from './presets-taxonomy.mjs';
 const DEMO_NAMES = Object.fromEntries(showcaseMediaMeta.map((x) => [x.id, x.labels]));
 import { createLayerFromDrag } from './drag-bus.mjs';
+import {freeById,frameSettings,speechLayers} from './free-library.mjs';
 import { cutLines } from './v7/lines.mjs';
 import { langs, translator } from './i18n.mjs';
 import { Icons } from './ui/icons.jsx';
@@ -40,7 +41,7 @@ import { ProTimeline } from './ui/ProTimeline.jsx';
 import { AiCopilotPanel } from './ui/AiCopilotPanel.jsx';
 import { ProjectsHub } from './ui/ProjectsHub.jsx';
 import { CommandPalette } from './ui/CommandPalette.jsx';
-import { MOBILE_TOOLS, normalizeMobileTools } from './nav-map.mjs';
+import { MOBILE_TOOLS, normalizeMobileTools, shelfRoute } from './nav-map.mjs';
 import { PauseCutModal } from './ui/PauseCutModal.jsx';
 import { LiveAiBanner } from './ui/LiveAiBanner.jsx';
 import { BeginnerGuideModal } from './ui/BeginnerGuideModal.jsx';
@@ -48,6 +49,7 @@ import { ConnectAiModal } from './ui/ConnectAiModal.jsx';
 import { setUiLang, T } from './ui/tr.mjs';
 import { followsSpeech, isV7 } from './v7/index.mjs';
 import { registerEffects } from './effect-registry.mjs';
+import { registerDesignCues } from './reference-style.mjs';
 import {independentTracks} from './timeline/effects.mjs';
 import { syncMicToRecording } from './screen-kit.mjs';
 import { AnnotationListModal } from './ui/AnnotationListModal.jsx';
@@ -249,7 +251,13 @@ function EditorApp() {
   const [mcpPath, setMcpPath] = useState('');
   const [sseConnected, setSseConnected] = useState(false);
 
-  const [leftPage, setLeftPage] = useState(() => (new URLSearchParams(location.search).has('brand') ? 'brands' : ((p.clips?.length || 0) === 0 ? 'media' : 'reels')));
+  const [leftPage, selectPage] = useState(() => (new URLSearchParams(location.search).has('brand') ? 'brands' : ((p.clips?.length || 0) === 0 ? 'media' : 'reels')));
+  const [shelf, setShelf] = useState({group:'all', key:0});
+  const setLeftPage = page => {
+    const group=shelfRoute(page);
+    if(group||page==='reels')setShelf(prev=>({group:group||'all',key:prev.key+1}));
+    selectPage(group?'reels':page);
+  };
   const lastTabPidRef = useRef('');
   useEffect(() => {
     if (view !== 'editor' || !pid || lastTabPidRef.current === pid) return;
@@ -889,14 +897,14 @@ function EditorApp() {
     const seams = findAdjacentSeams(p);
     if (!seams.length) {
       setNotice(T('需要兩段相鄰影片才可套用轉場，請先加入第二段素材'));
-      return;
+      return false;
     }
     const picked =
       (selectedSeam && seams.find((s) => s.next.idx === selectedSeam.clipIdx)) ||
       seams.find((s) => s.next.idx === safeCur) ||
       seams.find((s) => s.prev.idx === safeCur) ||
       seams[0];
-    applySeamTransition(picked.next.idx, transitionId);
+    return applySeamTransition(picked.next.idx, transitionId);
   };
 
   const patchProject = (patch) => commitProject({ ...p, ...patch });
@@ -933,7 +941,7 @@ function EditorApp() {
     const targetIdx = curClip ? safeCur : (p.clips?.length ? 0 : -1);
     if (targetIdx < 0) {
       setNotice('請先點「+ 加素材」加入一段影片，再套用濾鏡或轉場');
-      return;
+      return false;
     }
     if (targetIdx !== safeCur) setCurIndex(targetIdx);
     patchClipAtIdx(targetIdx, patch);
@@ -1126,6 +1134,27 @@ function EditorApp() {
 
   const handleDropPreset = async (payload, sec = 0, extra = {}) => {
     if (!payload) return;
+    const entry=freeById.get(payload.presetId);
+    if(entry?.kind==='speaker'){
+      const layers=speechLayers(entry.id,p,Math.max(0,sec),uid);
+      commitProject({...p,layers:[...(p.layers||[]),...layers]});
+      setMultiSel([]);setSelectedSeam(null);setSelectedCueId('');setSelectedLayerId(layers[0].id);
+      if(isMobile&&mobileSheetFull)setMobileSheetFull(false);
+      return true;
+    }
+    if(entry&&['frame','back','look'].includes(entry.kind)){
+      const index=placement(p).find(r=>r.at<=sec&&sec<r.at+r.duration&&!r.clip.hidden)?.idx??safeCur;
+      const clip=p.clips[index];
+      if(!clip){setNotice(say4('請先加入一段影片。','Add a clip first.','먼저 영상을 추가하세요.','先に動画を追加してください。'));return false}
+      if(entry.kind==='back'&&(clip.mockup?freeById.get(clip.mockup.surface)?.kind!=='frame':!liveCutout(clip))){
+        setNotice(say4('請先選取已去背的人物片段。','Select a cutout clip first.','먼저 배경을 제거한 클립을 선택하세요.','先に背景を削除したクリップを選んでください。'));
+        return false;
+      }
+      const patch=entry.kind==='look'?{filter:entry.id}:entry.kind==='frame'?{mockup:frameSettings(entry.id)}:
+        clip.mockup?.surface?{mockup:{...clip.mockup,place:entry.id}}:{presenterSet:entry.id};
+      patchClipAtIdx(index,patch);
+      return true;
+    }
     if (payload.kind === 'sfx' && payload.ovItem && !payload.audioUrl) {
       try {
         setNotice('正在下載免費音效並加入聲軌…');
@@ -1151,7 +1180,7 @@ function EditorApp() {
       const seams = findAdjacentSeams(p);
       if (!seams.length) {
         setNotice(T('需要兩段相鄰影片才可套用轉場，請先加入第二段素材'));
-        return;
+        return false;
       }
       let targetIdx = Number.isInteger(extra.seamClipIdx) ? extra.seamClipIdx : null;
       if (targetIdx === null) {
@@ -1163,8 +1192,7 @@ function EditorApp() {
         }
         targetIdx = best.next.idx;
       }
-      applySeamTransition(targetIdx, payload.presetId);
-      return;
+      return applySeamTransition(targetIdx, payload.presetId);
     }
     if (payload.kind === 'transition-personal' && payload.asset) {
       const seams = findAdjacentSeams(p);
@@ -2336,6 +2364,10 @@ function EditorApp() {
 
   const handlePromptApply = async (promptStr, targetMeta = {}) => {
     const res = await api('prompt-apply', { projectId: pid, p, prompt: promptStr, ...targetMeta });
+    if (res.mode === 'style-reference') {
+      await copyPromptAndQueue(res.brief, { source:'prompt-card',summary:'Style reference · '+(res.referenceId||'') });
+      return;
+    }
     if (res.p) {
       setHistory((h) => [...h.slice(-29), p]);
       setFuture([]);
@@ -2421,6 +2453,7 @@ function EditorApp() {
   const openPage = (page, q = '') => {
     if (isMobile) { setLeftPage(page); setMobileTab(page === 'deconstruct' || page === 'storyboard' ? page : 'add'); setMobileSheetFull(false); }
     else { setLeftCollapsed(false); setLeftPage(page); }
+    if(shelfRoute(page))page='reels';
     window.__acPanelQuery = q ? { page, q } : null;
     if (q) window.dispatchEvent(new CustomEvent('ac-panel-query', { detail: { page, q } }));
   };
@@ -3376,6 +3409,7 @@ function EditorApp() {
                         audioCatalog={audioCatalog}
                         earshotRecipes={earshotRecipes}
                         activePage={leftPage === 'deconstruct' || leftPage === 'storyboard' ? 'media' : leftPage}
+                        shelf={shelf}
                         onSelectPage={(page) => (page === 'deconstruct' || page === 'storyboard' ? openPage(page) : setLeftPage(page))}
                         mediaIntake={mediaIntake}
                         assetSelection={assetSelection}
@@ -3401,7 +3435,7 @@ function EditorApp() {
                         onSeekSec={(sec) => { setCurrentFrame(Math.max(0, Math.round(sec * FPS))); document.querySelector('.ac-stage-iframe')?.contentWindow?.__alterStage?.seek(sec); }}
                         onAnalyzeClip={() => void handleAnalyzeClip()}
                         analyzing={analyzing}
-                        onDropPreset={(pl, sec, extra) => void handleDropPreset(pl, sec, extra)}
+                        onDropPreset={handleDropPreset}
                         onRefreshAudio={refreshAudio}
                         onEarshotSynth={(data) => api('audio/earshot-make', data).then((r) => r.item)}
                         onOpenverseDownload={(item) => api('audio/openverse-download', { item }).then((r) => r.item)}
@@ -3689,6 +3723,7 @@ function EditorApp() {
                 audioCatalog={audioCatalog}
                 earshotRecipes={earshotRecipes}
                 activePage={leftPage}
+                shelf={shelf}
                 onSelectPage={(nextPage) => {
                   if (nextPage === leftPage && nextPage !== 'deconstruct' && !leftCollapsed) {
                     setLeftCollapsed(true);
@@ -3722,7 +3757,7 @@ function EditorApp() {
                 onAutoCaptions={handleAutoCaptions}
                 onImportSrtCues={handleImportSrtCues}
                 analyzing={analyzing}
-                onDropPreset={(pl, sec, extra) => void handleDropPreset(pl, sec, extra)}
+                onDropPreset={handleDropPreset}
                 onRefreshAudio={refreshAudio}
                 onEarshotSynth={(data) => api('audio/earshot-make', data).then((r) => r.item)}
                 onOpenverseDownload={(item) => api('audio/openverse-download', { item }).then((r) => r.item)}
@@ -4412,7 +4447,8 @@ installAutoTips();
 // 先載入已安裝嘅每週效果，之後先畫介面；否則用咗新效果嘅工程會當唔識，保存時會掉走設定
 async function loadEffectPacks() {
   try {
-    const { packs } = await fetch('/api/effect-packs').then((r) => (r.ok ? r.json() : { packs: [] }));
+    const { packs,designCues } = await fetch('/api/effect-packs').then((r) => (r.ok ? r.json() : { packs: [] }));
+    registerDesignCues(designCues);
     for (const p of packs) { try { registerEffects((await import(/* @vite-ignore */ `/effect-packs/${p.key}.mjs`)).default); } catch (e) { console.error('效果包載入失敗', p.key, e); } }
   } catch {}
 }

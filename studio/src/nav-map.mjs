@@ -15,11 +15,8 @@ export const NAV_GROUPS = [
     { id: 'original', label: ['原聲', 'Clip audio', '원본 소리', '元の音声'] },
   ] },
   { id: 'effects', icon: 'Sparkles', label: ['效果', 'Effects', '효과', '効果'], pages: [
-    { id: 'reels', label: ['動態', 'Motion', '모션', 'モーション'] },
+    { id: 'reels', label: ['內建', 'Built in', '기본', '内蔵'] },
     { id: 'stickers', label: ['貼圖', 'Stickers', '스티커', 'ステッカー'] },
-    { id: 'transitions', label: ['轉場', 'Transitions', '전환', '切り替え'] },
-    { id: 'filters', label: ['濾鏡', 'Filters', '필터', 'フィルター'] },
-    { id: 'mockups', label: ['裝置', 'Devices', '기기', 'デバイス'] },
     { id: 'extra-packs', label: ['素材包', 'Packs', '팩', 'パック'] },
   ] },
   { id: 'templates', icon: 'Grid', cut: true, label: ['模板', 'Templates', '템플릿', 'ひな形'], tip: ['選一個版型，換上自己的影片', 'Pick a layout and drop in your clips', '레이아웃을 고르고 내 영상으로 교체', '型を選んで自分の動画に差し替え'], pages: [{ id: 'templates', label: ['短片模板', 'Templates', '템플릿', 'テンプレート'] }] },
@@ -28,7 +25,9 @@ export const NAV_GROUPS = [
   { id: 'decision', icon: 'Clock', label: ['開頭體檢', 'Hook', '도입 점검', '冒頭確認'], tip: ['檢查頭三秒，並找出最佳鏡頭', 'Check the first 3 seconds and find your best shots', '첫 3초를 점검하고 좋은 컷 찾기', '冒頭 3 秒を確認し、良いカットを探す'], pages: [{ id: 'decision', label: ['開頭體檢', 'Hook check', '도입부 점검', '冒頭チェック'] }] },
   { id: 'brands', icon: 'Star', label: ['品牌庫', 'Brand', '브랜드', 'ブランド'], tip: ['標誌、顏色與字幕樣式存一次就夠', 'Save your logo, colours and caption style once', '로고·색상·자막 스타일을 한 번만 저장', 'ロゴ・色・字幕スタイルを一度だけ保存'], pages: [{ id: 'brands', label: ['品牌庫', 'Brand kit', '브랜드', 'ブランド'] }] },
 ];
-export const groupOf = (page) => NAV_GROUPS.find((g) => g.id === page || g.pages.some((q) => q.id === page)) || NAV_GROUPS[0];
+// These command IDs still exist in keyboard search and saved mobile shortcuts.
+export const shelfRoute = id => ({transitions:'transition', filters:'look', mockups:'scene'})[id];
+export const groupOf = (page) => NAV_GROUPS.find((g) => g.id === page || g.pages.some((q) => q.id === (shelfRoute(page) ? 'reels' : page))) || NAV_GROUPS[0];
 
 // 手機預覽頁底部快捷列。on＝預設顯示，其餘可以喺「調整按鈕」加返。
 export const MOBILE_TOOLS = [

@@ -6,6 +6,7 @@ import {BrandStar} from './BrandLibrary.jsx';
 import { startAlterDrag, clearAlterDrag } from '../drag-bus.mjs';
 import { searchList } from '../search.mjs';
 import { Prompt, Tool, say, canHoverFine, FxDensityButton, FilterPillBar } from './CardTools.jsx';
+import { displayOrder } from '../display-order.mjs';
 import { LiveCardEyeButton, LiveCardStage, useCardLivePreview } from './CardLivePreview.jsx';
 import { WaterfallGrid, aspectPaddingStyle } from './WaterfallGrid.jsx';
 
@@ -64,6 +65,7 @@ function PresetLiveCard({ entry, lang = 0, liveFactory = null, onAdd, eager = fa
       <button
         type="button"
         className="ac-fx-card"
+        aria-label={`${categoryLabel} · ${payload.label}`}
         title={`${payload.label} · ${categoryLabel} · ${T('雙擊或拖曳加入時間軸')}`}
         draggable={hoverFine}
         onDragStart={(e) => startAlterDrag(e, payload)}
@@ -186,7 +188,7 @@ export function MockupAtmoPanel({ lang = 0, liveFactory = null, onAdd, onCollaps
   );
 
   const term = q.trim().toLowerCase();
-  const visible = searchList(items, q, (it) => ({ title: it.payload.label, text: `${it.payload.desc} ${it.categoryLabel} ${it.payload.presetId}` })).filter((it) => {
+  const visible = searchList(displayOrder(items,it=>it.payload.presetId), q, (it) => ({ title: it.payload.label, text: `${it.payload.desc} ${it.categoryLabel} ${it.payload.presetId}` })).filter((it) => {
     if (group !== 'all' && it.group !== group) return false;
     return true;
   });

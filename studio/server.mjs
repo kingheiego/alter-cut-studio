@@ -1,6 +1,8 @@
 import http from 'node:http';
 import { organizeTracks, setComponent } from './src/timeline/effects.mjs';
-import { assignCatalogCodes, sortNewestFirst, mergeWeeklyDropMeta, isRecentItem } from './src/catalog-registry.mjs';
+import { displayCatalog, isRecentItem } from './src/catalog-registry.mjs';
+import { displayOrder } from './src/display-order.mjs';
+import { styleBrief,isStyleRequest } from './src/reference-style.mjs';
 import { fontMeta, FONT_COUNT } from './src/creative-fonts.mjs';
 import { STICKER_SVG_PRESETS, GIF_MOTION_PRESETS, STICKER_CATEGORIES, GIF_CATEGORIES } from './src/stickers-svg-catalog.mjs';
 import { detectBakedElements } from './src/baked-detector.mjs';
@@ -9,11 +11,15 @@ import {brandStore} from './src/brand-store.mjs';
 import {projectLibrary} from './src/project-library.mjs';
 import {openExtra,createPackShelf,placePackAsset} from './src/extra-packs.mjs';
 import {createEffectShelf,isEffectPack,openEffectPack,MANIFEST as EFFECT_MANIFEST} from './src/effect-packs.mjs';
+import {installKit, findResources} from './src/resource-kits.mjs';
+import {freeById,freeLibrary,freeCounts,freeGroups,frameSettings,speechLayers} from './src/free-library.mjs';
+import {installCollection,notePaths,installedCues} from './src/collection-install.mjs';
 import { readPackZip, packRoot, writePack, PACK_LIMIT } from './src/pack-zip.mjs';
 import {PACK_PICTURES} from './src/effect-registry.mjs';
 import {validPackSeam,cleanReveal} from './src/visual-seam.mjs';
 import {version as appVersion,updateState,installId} from './src/update-channel.mjs';
 import {portBusy,savePort,validPort} from './src/studio-port.mjs';
+import {matchEffect} from './src/effect-match.mjs';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -108,94 +114,6 @@ const imports = path.join(state, 'media');
 const exportsDir = path.join(state, 'exports');
 const projectsDir = path.join(state, 'projects');
 const library=await projectLibrary(state,projectsDir);
-const readSecretFile = (filePath) => {
-  try {
-    if (!filePath || !fs.existsSync(filePath)) return '';
-    return fs.readFileSync(filePath, 'utf8').trim();
-  } catch { return ''; }
-};
-const safeBearerMatch = (authHeader, expectedToken) => {
-  if (!expectedToken) return false;
-  const got = Buffer.from(String(authHeader || ''));
-  const exp = Buffer.from(`Bearer ${expectedToken}`);
-  return got.length === exp.length && timingSafeEqual(got, exp);
-};
-const nasRootCfg = isOwnerEdition() ? (process.env.ALTER_NAS_ROOT || '') : '';
-const hubUrlCfg = isOwnerEdition() ? (process.env.ALTER_HUB_URL || '') : '';
-const hubTokenFileCfg = isOwnerEdition() ? (process.env.ALTER_HUB_TOKEN_FILE || '') : '';
-const hubTokenCfg = isOwnerEdition() ? (readSecretFile(hubTokenFileCfg) || process.env.ALTER_HUB_TOKEN || '') : '';
-const hubOnlyMode = isOwnerEdition() && process.env.ALTER_HUB_ONLY === '1';
-const nasWorkspaceCfg = isOwnerEdition() ? (process.env.ALTER_NAS_WORKSPACE || 'AlterCut-general') : '';
-const nasViewAllCfg = isOwnerEdition() && process.env.ALTER_NAS_VIEW_ALL === '1';
-const nasEgoIdCfg = isOwnerEdition() ? (process.env.ALTER_PROJECT_TAG || 'AlterCut') : '';
-const nasBackend = isOwnerEdition() && (nasRootCfg || hubUrlCfg)
-  ? (await import('./src/nas-canonical-store.mjs')).createNasClient({ nasRoot: nasRootCfg, hubUrl: hubUrlCfg, hubToken: hubTokenCfg })
-  : { mode: 'disabled' };
-const { createHotCacheManager } = await import('./src/hot-cache-manager.mjs');
-const hotCache = createHotCacheManager({ dataDir: state, nasBackend, broadcast: (...a) => { try { broadcast(...a); } catch {} } });
-if (!hubOnlyMode && isOwnerEdition() && nasBackend.mode !== 'disabled') {
-  setTimeout(() => hotCache.slimCache({ mode: 'idle' }).catch(() => {}), 45000);
-  setInterval(() => hotCache.slimCache({ mode: 'idle' }).catch(() => {}), 30 * 60 * 1000).unref?.();
-}
-const nasWriteThrough = async (doc, { baseRevision = undefined } = {}) => {
-  if (!isOwnerEdition() || !doc?.id) return null;
-  if (nasBackend.mode === 'direct-fs') {
-    return nasBackend.store.pushFromLocalWorkspace(doc.id, state, {
-      workspaceId: nasWorkspaceCfg,
-      egoProjectId: nasEgoIdCfg,
-      baseRevision,
-      lastEditor: doc.lastEditor || 'studio',
-      notes: doc.notes || '',
-    });
-  }
-  if (nasBackend.mode === 'hub-http') {
-    return nasBackend.client.pushViaHttp(doc.id, state, {
-      workspaceId: nasWorkspaceCfg,
-      egoProjectId: nasEgoIdCfg,
-      baseRevision,
-      lastEditor: doc.lastEditor || 'studio',
-      notes: doc.notes || '',
-    });
-  }
-  return null;
-};
-const nasArchiveExport = async (projectId, outFile, fileName = '') => {
-  if (!isOwnerEdition() || !projectId || !outFile || !fs.existsSync(outFile)) return null;
-  try {
-    if (nasBackend.mode === 'direct-fs') {
-      return await nasBackend.store.saveExportArtifact(projectId, outFile, fileName);
-    }
-    if (nasBackend.mode === 'hub-http') {
-      return await nasBackend.client.uploadExport(projectId, outFile, fileName);
-    }
-  } catch (err) {
-    console.warn('[nas-sync] export archive skipped:', err?.message || err);
-  }
-  return null;
-};
-const nasPullProject = async (id) => {
-  if (!isOwnerEdition() || !id || nasBackend.mode === 'disabled') return null;
-  try {
-    const res = nasBackend.mode === 'direct-fs'
-      ? await nasBackend.store.pullIntoLocalWorkspace(id, state)
-      : await nasBackend.client.pullViaHttp(id, state);
-    if (res?.entry?.mediaShas) {
-      for (const [mid, info] of Object.entries(res.entry.mediaShas)) {
-        if (mid.endsWith('-still') || info?.dir === 'fxmedia' || /^[a-f0-9]{24}-cut$/.test(mid)) continue; // 原圖同去背檔跟住主素材行，唔係另一個素材
-        const ext = info?.ext || '.mp4';
-        const bin = path.join(imports, `${mid}${ext}`);
-        const meta = info?.meta || {};
-        if (fs.existsSync(bin) && !assets.has(mid)) {
-          assets.set(mid, { id: mid, name: meta.name || mid, duration: Number(meta.duration || 0), width: Number(meta.width || 0), height: Number(meta.height || 0), audio: !!meta.audio, ...stillFields(meta), file: bin });
-        }
-      }
-    }
-    return res?.doc || null;
-  } catch (err) {
-    if (err?.code !== 'NOT_FOUND') console.warn('[nas-sync] pull skipped:', err?.message || err);
-    return null;
-  }
-};
 const brands=brandStore(state,p=>{
   if(!/^[\w-]{1,90}$/.test(p.presetId))return false;
   switch(p.kind){
@@ -275,6 +193,11 @@ const packError = (e) => (/invalid zip|unexpected EOF|invalid (block|length|dist
 const packHome = path.join(state, 'extra-packs-imported');
 async function installPackZip(bytes) {
   const files = readPackZip(new Uint8Array(bytes)), top = packRoot(Object.keys(files), [EFFECT_MANIFEST, 'altercut-pack.json']);
+  if(top===null&&files['manifest.json']&&!files['index.json']){
+    await packsReady;
+    return installCollection(files,state,effectShelf,installPackZip);
+  }
+  if (top === null && files['index.json']) return installKit(state, files);
   if (top === null) throw Error('這個壓縮檔不是 Alter Cut 素材包');
   return keepPack((tmp) => writePack(files, tmp), top);
 }
@@ -439,7 +362,7 @@ import { importStill, pictureKind, stillName } from './src/still-import.mjs';
 import { stillFields } from './src/still-url.mjs';
 import { makeCutout, cutoutName } from './src/cutout.mjs';
 import { normalizeOverlap } from './src/overlap-seams.mjs';
-import { normalizeCutout, CUTOUT_FILE } from './src/cutout-clip.mjs';
+import { normalizeCutout, CUTOUT_FILE, liveCutout } from './src/cutout-clip.mjs';
 import { findUnavailableEffects, unavailableMessage } from './src/unavailable-effects.mjs';
 function checked(p) {
   if (!p || p.schema !== 'alter.cut/1' || !Object.hasOwn(sizes, p.size) || !Array.isArray(p.clips) || p.clips.length > 256) {
@@ -1235,10 +1158,51 @@ async function prepareRecipeClip(clip) {
 }
 
 async function applyEffectByPrompt({ projectId, p: rawP, prompt = '', presetId = '', slotMedia = [], items, behindPerson, targetClipIndex, targetLayerId = '', targetCueId = '', atSec, ...options } = {}) {
-  const baseRecipe = checked(rawP || (projectId ? (await readProject(projectId).catch(() => null))?.p : null) || initial());
+  const requested=freeById.get(String(presetId||prompt).trim())||(!presetId&&freeLibrary.find(r=>r.labels.includes(prompt.trim())));
+  if (isStyleRequest(prompt)) {
+    const ref=matchEffect(`${presetId} ${prompt}`);
+    return {ok:true,mode:'style-reference',applied:false,referenceId:requested?.id||ref?.id||null,
+      brief:prompt, next:'Use the reference to design editable layers for this footage and copy. No preset was inserted; do not pass this brief back to the apply tool.'};
+  }
+  const original=projectId?await readProject(projectId).catch(()=>null):null;
+  if(requested)presetId=requested.id;
+  const baseRecipe = checked(rawP || original?.p || initial());
   const nextP = structuredClone(baseRecipe);
+  if(requested&&['speaker','frame','back','transition','mask','look'].includes(requested.kind)){
+    const {id,kind}=requested,at=Math.max(0,Number(atSec)||0);
+    const reject=error=>({ok:false,applied:false,error,matchedPreset:id});
+    if(projectId&&!original)return reject('Project not found');
+    if(original&&options.baseRevision!=null&&options.baseRevision!==original.revision)return reject('Revision conflict');
+    const rows=placement(nextP);
+    const index=targetClipIndex??rows.find(x=>x.at<=at&&at<x.at+x.duration&&!x.clip.hidden)?.idx??0;
+    const clip=nextP.clips[index];
+    let added=[];
+    if(kind==='speaker'){
+      added=speechLayers(id,nextP,at,randomUUID);
+      nextP.layers=[...(nextP.layers||[]),...added];
+    }else if(kind==='transition'||kind==='mask'){
+      const seams=rows.filter(b=>!b.clip.hidden&&rows.some(a=>!a.clip.hidden&&a.idx!==b.idx&&a.track===b.track&&Math.abs(a.at+a.duration-b.at)<.06));
+      const target=targetClipIndex!=null?seams.find(s=>s.idx===index):seams.sort((a,b)=>Math.abs(a.at-at)-Math.abs(b.at-at))[0];
+      if(!target)return reject('Two adjacent clips required');
+      Object.assign(nextP.clips[target.idx],{transition:id,packSeam:undefined});
+    }else if(!clip)return reject('Clip required');
+    else if(kind==='look')clip.filter=id;
+    else if(kind==='frame')clip.mockup=frameSettings(id);
+    else if(freeById.get(clip.mockup?.surface)?.kind==='frame')clip.mockup.place=id;
+    else if(!clip.mockup&&liveCutout(clip))clip.presenterSet=id;
+    else return reject('Select a cutout clip or layered frame');
+    const normalized=checked(nextP);
+    let project=null;
+    if(projectId){
+      project=await writeProject({...original,id:projectId,p:normalized,lastEditor:'mcp',updatedAt:Date.now()},undefined,{previous:original,options});
+      broadcast('project-updated',{projectId,project,source:'prompt-apply',focusTimeSec:at,focusLayerId:added[0]?.id});
+    }
+    return {ok:true,applied:true,matchedPreset:id,kind,project,p:project?.p||normalized,layer:added[0],focusTimeSec:at};
+  }
   const low = `${presetId} ${prompt}`.toLowerCase();
   const audioCatalog = await loadAudioCatalog(root, audioDir);
+  // 使用者講明邊款，就唔可以當成轉場、字幕樣式或者音效指令
+  const named = presetId ? null : matchEffect(prompt);
 
   emitAgentActivity({
     phase: 'start',
@@ -1288,7 +1252,7 @@ async function applyEffectByPrompt({ projectId, p: rawP, prompt = '', presetId =
   }
 
   // 2. Targeted clip modification (transition / zoom / motion / color filter)
-  if (!presetId && nextP.clips[safeClipIdx] && /(轉場|接位|推甩|whip|閃白|flash|穿鏡|zoom|疊化|fade|黑場|dip|放大|特寫|推進|push|拉遠|drift|定鏡|still|暖色|amber|清冷|alpine|鮮明|vivid|黑白|silver|菲林|film|柔暈|glow)/i.test(low)) {
+  if (!presetId && !named && nextP.clips[safeClipIdx] && /(轉場|接位|推甩|whip|閃白|flash|穿鏡|zoom|疊化|fade|黑場|dip|放大|特寫|推進|push|拉遠|drift|定鏡|still|暖色|amber|清冷|alpine|鮮明|vivid|黑白|silver|菲林|film|柔暈|glow)/i.test(low)) {
     const c = nextP.clips[safeClipIdx];
     if (/推甩|whip/.test(low)) c.transition = 'whip-push';
     else if (/閃白|flash/.test(low)) c.transition = 'flash-cut';
@@ -1329,7 +1293,7 @@ async function applyEffectByPrompt({ projectId, p: rawP, prompt = '', presetId =
   }
 
   // 3. Targeted caption style update
-  if (!presetId && /(字幕|卡拉ok|karaoke|高亮|白框|outline|玻璃|glass|膠囊|pill)/i.test(low) && !/(靜音|a0\d\d|orbit)/i.test(low)) {
+  if (!presetId && !named && /(字幕|卡拉ok|karaoke|高亮|白框|outline|玻璃|glass|膠囊|pill)/i.test(low) && !/(靜音|a0\d\d|orbit)/i.test(low)) {
     const cs = { ...(nextP.captionStyle || {}) };
     if (/卡拉|karaoke|高亮/.test(low)) cs.style = 'karaoke';
     else if (/白框|描邊|outline/.test(low)) cs.style = 'outline';
@@ -1350,7 +1314,7 @@ async function applyEffectByPrompt({ projectId, p: rawP, prompt = '', presetId =
   }
 
   // Check if user requested audio / SFX placement
-  const wantsAudioOnly = !presetId && /(音效|聲效|配音|sound|sfx|whoosh|pop|typing|riser|earshot|openverse|氣流|打字|卡點聲)/i.test(low) &&
+  const wantsAudioOnly = !presetId && !named && /(音效|聲效|配音|sound|sfx|whoosh|pop|typing|riser|earshot|openverse|氣流|打字|卡點聲)/i.test(low) &&
     !/(orbit|環繞|steps|步驟|behind|人物後|reels|title|大字|a0\d\d|濾鏡|filter)/i.test(low);
 
   if (wantsAudioOnly) {
@@ -1377,8 +1341,9 @@ async function applyEffectByPrompt({ projectId, p: rawP, prompt = '', presetId =
     kind = 'fx';
   } else if (resolvedId && filterIds.includes(resolvedId) && resolvedId !== 'none') {
     kind = 'filter';
-  } else if (!resolvedId || !mofastPresets.some((m) => m.id === resolvedId)) {
-    const foundMf = mofastPresets.find((m) => low.includes(m.id.toLowerCase()) || low.includes(m.alias.toLowerCase()));
+  } else if (!requested&&(!resolvedId || !mofastPresets.some((m) => m.id === resolvedId))) {
+    // 先睇代號同四語全名；有啲效果冇別名，所以要防空
+    const foundMf = named || mofastPresets.find((m) => m.alias && low.includes(m.alias.toLowerCase()));
     if (foundMf) resolvedId = foundMf.id;
     else if (/iphone|手機框/.test(low)) resolvedId = 'mockup-iphone';
     else if (/macbook|筆電框/.test(low)) resolvedId = 'mockup-macbook';
@@ -1637,8 +1602,7 @@ async function renderComposition(job, p, { allowFallback = true } = {}) {
     job.status = 'done';
     job.progress = 1;
     await fsp.writeFile(path.join(exportsDir, `${job.id}.json`), JSON.stringify(p));
-    if (p._projectId) await nasArchiveExport(p._projectId, outFile, `${p._projectId}-${job.id}.${fmt}`);
-    broadcast('job-progress', { id: job.id, status: 'done', progress: 1, actualOutputDimensions });
+        broadcast('job-progress', { id: job.id, status: 'done', progress: 1, actualOutputDimensions });
   } catch (e) {
     const canFb = allowFallback && !job.cancelled && /hyperframes_render_exit|HF_MISSING|WebGL|Chromium|Browser|sandbox|policy/i.test(String(e?.message || ''));
     if (canFb) {
@@ -1655,8 +1619,7 @@ async function renderComposition(job, p, { allowFallback = true } = {}) {
         job.status = 'done';
         job.progress = 1;
         await fsp.writeFile(path.join(exportsDir, `${job.id}.json`), JSON.stringify(p));
-        if (p._projectId) await nasArchiveExport(p._projectId, outFile, `${p._projectId}-${job.id}.mp4`);
-        broadcast('job-progress', { id: job.id, status: 'done', progress: 1, renderEngine: fb.renderEngine, unsupportedFeatures: fb.unsupportedFeatures, actualOutputDimensions: job.actualOutputDimensions });
+                broadcast('job-progress', { id: job.id, status: 'done', progress: 1, renderEngine: fb.renderEngine, unsupportedFeatures: fb.unsupportedFeatures, actualOutputDimensions: job.actualOutputDimensions });
         return;
       } catch (fbErr) {
         console.error('FFmpeg fallback also failed:', fbErr?.message || fbErr);
@@ -1753,24 +1716,7 @@ async function readProject(id) {
   if (fs.existsSync(file)) {
     try { localDoc = JSON.parse(await fsp.readFile(file, 'utf8')); } catch {}
   }
-  if (isOwnerEdition() && nasBackend.mode !== 'disabled' && !hubOnlyMode) {
-    try {
-      const remote = nasBackend.mode === 'direct-fs'
-        ? await nasBackend.store.openProject(id)
-        : await nasBackend.client.openProject(id);
-      const remoteRev = Number(remote?.doc?.revision || remote?.entry?.revision || 0);
-      const localRev = Number(localDoc?.revision || 0);
-      if (remote?.doc && (!localDoc || remoteRev > localRev)) {
-        const pulled = await nasPullProject(id);
-        if (pulled) { hotCache.markOpened(id, pulled).catch(() => {}); return { ...pulled, _nasWorkspace: remote.entry?.workspaceId || '' }; }
-      }
-    } catch (e) {
-      if (e?.code !== 'NOT_FOUND' && e?.status !== 404) {
-        console.warn('[nas-sync] read check skipped:', e?.message || e);
-      }
-    }
-  }
-  if (!fs.existsSync(file)) throw Error('missing');
+    if (!fs.existsSync(file)) throw Error('missing');
   return library.visible(id);
 }
 async function writeProject(doc,folderId,ai) {
@@ -1799,15 +1745,7 @@ async function writeProject(doc,folderId,ai) {
     updatedAt: doc.updatedAt || Date.now(),
   };
   const savedDoc = await library.save(normalized,folderId);
-  if (isOwnerEdition() && nasBackend.mode !== 'disabled' && !hubOnlyMode) {
-    const pushBase = doc._nasBaseRevision !== undefined ? doc._nasBaseRevision : undefined;
-    nasWriteThrough(savedDoc, { baseRevision: pushBase }).then((synced) => {
-      if (synced?.doc?.revision && synced.doc.revision !== savedDoc.revision) {
-        library.save({ ...savedDoc, revision: synced.doc.revision, updatedAt: synced.doc.updatedAt }, folderId).catch(() => {});
-      }
-    }).catch((err) => console.warn('[nas-sync] push skipped:', err?.message || err));
-  }
-  return savedDoc;
+    return savedDoc;
 }
 
 async function readStyleProfiles() {
@@ -1970,55 +1908,7 @@ async function listAllProjects() {
       if (d?.id) byId.set(d.id, d);
     } catch {}
   }
-  if (isOwnerEdition() && nasBackend.mode !== 'disabled' && !hubOnlyMode) {
-    try {
-      const filter = nasViewAllCfg ? {} : { workspaceId: nasWorkspaceCfg };
-      const remoteList = nasBackend.mode === 'direct-fs'
-        ? await nasBackend.store.listProjects(filter)
-        : await nasBackend.client.listProjects(filter);
-      const remoteIds = new Set((remoteList?.projects || []).map((x) => x.projectId));
-      if (nasViewAllCfg && remoteIds.size > 0) { for (const k of [...byId.keys()]) { if (!remoteIds.has(k)) byId.delete(k); } }
-      for (const e of (remoteList?.projects || [])) {
-        const id = e?.projectId;
-        if (!id || library.hidden(id)) continue;
-        const loc = byId.get(id);
-        const mediaIds = Object.keys(e.mediaShas || {});
-        const isCached = mediaIds.length === 0 || mediaIds.every((mid) => fs.existsSync(path.join(imports, `${mid}${e.mediaShas[mid]?.ext || '.mp4'}`)));
-        const baseObj = loc || { id, p: { name: e.name || id, size: e.size || 'tall', clips: [], layers: [], captionCues: [] } };
-        byId.set(id, {
-          ...baseObj,
-          id,
-          p: { ...(baseObj.p || {}), name: e.name || baseObj.p?.name || id, size: e.size || baseObj.p?.size || 'tall' },
-          revision: Math.max(Number(e.revision || 1), Number(loc?.revision || 0)),
-          updatedAt: Number(e.updatedAt || loc?.updatedAt || Date.now()),
-          lastEditor: e.lastEditor || loc?.lastEditor || 'nas',
-          _nasWorkspace: e.workspaceId || '',
-          _nasRemoteStub: !loc,
-          _hasPreview: Boolean(e.hasPreview || fs.existsSync(path.join(state, 'previews', `${id}.jpg`))),
-          _durationSec: Number(e.durationSec || 0),
-          _clipCount: Number(e.clipCount ?? (loc?.p?.clips?.length || 0)),
-          _layerCount: Number(e.layerCount ?? (loc?.p?.layers?.length || 0)),
-          _cueCount: Number(e.cueCount ?? (loc?.p?.captionCues?.length || 0)),
-          _isCachedLocally: isCached,
-        });
-        if (false) {
-          byId.set(id, {
-            ...(loc || { id, p: { name: e.name || id, size: e.size || 'tall', clips: [], layers: [], captionCues: [] } }),
-            id,
-            p: { ...(loc?.p || {}), name: e.name || loc?.p?.name || id, size: e.size || loc?.p?.size || 'tall' },
-            revision: Number(e.revision || loc?.revision || 1),
-            updatedAt: Number(e.updatedAt || loc?.updatedAt || Date.now()),
-            lastEditor: e.lastEditor || loc?.lastEditor || 'nas',
-            _nasWorkspace: e.workspaceId || '',
-            _nasRemoteStub: !loc,
-          });
-        }
-      }
-    } catch (err) {
-      console.warn('[nas-sync] list merge skipped:', err?.message || err);
-    }
-  }
-  const items = [...byId.values()];
+    const items = [...byId.values()];
   return items.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 }
 
@@ -2042,7 +1932,7 @@ const liveTheatre = createLiveTheatre({ stateDir: state, readProject, writeProje
 const screenKit = createScreenKitRoutes({ state, assets, readProject, writeProject, checked, broadcast, json, body, audioDir, initial, ingest: (stream, name) => ingest(stream, name) });
 const server = http.createServer(async (req, res) => {
   try {
-    if (!hubOnlyMode && !isTrustedRemoteIp(req.socket?.remoteAddress)) {
+    if (!isTrustedRemoteIp(req.socket?.remoteAddress)) {
       res.writeHead(403).end(); return;
     }
     let hostName = '';
@@ -2058,19 +1948,16 @@ const server = http.createServer(async (req, res) => {
     }
     if (origin && isTrustedOrigin(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
     const sameHostTrusted = isTrustedOrigin(origin) || (!origin && (!secFetchSite || secFetchSite === 'same-origin' || secFetchSite === 'none'));
-    if (req.url === '/altercut-hub') req.url = '/';
-    else if (req.url.startsWith('/altercut-hub/')) req.url = req.url.slice('/altercut-hub'.length);
-    const u = new URL(req.url, base);
+        const u = new URL(req.url, base);
     const r = u.pathname;
-    if (req.method === 'GET' && r === '/api/health') {
-      json(res, { ok: true, mode: hubOnlyMode ? 'nas-hub' : 'studio', version: appVersion, edition: EDITION, storageBackend: nasBackend.mode });
+        if (req.method === 'GET' && r === '/api/health') {
+      json(res, { ok: true, mode: 'studio', version: appVersion, edition: EDITION, storageBackend: 'disabled' });
       return;
     }
-    if (!hubOnlyMode && r === '/showcase' && (req.method === 'GET' || req.method === 'HEAD')) {
+    if (r === '/showcase' && (req.method === 'GET' || req.method === 'HEAD')) {
       fileResponse(req, res, path.join(pub, 'showcase.html')); return;
     }
-    if (!hubOnlyMode && r === '/api/owner-catalogs' && req.method === 'GET') { json(res, { ok: true, items: [] }); return; }
-    if (!hubOnlyMode && r === '/api/broll/catalog' && req.method === 'GET') {
+        if (r === '/api/broll/catalog' && req.method === 'GET') {
       let catData = { ok: true, total: 0, verticalCount: 0, horizontalCount: 0, categories: [], items: [] };
       try { catData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'broll-catalog.json'), 'utf8')); } catch {}
       const qp = u.searchParams;
@@ -2080,7 +1967,7 @@ const server = http.createServer(async (req, res) => {
       const q = String(qp.get('q') || '').trim().toLowerCase();
       const limit = Math.max(1, Math.min(300, Number(qp.get('limit') || 120)));
       const offset = Math.max(0, Number(qp.get('offset') || 0));
-      let filtered = catData.items || [];
+      let filtered = displayOrder(catData.items || []);
       if (category !== 'all') filtered = filtered.filter((x) => x.category === category);
       if (aspect === 'vertical') filtered = filtered.filter((x) => x.orientation === 'vertical' || x.aspect === '9:16');
       if (aspect === 'horizontal') filtered = filtered.filter((x) => x.orientation !== 'vertical' && x.aspect !== '9:16');
@@ -2103,7 +1990,7 @@ const server = http.createServer(async (req, res) => {
       });
       return;
     }
-    if (!hubOnlyMode && r === '/api/broll/import' && req.method === 'POST') {
+    if (r === '/api/broll/import' && req.method === 'POST') {
       const b = await body(req);
       const clipId = String(b?.clipId || '').trim();
       const lang = b?.lang === 'en' ? 'en' : 'zh';
@@ -2142,7 +2029,7 @@ const server = http.createServer(async (req, res) => {
       json(res, { ok: true, mediaId: id, filename, media: result });
       return;
     }
-    if (!hubOnlyMode && r === '/api/showcase/catalog' && req.method === 'GET') {
+    if (r === '/api/showcase/catalog' && req.method === 'GET') {
       const packsData = shelf.list('');
       const { acComponents } = await import('./src/ac-components.mjs').catch(() => ({ acComponents: [] }));
       const audioCat = await loadAudioCatalog(root, audioDir).catch(() => []);
@@ -2172,8 +2059,8 @@ const server = http.createServer(async (req, res) => {
           previewUrl: hasFxMp4 ? `/card-preview/fx-${id}.mp4` : (prevVid ? `/presets/${id}.mp4` : (fs.existsSync(path.join(pub, 'library-clean', `${id}.mp4`)) ? `/library-clean/${id}.mp4` : '')),
         });
       }
-      const fxItems = sortNewestFirst(mergeWeeklyDropMeta(assignCatalogCodes(fxRaw, 'FX'), weeklyMeta));
-      const tplItems = sortNewestFirst(mergeWeeklyDropMeta(assignCatalogCodes((mofastPresets || []).map((g) => {
+      const fxItems = displayCatalog(fxRaw, 'FX', weeklyMeta);
+      const tplItems = displayCatalog((mofastPresets || []).map((g) => {
         const isIgText = String(g.id).startsWith('tm-') || String(g.id).startsWith('ind-');
         const isIgCam = String(g.id).startsWith('cam-');
         const isCutout = String(g.id).startsWith('cutout-');
@@ -2200,8 +2087,8 @@ const server = http.createServer(async (req, res) => {
           posterUrl: customThumb || (hasMoJpg ? `/card-preview/mofast-${g.id}.jpg` : (fs.existsSync(path.join(cardPreviewDir, `${g.id}.jpg`)) ? `/presets/${g.id}.jpg` : '')),
           previewUrl: customVideo || (hasMoMp4 ? `/card-preview/mofast-${g.id}.mp4` : (fs.existsSync(path.join(cardPreviewDir, `${g.id}.mp4`)) ? `/presets/${g.id}.mp4` : '')),
         };
-      }), 'TMPL'), weeklyMeta));
-      const filterItems = sortNewestFirst(mergeWeeklyDropMeta(assignCatalogCodes((igFilters || []).map((f) => ({
+      }), 'TMPL', weeklyMeta);
+      const filterItems = displayCatalog((igFilters || []).map((f) => ({
         id: f.id,
         title: (Array.isArray(f.labels) ? f.labels[0] : (Array.isArray(f.label) ? f.label[0] : f.label)) || f.name || f.id,
         titleEn: (Array.isArray(f.labels) ? f.labels[1] : (Array.isArray(f.label) ? f.label[1] : '')) || '',
@@ -2211,8 +2098,8 @@ const server = http.createServer(async (req, res) => {
         aspect: '9 / 16',
         posterUrl: thumbOf(`flt-${f.id}`),
         source: 'builtin',
-      })), 'FLT'), weeklyMeta));
-      const transitionItems = sortNewestFirst(mergeWeeklyDropMeta(assignCatalogCodes((igTransitions || []).map((tr) => ({
+      })), 'FLT', weeklyMeta);
+      const transitionItems = displayCatalog((igTransitions || []).map((tr) => ({
         id: tr.id,
         title: (Array.isArray(tr.labels) ? tr.labels[0] : (Array.isArray(tr.label) ? tr.label[0] : tr.label)) || tr.name || tr.id,
         titleEn: (Array.isArray(tr.labels) ? tr.labels[1] : (Array.isArray(tr.label) ? tr.label[1] : '')) || '',
@@ -2222,9 +2109,9 @@ const server = http.createServer(async (req, res) => {
         aspect: '16 / 9',
         posterUrl: thumbOf(`tr-${tr.id}`),
         source: 'builtin',
-      })), 'TR'), weeklyMeta));
-      const fontItems = assignCatalogCodes(fontMeta.map((fm) => ({ ...fm, title: fm.label, category: 'fonts', url: `/type/${fm.file}` })), 'FONT');
-      const stickerItems = sortNewestFirst(assignCatalogCodes((STICKER_SVG_PRESETS || []).map((st) => ({
+      })), 'TR', weeklyMeta);
+      const fontItems = displayCatalog(fontMeta.map((fm) => ({ ...fm, title: fm.label, category: 'fonts', url: `/type/${fm.file}` })), 'FONT');
+      const stickerItems = displayCatalog((STICKER_SVG_PRESETS || []).map((st) => ({
         id: st.id,
         title: st.labels?.[0] || st.id,
         titleEn: st.labels?.[1] || st.id,
@@ -2240,8 +2127,8 @@ const server = http.createServer(async (req, res) => {
         posterUrl: thumbOf(st.id),
         previewUrl: videoOf(st.id),
         source: 'builtin',
-      })), 'STK'));
-      const gifItems = sortNewestFirst(assignCatalogCodes((GIF_MOTION_PRESETS || []).map((gf) => ({
+      })), 'STK');
+      const gifItems = displayCatalog((GIF_MOTION_PRESETS || []).map((gf) => ({
         id: gf.id,
         title: gf.labels?.[0] || gf.id,
         titleEn: gf.labels?.[1] || gf.id,
@@ -2258,7 +2145,7 @@ const server = http.createServer(async (req, res) => {
         gifUrl: gifOf(gf.id),
         previewUrl: gifOf(gf.id) || videoOf(gf.id),
         source: 'builtin',
-      })), 'GIF'));
+      })), 'GIF');
       let brandItems = [];
       if (isOwnerEdition()) {
         try {
@@ -2327,29 +2214,29 @@ const server = http.createServer(async (req, res) => {
         stickers: stickerItems,
         gifs: gifItems,
         brollSummary: { total: brollCatalog.total || 0, verticalCount: brollCatalog.verticalCount || 0, horizontalCount: brollCatalog.horizontalCount || 0, categories: brollCatalog.categories || [] },
-        broll: (brollCatalog.items || []).slice(0, 120),
+        broll: displayOrder(brollCatalog.items || []).slice(0, 120),
         filters: filterItems,
         transitions: transitionItems,
         fonts: fontItems,
         packs: packList,
-        packAssets: packItems,
+        packAssets: displayOrder(packItems),
         brands: brandItems,
         sfxCategories: sfxByCat,
         components: Array.isArray(acComponents) ? acComponents.length : 0,
-        note: isOwnerEdition() ? 'Owner 完整展示館（含所有素材包與品牌庫）；與 Alter Cut Studio 即時同步。' : 'Alter Cut Studio 預覽展示館 · @alter.ai',
+        note: 'Alter Cut Studio 預覽展示館 · @alter.ai',
       }); return;
     }
-    if (!hubOnlyMode && r === '/api/stickers/catalog' && req.method === 'GET') {
+    if (r === '/api/stickers/catalog' && req.method === 'GET') {
       const thumbDir = path.join(pub, 'showcase-thumbs');
       const thumbOf = (id) => fs.existsSync(path.join(thumbDir, `${id}.jpg`)) ? `/showcase-thumbs/${id}.jpg` : '';
       const videoOf = (id) => fs.existsSync(path.join(thumbDir, `${id}.mp4`)) ? `/showcase-thumbs/${id}.mp4` : '';
       const gifOf = (id) => fs.existsSync(path.join(thumbDir, `${id}.gif`)) ? `/showcase-thumbs/${id}.gif` : '';
-      const stickers = assignCatalogCodes((STICKER_SVG_PRESETS || []).map((st) => ({
+      const stickers = displayCatalog((STICKER_SVG_PRESETS || []).map((st) => ({
         id: st.id, title: st.labels?.[0] || st.id, titleEn: st.labels?.[1] || st.id, labels: st.labels,
         group: st.group, groupZh: st.groupZh, groupEn: st.groupEn, groupLabels: st.groupLabels, mediaKind: 'svg', duration: st.dur || 2.4,
         posterUrl: thumbOf(st.id), previewUrl: videoOf(st.id),
       })), 'STK');
-      const gifs = assignCatalogCodes((GIF_MOTION_PRESETS || []).map((gf) => ({
+      const gifs = displayCatalog((GIF_MOTION_PRESETS || []).map((gf) => ({
         id: gf.id, title: gf.labels?.[0] || gf.id, titleEn: gf.labels?.[1] || gf.id, labels: gf.labels,
         group: gf.group, groupZh: gf.groupZh, groupEn: gf.groupEn, groupLabels: gf.groupLabels, mediaKind: 'gif', duration: gf.dur || 2.2,
         posterUrl: thumbOf(gf.id) || gifOf(gf.id), gifUrl: gifOf(gf.id), previewUrl: gifOf(gf.id) || videoOf(gf.id),
@@ -2367,56 +2254,14 @@ const server = http.createServer(async (req, res) => {
         gifs,
       }); return;
     }
-    if (!hubOnlyMode && r === '/api/cache/status' && req.method === 'GET') {
-      json(res, await hotCache.getStatus()); return;
-    }
-    if (!hubOnlyMode && r === '/api/cache/settings' && req.method === 'POST') {
-      const data = await body(req, 64 * 1024);
-      json(res, await hotCache.updateSettings(data)); return;
-    }
-    if (!hubOnlyMode && r === '/api/cache/slim' && req.method === 'POST') {
-      const data = await body(req, 64 * 1024).catch(() => ({}));
-      json(res, await hotCache.slimCache(data)); return;
-    }
-    const mCachePrep = !hubOnlyMode && req.method === 'POST' && /^\/api\/cache\/prepare\/([a-zA-Z0-9_-]{3,80})$/.exec(r);
-    if (mCachePrep) {
-      const out = await hotCache.prepareProject(mCachePrep[1], { assetsMap: assets });
-      json(res, { ok: true, projectId: mCachePrep[1], alreadyCached: out.alreadyCached, downloadedFiles: out.downloadedFiles, downloadedBytes: out.downloadedBytes }); return;
-    }
-    const mProjPrev = !hubOnlyMode && (req.method === 'GET' || req.method === 'HEAD') && /^\/api\/projects\/([a-zA-Z0-9_-]{3,80})\/(poster\.jpg|preview\.mp4)$/.exec(r);
+        const mProjPrev = (req.method === 'GET' || req.method === 'HEAD') && /^\/api\/projects\/([a-zA-Z0-9_-]{3,80})\/(poster\.jpg|preview\.mp4)$/.exec(r);
     if (mProjPrev) {
       const pid = mProjPrev[1], kind = mProjPrev[2], ext = kind === 'poster.jpg' ? '.jpg' : '.mp4';
       const localPrev = path.join(state, 'previews', `${pid}${ext}`);
       if (fs.existsSync(localPrev)) { fileResponse(req, res, localPrev); return; }
-      if (isOwnerEdition() && nasBackend.mode === 'direct-fs') {
-        try {
-          const info = await nasBackend.store.openProject(pid);
-          const fp = path.join(nasBackend.store.workspaceDir(info.entry.workspaceId), 'previews', `${pid}${ext}`);
-          if (fs.existsSync(fp)) { fileResponse(req, res, fp); return; }
-        } catch {}
-      } else if (isOwnerEdition() && nasBackend.mode === 'hub-http') {
-        try {
-          const r2 = await fetch(`${nasBackend.client.baseUrl}/api/nas/projects/${encodeURIComponent(pid)}/previews/${kind}`, {
-            headers: nasBackend.client.token ? { Authorization: `Bearer ${nasBackend.client.token}` } : {},
-            signal: AbortSignal.timeout(15000),
-          });
-          if (r2.ok) {
-            const buf = Buffer.from(await r2.arrayBuffer());
-            await fsp.mkdir(path.dirname(localPrev), { recursive: true });
-            await fsp.writeFile(localPrev, buf);
-            res.writeHead(200, { 'Content-Type': kind === 'poster.jpg' ? 'image/jpeg' : 'video/mp4', 'Content-Length': buf.length, 'Cache-Control': 'public, max-age=300' });
-            if (req.method === 'HEAD') res.end(); else res.end(buf);
-            return;
-          }
-        } catch {}
-      }
-      res.writeHead(404).end(); return;
+            res.writeHead(404).end(); return;
     }
-    if (hubOnlyMode && !r.startsWith('/api/nas/')) {
-      json(res, { ok: false, error: 'HUB_ONLY_MODE' }, 403);
-      return;
-    }
-    if(r==='/api/brand-library'){
+        if(r==='/api/brand-library'){
       const local=['::1','::ffff:127.0.0.1','127.0.0.1'].includes(req.socket.remoteAddress);
       if(!local||!['localhost','127.0.0.1','[::1]'].includes(hostName)||
         (origin&&new URL(origin).host!==req.headers.host)||(!isMcpLocal&&secFetchSite!=='same-origin'&&!origin)){
@@ -2446,14 +2291,35 @@ const server = http.createServer(async (req, res) => {
       if(await packsReady){json(res,{error:'pack_registry_unavailable'},503);return}
     }
     if (await screenKit(req, res, r, u, { isMcpLocal, trusted: sameHostTrusted })) return;
-    if(req.method==='GET'&&r==='/api/project-library'){json(res,library.snapshot());return}
-    if(req.method==='GET'&&r==='/api/effect-packs'){await packsReady;json(res,effectShelf.list());return}
+    if (r === '/api/resource-kits' && req.method === 'GET') {
+      if (!isMcpLocal || !['::1','::ffff:127.0.0.1','127.0.0.1'].includes(req.socket.remoteAddress)
+          || !['127.0.0.1','localhost','[::1]'].includes(hostName) || req.headers['x-forwarded-for']) {
+        return json(res,{ok:false},403);
+      }
+      return json(res, await findResources(state, u.searchParams.get('q') || ''));
+    }
+        if(req.method==='GET'&&r==='/api/project-library'){json(res,library.snapshot());return}
+    if(req.method==='GET'&&r==='/api/effect-packs'){
+      await packsReady;
+      const data=effectShelf.list();
+      for(const p of data.packs)p.effects=displayOrder(p.effects);
+      data.designCues=await installedCues(state,data.packs.flatMap(p=>p.effects.map(e=>e.id)));
+            json(res,data);return
+    }
     const fxCode=/^\/effect-packs\/([\w.@-]+)\.mjs$/.exec(r);
     if(req.method==='GET'&&fxCode){const code=effectShelf.code(fxCode[1]);if(!code){res.writeHead(404).end();return}res.writeHead(200,{'content-type':'text/javascript; charset=utf-8','cache-control':'no-store'});res.end(code);return}
     if(req.method==='GET'&&r==='/api/extra-packs'){
       const data=shelf.list(u.searchParams.get('q')||'');
-      for(const p of data.packs)for(const item of p.items){
-        if(item.family||item.kind==='sound')item.hasPoster=item.hasPreview=ownedKeys.has(item.id);
+      for(const p of data.packs){
+        p.items=displayOrder(p.items);
+        for(const item of p.items){
+          if(item.family||item.kind==='sound')item.hasPoster=item.hasPreview=ownedKeys.has(item.id);
+          if(item.kind!=='sound'){
+            item.prompts=Object.fromEntries(['zh-Hant','en','ko','ja'].map((locale,lang)=>
+              [locale,styleBrief({...item,label:item.names?.[locale]||item.name},lang)]));
+            item.prompt=item.prompts['zh-Hant'];
+          }
+        }
       }
       json(res,data);return;
     }
@@ -2466,89 +2332,8 @@ const server = http.createServer(async (req, res) => {
       }
       const f=entry?.files[kind];if(!f){res.writeHead(404).end();return}fileResponse(req,res,f);return;
     }
-    if(req.method==='GET'&&r==='/api/identity'){json(res,{app:'alter.cut/1',version:appVersion,edition:EDITION,storageBackend:nasBackend.mode,rendering:active,ingesting,clients:sseClients.size,...(['::1','::ffff:127.0.0.1','127.0.0.1'].includes(req.socket?.remoteAddress||'')?{install:installId,pid:process.pid}:{})});return;}
-    if(isOwnerEdition() && r.startsWith('/api/nas/')) {
-      const localIp = ['::1','::ffff:127.0.0.1','127.0.0.1'].includes(req.socket?.remoteAddress || '');
-      const tokenOk = safeBearerMatch(req.headers.authorization, hubTokenCfg);
-      if (!tokenOk && !(localIp && !hubTokenCfg && !hubOnlyMode)) {
-        json(res, { ok: false, error: 'unauthorized' }, 401); return;
-      }
-      if (nasBackend.mode !== 'direct-fs') {
-        json(res, { ok: false, error: 'Optional sync root not configured' }, 503); return;
-      }
-      try {
-        const store = nasBackend.store;
-        if (req.method === 'GET' && r === '/api/nas/projects') {
-          json(res, await store.listProjects({
-            egoProjectId: u.searchParams.get('egoProjectId') || '',
-            workspaceId: u.searchParams.get('workspaceId') || '',
-            query: u.searchParams.get('q') || '',
-          }));
-          return;
-        }
-        const mProj = /^\/api\/nas\/projects\/([a-zA-Z0-9_-]{3,80})$/.exec(r);
-        if (req.method === 'GET' && mProj) {
-          json(res, await store.openProject(mProj[1]));
-          return;
-        }
-        const mCommit = /^\/api\/nas\/projects\/([a-zA-Z0-9_-]{3,80})\/commit$/.exec(r);
-        if (req.method === 'POST' && mCommit) {
-          const chunks = [];
-          for await (const ch of req) chunks.push(ch);
-          const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
-          const out = await store.commitProject({
-            projectId: mCommit[1],
-            doc: body.doc || { id: mCommit[1], p: body.p || {} },
-            workspaceId: body.workspaceId || '',
-            egoProjectId: body.egoProjectId || '',
-            baseRevision: body.baseRevision,
-            lastEditor: body.lastEditor || 'hub-api',
-            mediaShas: body.mediaShas || null,
-            notes: body.notes || '',
-          });
-          json(res, { ok: true, ...out });
-          return;
-        }
-        const mExp = /^\/api\/nas\/projects\/([a-zA-Z0-9_-]{3,80})\/exports$/.exec(r);
-        if (req.method === 'POST' && mExp) {
-          const expName = String(req.headers['x-export-name'] || `${mExp[1]}-${Date.now()}.mp4`);
-          const saved = await store.saveExportStream(mExp[1], req, expName);
-          json(res, saved); return;
-        }
-        const mPrev = /^\/api\/nas\/projects\/([a-zA-Z0-9_-]{3,80})\/previews\/(poster\.jpg|preview\.mp4)$/.exec(r);
-        if (mPrev && (req.method === 'GET' || req.method === 'HEAD')) {
-          const info = await store.openProject(mPrev[1]);
-          const ext = mPrev[2] === 'poster.jpg' ? '.jpg' : '.mp4';
-          const fp = path.join(store.workspaceDir(info.entry.workspaceId), 'previews', `${mPrev[1]}${ext}`);
-          if (!fs.existsSync(fp)) { json(res, { error: 'preview not found' }, 404); return; }
-          fileResponse(req, res, fp); return;
-        }
-        const mRel = /^\/api\/nas\/releases\/([A-Za-z0-9._-]{3,120}\.zip)$/.exec(r);
-        if (mRel && (req.method === 'GET' || req.method === 'HEAD')) {
-          const fp = path.join(store.releasesDir, mRel[1]);
-          if (!fs.existsSync(fp)) { json(res, { error: 'release not found' }, 404); return; }
-          fileResponse(req, res, fp); return;
-        }
-        const mMedia = /^\/api\/nas\/media\/([a-f0-9]{64})$/.exec(r);
-        if (mMedia) {
-          if (req.method === 'GET' || req.method === 'HEAD') {
-            const hit = await store.findPoolFile(mMedia[1]);
-            if (!hit) { json(res, { error: 'media not found' }, 404); return; }
-            fileResponse(req, res, hit.file); return;
-          }
-          if (req.method === 'PUT') {
-            const ext = String(req.headers['x-media-ext'] || '.mp4');
-            const out = await store.ingestPoolStream(req, ext, mMedia[1]);
-            json(res, { ok: true, ...out }); return;
-          }
-        }
-        json(res, { error: 'not found' }, 404); return;
-      } catch (e) {
-        json(res, { ok: false, code: e.code || 'NAS_ERROR', error: e.message, currentRevision: e.currentRevision, expectedRevision: e.expectedRevision, latestDoc: e.latestDoc }, e.status || 400);
-        return;
-      }
-    }
-    if(req.method==='GET'&&r==='/api/update'){json(res,await updateState({force:u.searchParams.get('force')==='1'}));return;}
+    if(req.method==='GET'&&r==='/api/identity'){json(res,{app:'alter.cut/1',version:appVersion,edition:EDITION,storageBackend:'disabled',rendering:active,ingesting,clients:sseClients.size,...(['::1','::ffff:127.0.0.1','127.0.0.1'].includes(req.socket?.remoteAddress||'')?{install:installId,pid:process.pid}:{})});return;}
+        if(req.method==='GET'&&r==='/api/update'){json(res,await updateState({force:u.searchParams.get('force')==='1'}));return;}
     if(req.method==='GET'&&r==='/api/doctor'){
       const probeBin=async(bin,args=['-version'])=>{
         try{
@@ -2580,9 +2365,7 @@ const server = http.createServer(async (req, res) => {
         {id:'voiceStorage',label:'Voice Studio Secrets',ok:true,detail:voice?.storageBackend||'local-file',configured:!!(voice?.providers?.elevenlabs?.configured||voice?.providers?.minimax?.configured)},
       ];
       const envInfo=await detectEnvironment({
-        nasRoot:nasRootCfg,
-        hubUrl:hubUrlCfg,
-        hasPersonalMedia:personal.length>0,
+                hasPersonalMedia:personal.length>0,
         hasNativeMedia:false,
       });
       json(res,{
@@ -2605,6 +2388,11 @@ const server = http.createServer(async (req, res) => {
     if(['GET','HEAD'].includes(req.method)&&/^\/showcase-media\/atlas\/(?:field-\d{3}\.jpg|(?:body|host)-\d{3}\.webp|veil-\d{3}\.png|demo-[a-z0-9-]+\.jpg)$/.test(r)){
       fileResponse(req,res,path.join(pub,r));return;
     }
+    const builtinCard=/^\/card-preview\/(?:builtin|transition|filter|mofast|device|atmo)-([\w-]+)\.(mp4|jpg)$/.exec(r);
+    if(builtinCard&&freeById.get(builtinCard[1])?.source.startsWith('builtin-')&&['GET','HEAD'].includes(req.method)){
+      return fileResponse(req,res,path.join(pub,'free-previews',builtinCard[1]+'.'+builtinCard[2]));
+    }
+    if(r==='/api/free-library'&&req.method==='GET')return json(res,{items:freeLibrary,counts:freeCounts,groups:freeGroups});
     const card=/^\/card-preview\/((?:mofast|fx|filter|transition|personal|study|atmo|device|subtitle)-[\w-]+\.(?:mp4|jpg))$/.exec(r);
     if(card&&['GET','HEAD'].includes(req.method)){
       const fn=card[1];
@@ -2869,7 +2657,7 @@ const server = http.createServer(async (req, res) => {
         if (p !== port && await portBusy(p)) { json(res, { error: 'busy' }, 409); return; }
         savePort(p); json(res, { ok: true, port: p, now: port }); return;
       }
-      if (r === '/api/voice/settings') { json(res, keyNeverLeaves(await saveVoiceSettings(voiceDirOf(state), data, { isOwner: isOwnerEdition() }))); return; }
+      if (r === '/api/voice/settings') { json(res, keyNeverLeaves(await saveVoiceSettings(voiceDirOf(state), data))); return; }
       if (r === '/api/voice/sfx' || r === '/api/voice/isolate' || r === '/api/voice/change' || r === '/api/voice/transcribe') {
         try {
           // 來源音訊只可以係已匯入素材（id）或者音源資料夾入面嘅檔案，唔接受任意路徑。
@@ -2888,7 +2676,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (r === '/api/voice/tts') {
         try {
-          const item = await synthesize(voiceDirOf(state), audioDir, { ...(data || {}), isOwner: isOwnerEdition() });
+          const item = await synthesize(voiceDirOf(state), audioDir, { ...(data || {}) });
           broadcast('audio-changed', { item });
           json(res, { ok: true, item });
         } catch (e) { json(res, { ok: false, code: e.code || 'FAILED', error: e.message }, { NOT_CONNECTED: 409, AUTH: 401, QUOTA: 402, PAID: 402, PERMISSION: 403, RATE: 429, OFFLINE: 503 }[e.code] || 400); }
@@ -4149,8 +3937,7 @@ const server = http.createServer(async (req, res) => {
           agent: data.agent || 'Antigravity',
           lastEditor: editorRole,
           updatedAt: Date.now(),
-          ...(data.baseRevision !== undefined && data.baseRevision !== null ? { _nasBaseRevision: data.baseRevision } : {}),
-        }, data.folderId,editorRole==='mcp'?{previous:prevDoc,options:data}:undefined);
+                  }, data.folderId,editorRole==='mcp'?{previous:prevDoc,options:data}:undefined);
         const ops = diffProjectOps(prevDoc?.p, saved.p);
         const primaryOp = ops[0] || null;
         const focusTimeSec = Number.isFinite(data.focusTimeSec) ? data.focusTimeSec : (primaryOp?.focusTimeSec ?? undefined);
@@ -4261,11 +4048,12 @@ const server = http.createServer(async (req, res) => {
           mediaSlotSpec,
           packs,
           vintage: fs.existsSync(lut),
-          effects: enabled(),
+          effects: displayOrder(enabled()),
           stylePacks: stylePacks.map((s) => s.id),
-          mofastPresets: mofastPresets.map((m) => m.id),
-          igFilters: igFilters.map((f) => f.id),
-          igTransitions: igTransitions.map((t) => t.id),
+          mofastPresets: displayOrder(mofastPresets.map((m) => m.id)),
+          referenceNotes: await notePaths(state,mofastPresets.map(m=>m.id)),
+          igFilters: displayOrder(igFilters.map((f) => f.id)),
+          igTransitions: displayOrder(igTransitions.map((t) => t.id)),
           audioCount: audioCatalog.length,
           earshotRecipes,
           decisionEngine: await decisionStatus(decisionDirOf(state), { verify: false }),
@@ -4285,7 +4073,7 @@ const server = http.createServer(async (req, res) => {
         const q = u.searchParams.get('q') || '';
         const cat = u.searchParams.get('category') || 'all';
         const source = u.searchParams.get('source') || 'all';
-        const items = searchAudioCatalog(q, catalog, { category: cat, source, limit: q?100:catalog.length });
+        const items = searchAudioCatalog(q, displayOrder(catalog), { category: cat, source, limit: q?100:catalog.length });
         const categories = [...new Set(catalog.map((c) => c.category))].sort();
         json(res, { total: catalog.length, items, categories, earshotRecipes });
         return;
@@ -4326,8 +4114,8 @@ const server = http.createServer(async (req, res) => {
         });
         return;
       }
-      if (r === '/api/voice/status') { json(res, keyNeverLeaves(await voiceStatus(voiceDirOf(state), { force: u.searchParams.get('force') === '1', isOwner: isOwnerEdition() }))); return; }
-      if (r === '/api/decision/status') { json(res, decisionKeyNeverLeaves(await decisionStatus(decisionDirOf(state), { verify: u.searchParams.get('verify') === '1' }))); return; }
+      if (r === '/api/voice/status') { json(res, keyNeverLeaves(await voiceStatus(voiceDirOf(state), { force: u.searchParams.get('force') === '1' }))); return; }
+            if (r === '/api/decision/status') { json(res, decisionKeyNeverLeaves(await decisionStatus(decisionDirOf(state), { verify: u.searchParams.get('verify') === '1' }))); return; }
       if (r === '/api/asr/status') { json(res, await getAsrStatus(state, u.searchParams.get('model') || 'large-v3-turbo')); return; }
       if (r === '/api/annotation-thumb') {
         const annId = String(data.id || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);

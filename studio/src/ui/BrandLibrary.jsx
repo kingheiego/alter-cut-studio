@@ -4,6 +4,7 @@ import {createPortal} from 'react-dom';
 import {ModalDialog} from './Modals.jsx';
 import {templates,isBrand,kitLayer,kitFonts,kitScene,cleanDesign,tones,colors} from '../brand-scenes.mjs';
 import {creativeStack,typeLabels,typeCSS} from '../creative-fonts.mjs';
+import {displayOrder} from '../display-order.mjs';
 import {FilterPillBar} from './FxShelfTools.jsx';
 import {Select} from './icons.jsx';
 
@@ -13,7 +14,7 @@ export function TypeSamples({value,text,onPick}){
  return <details className="bk-types" onToggle={ev=>setOpen(ev.currentTarget.open)}>
    <summary>{T('用這句試字')}</summary>
    {open&&<div><style>{typeCSS('/type/')}</style>
-    {Object.entries(typeLabels).map(([k,label])=><button type="button" key={k} aria-pressed={value===k} onClick={()=>onPick(k)}>
+    {displayOrder(Object.entries(typeLabels),x=>x[0]).map(([k,label])=><button type="button" key={k} aria-pressed={value===k} onClick={()=>onPick(k)}>
       <span style={{fontFamily:creativeStack(k)}}>{sample} Ai</span><small>{label}</small>
     </button>)}
    </div>}

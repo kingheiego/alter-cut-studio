@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { displayOrder } from '../display-order.mjs';
 import { T, uiLang } from './tr.mjs';
 import { Icons } from './icons.jsx';
 import { Tool, FilterPillBar, usePanelQuery } from './CardTools.jsx';
@@ -40,7 +41,7 @@ export function StickerGifPanel({
   const allItems = useMemo(() => {
     const svgs = (data?.stickers || []).map((x) => ({ ...x, mediaKind: 'svg' }));
     const gifs = (data?.gifs || []).map((x) => ({ ...x, mediaKind: 'gif' }));
-    return [...gifs, ...svgs];
+    return displayOrder([...gifs, ...svgs]);
   }, [data]);
 
   const categories = useMemo(() => {

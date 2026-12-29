@@ -91,9 +91,11 @@ try {
     mcp.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
     const tl = await rpc('tools/list');
     const toolCount = tl.result?.tools?.length || 0;
-    const hasNas = (tl.result?.tools || []).some((t) => t.name.startsWith('altercut_nas_'));
-    if (hasNas) throw new Error('This edition must not expose private storage tools');
-    console.log('[3/4] MCP 工具數量:', toolCount, '（已確認不含私人 NAS 工具）');
+    // Pinned public tool set: the reviewed 79 tools plus resource lookup.
+    const names = (tl.result?.tools || []).map(t => t.name).sort();
+    if (createHash('sha256').update(JSON.stringify(names)).digest('hex') !== 'e98c60575219ab9cea171666bef7c18a8ceb374bb7dcf35af6ccb1532cc96f76')
+      throw new Error('Unexpected tool set; verify this installation.');
+    console.log('[3/4] MCP 工具數量:', toolCount);
 
     await rpc('tools/call', { name: 'altercut_create_project', arguments: {
       id: 'student-smoke', name: '安裝測試', size: 'wide',

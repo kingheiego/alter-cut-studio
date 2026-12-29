@@ -1,5 +1,6 @@
 // 樣式：現成組合、九個位置、字體組合、配色、大細、特效字。可以改成個效果，亦可以只改播放頭嗰句
 import React, { useState } from 'react';
+import {displayOrder} from '../display-order.mjs';
 import { cleanLines } from '../v7/lines.mjs';
 import { LOOKS, FONT_SETS, TONES, SIZES, FINISHES, PLACES, PLACE_NAMES, toneOf } from '../v7/looks.mjs';
 const TX = {
@@ -26,19 +27,19 @@ export function TextLooks({ layer, v, sc, lang, Section, playSec, saveLines, sav
       <div className="ac-looks">
         {lines.length > 0 && <div className="ac-lines-mode" role="group" aria-label={x('title')}><button type="button" aria-pressed={!one} onClick={() => setOnly(false)}>{x('all')}</button><button type="button" data-look-one aria-pressed={one} onClick={() => setOnly(true)}>{x('one').replace('{n}', i + 1)}</button></div>}
         <h4>{x('look')}</h4>
-        <div className="ac-look-cards">{LOOKS.map((o) => card('look', o, ['font', 'tone', 'size', 'finish'].every((k) => cur[k] === o[k]), () => set({ font: o.font, tone: o.tone, size: o.size, finish: o.finish })))}</div>
+        <div className="ac-look-cards">{displayOrder(LOOKS).map((o) => card('look', o, ['font', 'tone', 'size', 'finish'].every((k) => cur[k] === o[k]), () => set({ font: o.font, tone: o.tone, size: o.size, finish: o.finish })))}</div>
         <h4>{x('place')}</h4>
         <div className="ac-look-place">
           <div className="ac-look-grid" role="group" aria-label={x('place')}>{PLACES.map((k) => <button key={k} type="button" data-look={`place:${k}`} aria-pressed={cur.place === k} aria-label={PLACE_NAMES[k][lang]} title={PLACE_NAMES[k][lang]} onClick={() => set({ place: k })}><i /></button>)}</div>
           <button type="button" className="ac-look-auto" aria-pressed={!cur.place} onClick={() => set({ place: '' })}>{x(one ? 'follow' : 'auto')}</button>
         </div>
         <h4>{x('font')}</h4>
-        <div className="ac-look-cards">{FONT_SETS.map((o) => card('type', o, cur.font === o.id, () => set({ font: cur.font === o.id ? '' : o.id })))}</div>
+        <div className="ac-look-cards">{displayOrder(FONT_SETS).map((o) => card('type', o, cur.font === o.id, () => set({ font: cur.font === o.id ? '' : o.id })))}</div>
         <h4>{x('tone')}</h4>
-        <div className="ac-look-tones" role="group" aria-label={x('tone')}>{TONES.map((o) => <button key={o.id} type="button" data-look={`tone:${o.id}`} aria-pressed={cur.tone === o.id} aria-label={name(o)} title={name(o)} onClick={() => set({ tone: o.id })}><i style={{ background: o.c[0], borderColor: o.c[2] }} /><i style={{ background: o.c[1], borderColor: o.c[2] }} /></button>)}</div>
+        <div className="ac-look-tones" role="group" aria-label={x('tone')}>{displayOrder(TONES).map((o) => <button key={o.id} type="button" data-look={`tone:${o.id}`} aria-pressed={cur.tone === o.id} aria-label={name(o)} title={name(o)} onClick={() => set({ tone: o.id })}><i style={{ background: o.c[0], borderColor: o.c[2] }} /><i style={{ background: o.c[1], borderColor: o.c[2] }} /></button>)}</div>
         {one && <label className="ac-look-hue"><span>{x('hue')}</span><input type="color" aria-label={x('hue')} value={q.hue || toneOf(q.tone)?.[1] || v.colors?.[1] || sc.colors[1]} onChange={(e) => set({ hue: e.target.value })} /></label>}
         <h4>{x('size')}</h4>{row('size', SIZES)}
-        <h4>{x('finish')}</h4>{row('finish', FINISHES)}
+        <h4>{x('finish')}</h4>{row('finish', displayOrder(FINISHES))}
         {one && <button type="button" className="ac-secondary-btn sm" onClick={() => saveLines(cleanLines(lines.map((o, k) => (k === i ? { t: o.t, a: o.a, b: o.b, key: o.key } : o))))}>{x('clear')}</button>}
       </div>
     </Section>

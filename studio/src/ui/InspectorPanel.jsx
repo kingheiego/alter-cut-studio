@@ -1,4 +1,5 @@
 import { PrimInspector } from './PrimInspector.jsx';
+import { displayOrder } from '../display-order.mjs';
 import { isPrimPreset } from '../ac-primitives.mjs';
 import React, { useEffect, useState } from 'react';
 import {BrandInspector,SaveAsset,TypeSamples} from './BrandLibrary.jsx';
@@ -675,7 +676,7 @@ export function InspectorPanel({
                   value={seamClip.transition || 'cross-fade'}
                   onChange={(e) => onApplySeamTransition?.(selectedSeam.clipIdx, e.target.value, seamClip.transitionDuration ?? 0.45)}
                 >
-                  {igTransitions.filter((x) => x.id !== 'cut').map((tr) => (
+                  {displayOrder(igTransitions).filter((x) => x.id !== 'cut').map((tr) => (
                     <option key={tr.id} value={tr.id}>{tr.labels[lang] || tr.labels[0]}</option>
                   ))}
                 </Select>
@@ -849,7 +850,7 @@ export function InspectorPanel({
                     <option value="warm">{T('暖金電影')}</option>
                     <option value="mono">{T('黑白銀鹽')}</option>
                     <option value="noir">{T('高對比黑片')}</option>
-                    {igFilters.filter((f) => f.id !== 'none').map((f) => (
+                    {displayOrder(igFilters).filter((f) => f.id !== 'none').map((f) => (
                       <option key={f.id} value={f.id}>{f.labels[lang] || f.labels[0]}</option>
                     ))}
                   </Select>
@@ -983,7 +984,7 @@ export function InspectorPanel({
               {!selectedLayer.props?.mockup&&!selectedLayer.props?.atmosphere&&!isAcComponent(selectedLayer.presetId)&&
                 (selectedLayer.props?.titleSpec||fieldsFor(selectedLayer.presetId,selectedLayer.label,selectedLayer.props?.items).length>0)&&<>
                 <label className="ac-field"><span>{T('標題字體')}</span><Select ariaLabel={T('標題字體')} value={selectedLayer.props?.typeface||''} onChange={e=>onUpdateLayer(selectedLayer.id,{props:{...selectedLayer.props,typeface:e.target.value}})}>
-                 <option value="">{T('保留原版式')}</option>{Object.entries(typeLabels).map(([k,n])=><option key={k} value={k}>{n}</option>)}
+                 <option value="">{T('保留原版式')}</option>{displayOrder(Object.entries(typeLabels),x=>x[0]).map(([k,n])=><option key={k} value={k}>{n}</option>)}
                 </Select></label>
                 <TypeSamples text={selectedLayer.props?.items?.find(Boolean)||selectedLayer.props?.titleSpec?.fields?.[0]?.defaultText} value={selectedLayer.props?.typeface} onPick={typeface=>onUpdateLayer(selectedLayer.id,{props:{...selectedLayer.props,typeface}})}/>
               </>}
@@ -1140,7 +1141,7 @@ export function InspectorPanel({
                 <div className="ac-field">
                   <span>{T('配色組合')}</span>
                   <div className="ac-combo-grid" role="radiogroup" aria-label={T('配色組合')}>
-                    {Object.entries(AC_COMBOS).filter(([k]) => k !== 'auto').map(([k, c]) => (
+                    {displayOrder(Object.entries(AC_COMBOS),x=>x[0]).filter(([k]) => k !== 'auto').map(([k, c]) => (
                       <button key={k} type="button" role="radio" aria-checked={selectedLayer.props?.accent === c.acc && selectedLayer.props?.lookCombo === k} className={`ac-combo ${selectedLayer.props?.lookCombo === k ? 'active' : ''}`} title={T(c.name)}
                         onClick={() => onUpdateLayer(selectedLayer.id, { props: { ...selectedLayer.props, accent: c.acc, lookCombo: k, lookFxColor: selectedLayer.props?.lookTextFx && selectedLayer.props.lookTextFx !== 'none' ? c.acc2 : selectedLayer.props?.lookFxColor } })}>
                         <i className="ac-combo-chip" style={{ background: c.paper }}><b style={{ background: c.card, borderColor: c.ink }} /><em style={{ background: c.acc }} /><u style={{ background: c.acc2 }} /></i>
@@ -1156,13 +1157,13 @@ export function InspectorPanel({
                     <span>{T('字體')}</span>
                     <Select ariaLabel={T('效果字體')} value={selectedLayer.props?.lookFont || ''} onChange={(e) => onUpdateLayer(selectedLayer.id, { props: { ...selectedLayer.props, lookFont: e.target.value } })}>
                       <option value="">{T('沿用效果預設')}</option>
-                      {Object.entries(AC_FONTS).map(([k, [n]]) => <option key={k} value={k}>{n}</option>)}
+                      {displayOrder(Object.entries(AC_FONTS),x=>x[0]).map(([k, [n]]) => <option key={k} value={k}>{n}</option>)}
                     </Select>
                   </label>
                   <label className="ac-field">
                     <span>{T('文字加工')}</span>
                     <Select ariaLabel={T('效果文字加工')} value={selectedLayer.props?.lookTextFx || 'none'} onChange={(e) => onUpdateLayer(selectedLayer.id, { props: { ...selectedLayer.props, lookTextFx: e.target.value } })}>
-                      {Object.entries(AC_TEXT_FX).map(([k, n]) => <option key={k} value={k}>{T(n)}</option>)}
+                      {displayOrder(Object.entries(AC_TEXT_FX),x=>x[0]).map(([k, n]) => <option key={k} value={k}>{T(n)}</option>)}
                     </Select>
                   </label>
                 </div>
@@ -1461,7 +1462,7 @@ export function InspectorPanel({
                     <option value="sans">{T('現代無襯線 Inter')}</option>
                     <option value="serif">{T('電影襯線 Lora')}</option>
                     <option value="mono">{T('科技等寬 Mono')}</option>
-                    {Object.entries(typeLabels).map(([k,n])=><option key={k} value={k}>{n}</option>)}
+                    {displayOrder(Object.entries(typeLabels),x=>x[0]).map(([k,n])=><option key={k} value={k}>{n}</option>)}
                   </Select>
                 </label>
                 <label className="ac-field">
@@ -1883,7 +1884,7 @@ export function InspectorPanel({
                 <label className="ac-field">
                   <span>{T('IG 調色・光效')}</span>
                   <Select ariaLabel={T('IG 調色光效')} value={curClip.filter || 'none'} onChange={(e) => onPatchClip({ filter: e.target.value })}>
-                    {igFilters.map((f) => <option key={f.id} value={f.id}>{f.labels[lang] || f.labels[0]}</option>)}
+                    {displayOrder(igFilters).map((f) => <option key={f.id} value={f.id}>{f.labels[lang] || f.labels[0]}</option>)}
                   </Select>
                 </label>
                 {curClip.filter && curClip.filter !== 'none' && (
@@ -1927,7 +1928,7 @@ export function InspectorPanel({
                     }}
                   >
                     {curClip.packSeam && <option value={curClip.packSeam.id}>{curClip.packSeam.label}</option>}
-                    {igTransitions.map((tr) => <option key={tr.id} value={tr.id}>{tr.labels[lang] || tr.labels[0]}</option>)}
+                    {displayOrder(igTransitions).map((tr) => <option key={tr.id} value={tr.id}>{tr.labels[lang] || tr.labels[0]}</option>)}
                   </Select>
                 </label>
                 <label className="ac-field">

@@ -25,8 +25,6 @@ export const FREE_TRANSITIONS = 'cut cross-fade whip-push zoom-through flash-cut
 export const RESERVED = [];
 // 獨立發售嘅素材包：永遠唔會入免費版、課程版同公開展示館，買咗先經效果包加入
 export const PACKS = [];
-// 只限擁有人自用：呢兩批係參考其他剪片工具嘅模板重做，或者由第三方學生包匯入，任何派出街嘅版本都唔可以帶
-export const OWNER_ONLY_FX = /^(mf-|A0\d\d$)/;
 export const packOf = (id) => PACKS.find((p) => p.ids.includes(id)) || null;
 export function weekOf(d = new Date()) {
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);

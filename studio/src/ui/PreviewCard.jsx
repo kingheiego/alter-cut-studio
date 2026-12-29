@@ -22,7 +22,7 @@ export function PreviewCard({ attrs, button, source, item, lang, apply, liveFact
   const [choice,choose]=useState(null);
   const options=[item,...variants],selected=options[choice]||item;
   const selectedBase='/card-preview/'+(selected===item?source:`${selected.kind}-${selected.presetId}`);
-  const title=familyTitle||(lang===0
+  const title=item.source?item.label:familyTitle||(lang===0
     ?(['腰間環繞','背後大字'].includes(family)?family:zhLabel(item.label))
     :(FAMILY_TITLE[family]?.[lang]||item.label));
   const base = '/card-preview/' + source, names = choice===null ? [] : styleNames(options,lang);
@@ -80,11 +80,12 @@ export function PreviewCard({ attrs, button, source, item, lang, apply, liveFact
     if (!seen) ref.current?.pause();
     set(false);
   }
-  function handleTapApply() {
+  async function handleTapApply() {
+    const result=apply?.(selected);
+    if((result?.then?await result:result)===false){choose(null);return;}
     if (flashTimer.current) clearTimeout(flashTimer.current);
     setAppliedFlash(true);
     flashTimer.current = setTimeout(() => setAppliedFlash(false), 1400);
-    apply?.(selected);
     if (liveState.active) liveFactory?.onToggleLive(`card:${source}`);
     choose(null);
   }
@@ -95,6 +96,7 @@ export function PreviewCard({ attrs, button, source, item, lang, apply, liveFact
         type="button"
         className="ac-fx-card"
         {...button}
+        aria-label={button?.['aria-label'] || title}
         draggable={hoverFine && !touchMode ? Boolean(button?.draggable) : false}
         onMouseEnter={start}
         onMouseLeave={stop}

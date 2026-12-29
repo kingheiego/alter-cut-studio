@@ -1,5 +1,6 @@
 // 素材包頁面：加入素材包，同已安裝嘅效果包
 import React, { useEffect, useRef, useState } from 'react';
+import {displayOrder} from '../display-order.mjs';
 import { Icons } from './icons.jsx';
 import { say, isTouchPrimary, canHoverFine } from './CardTools.jsx';
 import { mofastPresets, fieldsFor } from '../presets-taxonomy.mjs';
@@ -106,7 +107,7 @@ export function PackAdd({ lang, isMobile = false, onFolder }) {
 export function PackEffectShots({ pack, lang }) {
   return (
     <ul className="ac-pack-shots">
-      {pack.effects.map((e) => (
+      {displayOrder(pack.effects).map((e) => (
         <li key={e.id} data-pack-shot={e.id}>
           <img src={shot(e.id, lang, pack.version)} alt="" onError={(ev) => { ev.currentTarget.style.visibility = 'hidden'; }} />
           <span>{nameOf(e, lang)}</span>

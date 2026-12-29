@@ -128,7 +128,7 @@ export async function installFolder(folder) {
     const r = await fetch('/api/extra-packs/install', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ path: folder }) });
     j = await r.json();
   } catch { j = { error: 'offline' }; }
-  finish([j.ok ? await markSounds(resultOf(j, fx, media)) : { kind: 'error', file: folder, error: j.error }]);
+  finish(j.ok ? await Promise.all((j.kind==='collection'?j.parts:[j]).map(part=>markSounds(resultOf(part,fx,media)))) : [{ kind:'error',file:folder,error:j.error }]);
 }
 
 export async function removeEffectPack(keyOrId) {
@@ -160,7 +160,7 @@ export async function installPacks(files) {
     const [fx, media] = await installed();
     const j = await send(file, () => setPack({ step: 'check' }));
     if (!j.ok) { fail(j.error); continue; }
-    results.push(await markSounds(resultOf(j, fx, media)));
+    for(const part of j.kind==='collection'?j.parts:[j])results.push(await markSounds(resultOf(part, fx, media)));
   }
   finish(results);
 }

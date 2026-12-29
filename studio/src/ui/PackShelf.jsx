@@ -325,7 +325,7 @@ export function PackShelf({ apply, lang = 0, liveFactory = null, onCollapse = nu
     try { await navigator.clipboard.writeText(s); note(t[19]); }
     catch { box.current?.focus(); box.current?.select(); note(t[20]); }
   }
-  const prompt = e && (e.prompts?.['zh-Hant'] || e.prompt).replace(/^(?:原廠另有|來源備註)[^\n]*\n?/gim,'').replace(/^.*? · .*? · .*?\n/,'');
+  const prompt = e && (e.prompts?.[localeKey(lang)] || e.prompt);
 
   return (
     <section className="ac-drawer-pane">

@@ -1,9 +1,10 @@
-# Alter Cut Studio 7.1.6, free edition
+# Alter Cut Studio 7.1.7, free edition
 
 A video editor for short social videos. It runs on your own computer, and there is no account to create.
 
 - Edit on a full timeline: trim, split, speed, keyframes, captions and several audio tracks.
-- 62 motion effects, 24 transitions, 22 clearly different filter looks, 273 fonts and 320 sound effects.
+- Effects → Built in: 212 free items in five categories — 31 caption styles, 58 type and motion presets, 44 transitions, 51 scenes and backgrounds, and 28 filter presets. Search by name or ID. Fonts (273) and sound effects (320) are separate.
+- 「效果 → 內建」共 212 款：口播字幕 31、排字動態 58、轉場 44、場景與背景 51、濾鏡預設 28。裝置框在「場景與背景」，可按名稱或代號搜尋。貼圖及另裝素材包各有獨立分頁。
 - Change the words, colours, fonts and position of every effect. Drag and resize the parts on the canvas.
 - Export MP4 in 9:16, 16:9 or 1:1, with no watermark.
 - Work in English, 繁體中文, 한국어 or 日本語.
@@ -25,7 +26,9 @@ Text can sit behind a person on Windows, macOS and Linux. The cut-out runs on yo
 
 If your AI tool can use a terminal, you can ask it instead:
 
-> Unzip Alter Cut Studio in my workspace, run `node setup.mjs`, show me `first-render.mp4`, then start the editor and open it.
+> Install Alter Cut Studio from the official download at https://alter-cut-scenes.egow.workers.dev/download/alter-cut.zip in my workspace. Run `node setup.mjs`, show me `first-render.mp4`, then start the editor. In Effects → Built in, find `voice-04` and preview it without changing my project.
+
+> 請從 https://alter-cut-scenes.egow.workers.dev/download/alter-cut.zip 下載至我的工作區，解壓後執行 `node setup.mjs`，讓我查看 `first-render.mp4`。啟動剪輯器，於「效果 → 內建」搜尋 `voice-04` 並預覽，先不要改動工程。
 
 ## What leaves your computer
 

@@ -6,6 +6,7 @@ import { TextLooks } from './TextLooks.jsx';
 import { ValueField } from './ValueField.jsx';
 import { Icons, Select } from './icons.jsx';
 import { fontMeta } from '../creative-fonts.mjs';
+import { displayOrder } from '../display-order.mjs';
 import { missingGlyphs } from '../font-coverage.mjs';
 import { METRICS } from '../v7/font-metrics.mjs';
 import { COME_WAYS, V7_EDIT, v7Scene, v7Defaults, v7FieldLabels, cleanV7 } from '../v7/index.mjs';
@@ -103,7 +104,7 @@ export function V7Inspector({ layer, lang = 0, onUpdateLayer, Section, children,
       {sc.follow && <TextLooks layer={layer} v={v} sc={sc} lang={lang} Section={Section} playSec={playSec} saveLines={saveLines} saveWhole={(patch, moved) => { const { anchorX, anchorY, accent, ...rest } = props; onUpdateLayer(layer.id, { props: { ...rest, ...(accent && !patch.colors ? { accent } : {}), ...(moved || anchorX === undefined ? {} : { anchorX, anchorY }), v7: cleanV7(id, { ...v, ...patch }) } }); }} />}
       <Section tab={sc.follow ? x('fontOf') : ['文字', 'Text', '글자', '文字'][lang]} rank={1} title={sc.follow ? x('fontOf') : x('text')} defaultOpen>
         {items.map((s, i) => {
-          const fonts = fontMeta.filter((m) => METRICS[m.id] && !missingGlyphs(m.id, s));
+          const fonts = displayOrder(fontMeta.filter((m) => METRICS[m.id] && !missingGlyphs(m.id, s)));
           const setText = (ev) => put({ items: items.map((q, j) => (j === i ? ev.target.value : q)) });
           return (
             <div key={i} className="ac-field ac-v7-text">

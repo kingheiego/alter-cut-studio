@@ -43,6 +43,7 @@ export function AudioHubPanel({
   const [aiMatching, setAiMatching] = useState(false);
 
   const audioElRef = useRef(null);
+  
   useEffect(() => {
     return () => {
       if (audioElRef.current) { audioElRef.current.pause(); audioElRef.current = null; }
@@ -126,6 +127,9 @@ export function AudioHubPanel({
           ))}
         </div>
       )}
+
+      {}
+
 
       {subTab === 'sfx-kit' && (
         <div className="ac-audio-pane">

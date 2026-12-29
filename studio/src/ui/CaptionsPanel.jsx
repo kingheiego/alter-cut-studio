@@ -5,6 +5,7 @@ import { Tool, say } from './CardTools.jsx';
 import { cuesToSrt, srtToCues } from '../srt.mjs';
 import { defaultCaptionStyle, normalizeCaptionStyle, normalizeCaptionTracks } from '../model.mjs';
 import { typeLabels } from '../creative-fonts.mjs';
+import {displayOrder} from '../display-order.mjs';
 import { startRealCursorAction, finishRealCursorAction, clearRealCursorAction } from './LiveTheatreStore.mjs';
 import { buildTranscriptSegments, applyTranscriptCut } from '../transcript-cut.mjs';
 
@@ -660,7 +661,7 @@ export function CaptionsPanel({
                 <option value="sans">{T('現代無襯線 Inter')}</option>
                 <option value="serif">{T('電影襯線 Lora')}</option>
                 <option value="mono">{T('科技等寬 Mono')}</option>
-                {Object.entries(typeLabels).map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+                {displayOrder(Object.entries(typeLabels),x=>x[0]).map(([k, n]) => <option key={k} value={k}>{n}</option>)}
               </Select>
             </label>
             <div className="ac-speed-slider-row">
